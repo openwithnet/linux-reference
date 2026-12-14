@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>h5ls | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-h5ls">기능별 본문에서 보기</a></header><main><h3 id="cmd-h5ls"><span class="command-name">h5ls</span>  HDF5 객체 목록 조회</h3>
+<div class="sourceCode" id="cb411"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb411-1"><a aria-hidden="true" href="#cb411-1" tabindex="-1"></a><span class="ex">h5ls</span> <span class="at">-r</span> experiment.h5</span></code></pre></div>
+<p>HDF5 내부 객체를 재귀적으로 나열한다. 파일시스템의 ls와 유사한
+목적이지만 HDF5 내부의 논리적 계층 구조를 관찰한다. 수치 데이터 전체를
+검사하는 도구와 구별한다.</p>
+<p><strong>파일 내부의 경로 조회</strong></p>
+<div class="sourceCode" id="cb412"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb412-1"><a aria-hidden="true" href="#cb412-1" tabindex="-1"></a><span class="ex">h5ls</span> <span class="at">-r</span> demo.h5</span>
+<span id="cb412-2"><a aria-hidden="true" href="#cb412-2" tabindex="-1"></a><span class="ex">h5ls</span> <span class="at">-v</span> demo.h5/signal</span></code></pre></div>
+<p>h5dump 실습에서 만든 파일을 사용한다. <code>/signal</code> 객체와
+크기를 찾아낸 후 상세 속성을 조회한다. HDF5 내부 경로는 OS 파일 경로와
+구별한다. 객체 목록의 정상 출력이 전체 수치의 정확성을 증명하지는
+않는다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="h5dump.html">h5dump</a> — HDF5 파일의 구조 및 내용 조사</li><li><a href="ncdump.html">ncdump</a> — NetCDF 데이터의 구조 조사</li></ul><a href="../d0-d1.html#과학-데이터-파일-검사">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://support.hdfgroup.org/documentation/hdf5/latest/_command_tools.html" rel="noopener noreferrer" target="_blank">HDF5
+command tools</a> — HDF5 파일 검사 및 도구 목록. (개별 링크 확인
+예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/h5ls.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — h5ls(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man h5ls</code></p>
+</div>
+</main></html>

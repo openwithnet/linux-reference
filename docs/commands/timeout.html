@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>timeout | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-timeout">기능별 본문에서 보기</a></header><main><h3 id="cmd-timeout"><span class="command-name">timeout</span>  명령 실행 시간 제한</h3>
+<p>일정 시간이 지나면 기본적으로 TERM Signal을 전달한다. 프로그램이
+Signal을 처리하는 방식에 따라 종료가 지연될 수 있다.</p>
+<p><strong>예제</strong></p>
+<div class="sourceCode" id="cb274"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb274-1"><a aria-hidden="true" href="#cb274-1" tabindex="-1"></a><span class="fu">timeout</span> 0.1 sleep 2</span></code></pre></div>
+<p>일반적인 GNU 환경에서 시간 제한 상태 124로 종료한다.
+<code>-k</code>는 추가 유예 후 강제 종료를 설정한다.</p>
+<p><strong>참고자료</strong></p>
+<p>https://man7.org/linux/man-pages/ — 해당 도구의 구현 및 설치 버전에
+맞는 매뉴얼과 함께 확인한다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="time.html">time</a> — 명령 실행 시간 측정</li><li><a href="ulimit.html">ulimit</a> — Shell과 자식 프로세스의 자원 제한 조회</li><li><a href="prlimit.html">prlimit</a> — 프로세스 자원 제한 조회 및 설정</li><li><a href="perf.html">perf</a> — Kernel 성능 이벤트 관찰</li><li><a href="sleep.html">sleep</a> — 일정 시간 대기</li><li><a href="watch.html">watch</a> — 명령을 반복 실행하여 관찰</li></ul><a href="../d0-d1.html#시스템-및-계산-자원-조회">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.gnu.org/software/coreutils/manual/html_node/timeout-invocation.html" rel="noopener noreferrer" target="_blank">GNU
+Coreutils — timeout</a> — GNU 구현의 사용 형식, 옵션 및 동작 규칙. (개별
+링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/timeout.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — timeout(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man timeout</code></p>
+</div>
+</main></html>

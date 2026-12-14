@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>echo | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-echo">기능별 본문에서 보기</a></header><main><h3 id="cmd-echo"><span class="command-name">echo</span>  간단한 문자열 출력</h3>
+<p>짧은 메시지를 출력한다. <code>-n</code>, <code>-e</code>와 Backslash
+해석은 구현 및 Shell 설정별 차이가 있어 이식성이 중요하면 printf를
+선택한다.</p>
+<p><strong>예제</strong></p>
+<div class="sourceCode" id="cb42"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb42-1"><a aria-hidden="true" href="#cb42-1" tabindex="-1"></a><span class="bu">echo</span> hello</span></code></pre></div>
+<p>hello와 줄바꿈을 출력한다.</p>
+<p><strong>동작 원리와 활용</strong></p>
+<p>간단한 출력에는 편리하지만 <code>-n</code>이나 역슬래시 처리 방식은
+구현별로 다르다. 데이터가 옵션처럼 보이거나 정확한 형식이 필요하면
+printf를 선택한다.</p>
+<div class="sourceCode" id="cb43"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb43-1"><a aria-hidden="true" href="#cb43-1" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'%s\n'</span> <span class="st">"-n"</span></span></code></pre></div>
+<p>-n이라는 문자열 자체가 출력된다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="printf.html">printf</a> — 형식을 지정한 출력</li><li><a href="read.html">read</a> — 입력을 Shell 변수에 저장</li><li><a href="test.html">test</a> — 조건의 참·거짓 판정</li><li><a href="true.html">true</a> — 성공 상태 반환</li><li><a href="false.html">false</a> — 실패 상태 반환</li></ul><a href="../d0-d1.html#shell-실행-및-입력출력">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.gnu.org/software/coreutils/manual/html_node/echo-invocation.html" rel="noopener noreferrer" target="_blank">GNU
+Coreutils — echo</a> — GNU 구현의 사용 형식, 옵션 및 동작 규칙.
+(확인)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/echo.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — echo(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/echo.html" rel="noopener noreferrer" target="_blank">POSIX.1-2024
+— echo</a> — 표준이 정의하는 동작과 옵션. GNU 확장 기능과 구별한다.
+(개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man echo</code></p>
+</div>
+</main></html>

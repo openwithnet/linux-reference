@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>ulimit | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-ulimit">기능별 본문에서 보기</a></header><main><h3 id="cmd-ulimit"><span class="command-name">ulimit</span>  Shell과 자식 프로세스의 자원 제한 조회</h3>
+<p>Bash 내장 명령이다. -a는 제한 목록, -n은 열린 파일 수 제한, -S와 -H는
+soft/hard 제한을 구분한다.</p>
+<p><strong>예제</strong></p>
+<div class="sourceCode" id="cb252"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb252-1"><a aria-hidden="true" href="#cb252-1" tabindex="-1"></a><span class="bu">ulimit</span> <span class="at">-Sn</span><span class="kw">;</span> <span class="bu">ulimit</span> <span class="at">-Hn</span></span></code></pre></div>
+<p>현재 Shell의 열린 파일 수 제한을 표시한다. 제한 변경은 이후 자식
+프로세스에도 영향을 줄 수 있다.</p>
+<p><strong>Soft limit와 Hard limit:</strong> soft limit는 현재 적용되는
+제한이고 hard limit는 일반 사용자가 soft limit를 높일 수 있는 상한이다.
+<code>ulimit -Sn</code>과 <code>ulimit -Hn</code>으로 열린 파일 수
+제한을 비교한다. 아래 예제는 부모 Shell에 영향을 주지 않는 Subshell에서
+현재 제한만 조회한다.</p>
+<div class="sourceCode" id="cb253"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb253-1"><a aria-hidden="true" href="#cb253-1" tabindex="-1"></a><span class="kw">(</span><span class="bu">ulimit</span> <span class="at">-Sn</span><span class="kw">;</span> <span class="bu">ulimit</span> <span class="at">-Hn</span><span class="kw">)</span></span></code></pre></div>
+<p>많은 파일을 동시에 처리하는 분석 프로그램에서 Too many open files
+오류가 발생하면 이 제한과 실제 열린 파일 수를 함께 조사한다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="time.html">time</a> — 명령 실행 시간 측정</li><li><a href="timeout.html">timeout</a> — 명령 실행 시간 제한</li><li><a href="prlimit.html">prlimit</a> — 프로세스 자원 제한 조회 및 설정</li><li><a href="perf.html">perf</a> — Kernel 성능 이벤트 관찰</li></ul><a href="../d0-d1.html#실행-비용과-자원-제한">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.gnu.org/software/bash/manual/html_node/Bash-Builtins.html" rel="noopener noreferrer" target="_blank">GNU
+Bash — 내장 명령</a> — Bash 내장 명령과 실행 환경을 확인한다. (개별 링크
+확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/bash.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — bash(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>help ulimit</code></p>
+</div>
+</main></html>

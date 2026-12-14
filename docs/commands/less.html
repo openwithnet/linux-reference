@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>less | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-less">기능별 본문에서 보기</a></header><main><h3 id="cmd-less"><span class="command-name">less</span>  대화형 파일 열람</h3>
+<p><code>less</code>는 텍스트 파일의 내용을 한 화면씩 탐색하는 외부
+프로그램이다. 전체 파일을 한꺼번에 화면에 출력하는 cat과 달리 필요한
+부분을 이동하면서 확인할 수 있다. 대용량 로그, 분석 결과 및 소스코드
+조사에 적합하다.</p>
+<p><strong>사용 형식:</strong> <code>less [OPTIONS] [FILE...]</code></p>
+<div class="sourceCode" id="cb93"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb93-1"><a aria-hidden="true" href="#cb93-1" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'INFO started\nERROR failed\n'</span> <span class="op">&gt;</span> analysis.log</span>
+<span id="cb93-2"><a aria-hidden="true" href="#cb93-2" tabindex="-1"></a><span class="fu">less</span> analysis.log</span></code></pre></div>
+<table>
+<thead>
+<tr class="header">
+<th>Key</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Space</td>
+<td>다음 화면</td>
+</tr>
+<tr class="even">
+<td><code>b</code></td>
+<td>이전 화면</td>
+</tr>
+<tr class="odd">
+<td><code>g</code></td>
+<td>처음</td>
+</tr>
+<tr class="even">
+<td><code>G</code></td>
+<td>끝</td>
+</tr>
+<tr class="odd">
+<td><code>/pattern</code></td>
+<td>문자열 검색</td>
+</tr>
+<tr class="even">
+<td><code>n</code></td>
+<td>다음 검색 결과</td>
+</tr>
+<tr class="odd">
+<td><code>q</code></td>
+<td>종료</td>
+</tr>
+</tbody>
+</table>
+<p><code>less -N analysis.log</code>는 행 번호를 표시한다. Pipe 입력도
+받을 수 있지만 무한 입력을 끝까지 탐색하는 것은 불가능하다. 이 예제는
+대화형 터미널이 필요하며 이번 자동 테스트에서는 제외한다. 설치 및 구현
+차이는 <code>man less</code>로 확인한다. 관련 도구는 <code>cat</code>,
+<code>more</code>, <code>tail</code>, <code>grep</code>이다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="cat.html">cat</a> — 파일 내용 출력 및 연결</li><li><a href="more.html">more</a> — 화면 단위 텍스트 조회</li><li><a href="head.html">head</a> — 파일 앞부분 확인</li><li><a href="tail.html">tail</a> — 파일 뒷부분 확인</li><li><a href="tac.html">tac</a> — 레코드 순서를 반대로 출력</li><li><a href="bat.html">bat</a> — 구문 강조를 지원하는 파일 열람</li></ul><a href="../d0-d1.html#파일-내용-확인">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/less.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — less(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man less</code></p>
+</div>
+</main></html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>uniq | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-uniq">기능별 본문에서 보기</a></header><main><h3 id="cmd-uniq"><span class="command-name">uniq</span>  연속된 동일 레코드 처리</h3>
+<div class="sourceCode" id="cb158"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb158-1"><a aria-hidden="true" href="#cb158-1" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'%s\n'</span> A B A A <span class="kw">|</span> <span class="fu">uniq</span> <span class="at">-c</span></span></code></pre></div>
+<pre class="text"><code>      1 A
+      1 B
+      2 A</code></pre>
+<div class="sourceCode" id="cb160"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb160-1"><a aria-hidden="true" href="#cb160-1" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'%s\n'</span> A B A A <span class="kw">|</span> <span class="va">LC_ALL</span><span class="op">=</span>C <span class="fu">sort</span> <span class="kw">|</span> <span class="fu">uniq</span> <span class="at">-c</span></span></code></pre></div>
+<pre class="text"><code>      3 A
+      1 B</code></pre>
+<p><code>-c</code>는 연속된 동일 행 수를 표시하고, <code>-d</code>는
+중복 그룹을, <code>-u</code>는 반복되지 않은 행을 표시한다. 전체 중복을
+처리하려면 일반적으로 먼저 정렬한다. 원래 입력 순서를 유지해야 한다면
+정렬이 적합한지 확인한다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="sort.html">sort</a> — 텍스트 레코드 정렬</li><li><a href="wc.html">wc</a> — 줄바꿈, 단어, 바이트 및 문자 수 계산</li><li><a href="comm.html">comm</a> — 정렬된 두 목록의 공통 및 차이 확인</li></ul><a href="../d0-d1.html#정렬과-중복-제거-및-계수의-보완">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.gnu.org/software/coreutils/manual/html_node/uniq-invocation.html" rel="noopener noreferrer" target="_blank">GNU
+Coreutils — uniq</a> — GNU 구현의 사용 형식, 옵션 및 동작 규칙. (개별
+링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/uniq.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — uniq(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/uniq.html" rel="noopener noreferrer" target="_blank">POSIX.1-2024
+— uniq</a> — 표준이 정의하는 동작과 옵션. GNU 확장 기능과 구별한다.
+(개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man uniq</code></p>
+</div>
+</main></html>

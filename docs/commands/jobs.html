@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>jobs | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-jobs">기능별 본문에서 보기</a></header><main><h3 id="cmd-jobs"><span class="command-name">jobs</span>  현재 Shell의 Job 조회</h3>
+<p><code>jobs</code>는 시스템 전체 프로세스가 아니라 현재 Shell이
+관리하는 Job을 조회한다. <code>-l</code>은 PID를 함께 표시한다.</p>
+<div class="sourceCode" id="cb219"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb219-1"><a aria-hidden="true" href="#cb219-1" tabindex="-1"></a><span class="fu">sleep</span> 30 <span class="kw">&amp;</span></span>
+<span id="cb219-2"><a aria-hidden="true" href="#cb219-2" tabindex="-1"></a><span class="va">worker</span><span class="op">=</span><span class="va">$!</span></span>
+<span id="cb219-3"><a aria-hidden="true" href="#cb219-3" tabindex="-1"></a><span class="bu">jobs</span> <span class="at">-l</span></span>
+<span id="cb219-4"><a aria-hidden="true" href="#cb219-4" tabindex="-1"></a><span class="bu">kill</span> <span class="st">"</span><span class="va">$worker</span><span class="st">"</span></span>
+<span id="cb219-5"><a aria-hidden="true" href="#cb219-5" tabindex="-1"></a><span class="bu">wait</span> <span class="st">"</span><span class="va">$worker</span><span class="st">"</span> <span class="dv">2</span><span class="op">&gt;</span>/dev/null <span class="kw">||</span> <span class="bu">:</span></span></code></pre></div>
+<p><strong>PID와 Job 번호의 차이</strong></p>
+<p>Job 번호는 현재 대화형 Shell이 관리하는 작업 번호이고 PID는
+운영체제의 프로세스 식별자이다.</p>
+<div class="sourceCode" id="cb220"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb220-1"><a aria-hidden="true" href="#cb220-1" tabindex="-1"></a><span class="fu">sleep</span> 30 <span class="kw">&amp;</span></span>
+<span id="cb220-2"><a aria-hidden="true" href="#cb220-2" tabindex="-1"></a><span class="bu">jobs</span> <span class="at">-l</span></span>
+<span id="cb220-3"><a aria-hidden="true" href="#cb220-3" tabindex="-1"></a><span class="bu">wait</span> <span class="va">$!</span></span></code></pre></div>
+<p>jobs -l은 Job 번호와 PID를 함께 보여준다. wait는 자식 작업이 종료될
+때까지 기다린다. 다른 Shell에서 시작한 작업은 현재 jobs 목록에 나타나지
+않는다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="bg.html">bg</a> — 정지된 Job을 Background에서 재개</li><li><a href="fg.html">fg</a> — Job을 Foreground로 이동</li><li><a href="wait.html">wait</a> — 자식 작업의 종료 대기</li><li><a href="disown.html">disown</a> — Bash Job 목록에서 분리</li><li><a href="nohup.html">nohup</a> — 연결 종료에 따른 SIGHUP 무시</li></ul><a href="../d0-d1.html#shell-job과-장시간-실행">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.gnu.org/software/bash/manual/html_node/Bash-Builtins.html" rel="noopener noreferrer" target="_blank">GNU
+Bash — 내장 명령</a> — Bash 내장 명령과 실행 환경을 확인한다. (개별 링크
+확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/bash.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — bash(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/jobs.html" rel="noopener noreferrer" target="_blank">POSIX.1-2024
+— jobs</a> — 표준이 정의하는 동작과 옵션. GNU 확장 기능과 구별한다.
+(개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>help jobs</code></p>
+</div>
+</main></html>

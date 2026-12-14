@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>fg | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-fg">기능별 본문에서 보기</a></header><main><h3 id="cmd-fg"><span class="command-name">fg</span>  Job을 Foreground로 이동</h3>
+<p>Background 또는 정지된 작업을 현재 터미널의 Foreground로
+가져온다.</p>
+<div class="sourceCode" id="cb223"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb223-1"><a aria-hidden="true" href="#cb223-1" tabindex="-1"></a><span class="co"># 현재 Shell에 Job이 있는 경우</span></span>
+<span id="cb223-2"><a aria-hidden="true" href="#cb223-2" tabindex="-1"></a><span class="bu">jobs</span></span>
+<span id="cb223-3"><a aria-hidden="true" href="#cb223-3" tabindex="-1"></a><span class="bu">fg</span> %1</span></code></pre></div>
+<p>필요하면 Ctrl-C로 실습 작업을 종료한다. <code>fg</code>와
+<code>bg</code>는 대화형 Job Control에 의존한다.</p>
+<p><strong>동작 원리와 활용</strong></p>
+<p>Job을 Foreground로 이동하고 Shell이 종료 또는 정지를 기다리도록 한다.
+PID 대신 <code>%1</code>과 같은 Job 지정자를 사용하는 것이
+일반적이다.</p>
+<div class="sourceCode" id="cb224"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb224-1"><a aria-hidden="true" href="#cb224-1" tabindex="-1"></a><span class="fu">sleep</span> 5 <span class="kw">&amp;</span></span>
+<span id="cb224-2"><a aria-hidden="true" href="#cb224-2" tabindex="-1"></a><span class="bu">jobs</span></span>
+<span id="cb224-3"><a aria-hidden="true" href="#cb224-3" tabindex="-1"></a><span class="bu">fg</span> %+</span></code></pre></div>
+<p>sleep이 끝날 때까지 프롬프트 반환을 기다린다. 대화형 터미널에서
+확인한다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="jobs.html">jobs</a> — 현재 Shell의 Job 조회</li><li><a href="bg.html">bg</a> — 정지된 Job을 Background에서 재개</li><li><a href="wait.html">wait</a> — 자식 작업의 종료 대기</li><li><a href="disown.html">disown</a> — Bash Job 목록에서 분리</li><li><a href="nohup.html">nohup</a> — 연결 종료에 따른 SIGHUP 무시</li></ul><a href="../d0-d1.html#shell-job과-장시간-실행">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.gnu.org/software/bash/manual/html_node/Bash-Builtins.html" rel="noopener noreferrer" target="_blank">GNU
+Bash — 내장 명령</a> — Bash 내장 명령과 실행 환경을 확인한다. (개별 링크
+확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/bash.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — bash(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/fg.html" rel="noopener noreferrer" target="_blank">POSIX.1-2024
+— fg</a> — 표준이 정의하는 동작과 옵션. GNU 확장 기능과 구별한다. (개별
+링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>help fg</code></p>
+</div>
+</main></html>

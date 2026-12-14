@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>dpkg | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-dpkg">기능별 본문에서 보기</a></header><main><h3 id="cmd-dpkg"><span class="command-name">dpkg</span>  Debian 패키지 데이터베이스 조회</h3>
+<div class="sourceCode" id="cb335"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb335-1"><a aria-hidden="true" href="#cb335-1" tabindex="-1"></a><span class="ex">dpkg</span> <span class="at">-s</span> bash</span>
+<span id="cb335-2"><a aria-hidden="true" href="#cb335-2" tabindex="-1"></a><span class="ex">dpkg</span> <span class="at">-L</span> bash</span></code></pre></div>
+<p>설치된 패키지의 상태 및 파일 목록을 확인한다.
+<code>dpkg -S PATH</code>는 설치 DB에서 파일의 소속 패키지를 찾는다.
+<code>dpkg -i PACKAGE.deb</code>는 로컬 패키지 설치에 사용되지만
+저장소에서 의존성을 자동으로 가져오는 APT와는 구별된다.</p>
+<p><strong>파일의 소속 패키지 확인</strong></p>
+<div class="sourceCode" id="cb336"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb336-1"><a aria-hidden="true" href="#cb336-1" tabindex="-1"></a><span class="ex">dpkg</span> <span class="at">-S</span> /usr/bin/bash</span>
+<span id="cb336-2"><a aria-hidden="true" href="#cb336-2" tabindex="-1"></a><span class="ex">dpkg-query</span> <span class="at">-W</span> <span class="at">-f</span><span class="op">=</span><span class="st">'${Package} ${Version}\n'</span> bash</span></code></pre></div>
+<p>첫 명령은 등록된 파일 경로의 소속 패키지를 조회한다. 경로
+통합(usrmerge)이나 심볼릭 링크 때문에 등록 경로와 현재 경로가 다를 수
+있다. 두 번째는 설치 데이터베이스에서 패키지 버전을 조회한다.
+<code>apt</code>의 저장소 후보 버전과 구별한다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="apt.html">apt</a> — Ubuntu 패키지 관리</li><li><a href="apt-cache.html">apt-cache</a> — APT 패키지 정보 조회</li><li><a href="dnf.html">dnf</a> — RPM 계열 저장소 및 패키지 관리</li><li><a href="rpm.html">rpm</a> — RPM 패키지 정보 조회</li><li><a href="snap.html">snap</a> — Snap 패키지 관리</li><li><a href="flatpak.html">flatpak</a> — Flatpak 응용프로그램 관리</li></ul><a href="../d0-d1.html#패키지-관리의-구조">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/dpkg.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — dpkg(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man dpkg</code></p>
+</div>
+</main></html>

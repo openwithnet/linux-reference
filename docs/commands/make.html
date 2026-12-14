@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>make | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-make">기능별 본문에서 보기</a></header><main><h3 id="cmd-make"><span class="command-name">make</span>  의존성에 기반한 빌드 실행</h3>
+<div class="sourceCode" id="cb368"><pre class="sourceCode makefile"><code class="sourceCode makefile"><span id="cb368-1"><a aria-hidden="true" href="#cb368-1" tabindex="-1"></a><span class="dv">hello:</span><span class="dt"> hello.c</span></span>
+<span id="cb368-2"><a aria-hidden="true" href="#cb368-2" tabindex="-1"></a><span class="er">    </span>gcc -Wall -g hello.c -o hello</span></code></pre></div>
+<p>위 내용을 Makefile로 저장한다. Recipe 행의 들여쓰기는 기본적으로
+Tab이다.</p>
+<div class="sourceCode" id="cb369"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb369-1"><a aria-hidden="true" href="#cb369-1" tabindex="-1"></a><span class="fu">make</span> hello</span></code></pre></div>
+<p>대상 파일과 선행 파일의 수정 시각을 바탕으로 필요한 작업을 실행한다.
+Makefile을 신뢰할 수 있는지 확인한 후 실행한다. <code>make -n</code>은
+일반적인 Recipe의 실행 계획을 확인하는 데 유용하지만 모든 Makefile의
+무부작용을 보장하지는 않는다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="gcc.html">gcc</a> — C 프로그램 빌드</li><li><a href="g-plus-plus.html">g++</a> — C++ 프로그램 빌드</li><li><a href="clang.html">clang</a> — LLVM 기반 C 컴파일러 Driver</li><li><a href="cmake.html">cmake</a> — 빌드 구성 생성</li><li><a href="ninja.html">ninja</a> — 빌드 규칙 실행</li><li><a href="pkg-config.html">pkg-config</a> — 라이브러리 빌드 설정 조회</li></ul><a href="../d0-d1.html#소스코드에서-실행-파일까지">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.gnu.org/software/make/manual/" rel="noopener noreferrer" target="_blank">GNU Make
+Manual</a> — 빌드 규칙 및 의존성 관리. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/make.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — make(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man make</code></p>
+</div>
+</main></html>

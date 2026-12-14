@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>snakemake | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-snakemake">기능별 본문에서 보기</a></header><main><h3 id="cmd-snakemake"><span class="command-name">snakemake</span>  파일 의존성 기반 Workflow 실행</h3>
+<p>Rule에 입력과 출력 파일 및 실행 작업을 정의하고 목표 파일을 만들기
+위한 작업을 계획한다. -n은 실제 실행 없는 계획 조회이다.</p>
+<p><strong>예제</strong></p>
+<div class="sourceCode" id="cb444"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb444-1"><a aria-hidden="true" href="#cb444-1" tabindex="-1"></a><span class="ex">snakemake</span> <span class="at">-n</span> <span class="at">--cores</span> 1</span></code></pre></div>
+<p>Snakefile이 있는 디렉터리에서 실행할 작업을 표시한다. 실제 Workflow
+파일 및 실행 환경이 필요하다.</p>
+<p><strong>최소 파일 의존성 실습</strong></p>
+<p>다음 내용을 Snakefile로 저장한다.</p>
+<div class="sourceCode" id="cb445"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb445-1"><a aria-hidden="true" href="#cb445-1" tabindex="-1"></a>rule <span class="bu">all</span>:</span>
+<span id="cb445-2"><a aria-hidden="true" href="#cb445-2" tabindex="-1"></a>    <span class="bu">input</span>: <span class="st">"result.txt"</span></span>
+<span id="cb445-3"><a aria-hidden="true" href="#cb445-3" tabindex="-1"></a>rule greet:</span>
+<span id="cb445-4"><a aria-hidden="true" href="#cb445-4" tabindex="-1"></a>    output: <span class="st">"result.txt"</span></span>
+<span id="cb445-5"><a aria-hidden="true" href="#cb445-5" tabindex="-1"></a>    shell: <span class="st">"printf 'OpenWith</span><span class="ch">\\</span><span class="st">n' &gt; </span><span class="sc">{output}</span><span class="st">"</span></span></code></pre></div>
+<div class="sourceCode" id="cb446"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb446-1"><a aria-hidden="true" href="#cb446-1" tabindex="-1"></a><span class="ex">snakemake</span> <span class="at">-n</span> <span class="at">--cores</span> 1</span>
+<span id="cb446-2"><a aria-hidden="true" href="#cb446-2" tabindex="-1"></a><span class="ex">snakemake</span> <span class="at">--cores</span> 1</span>
+<span id="cb446-3"><a aria-hidden="true" href="#cb446-3" tabindex="-1"></a><span class="fu">cat</span> result.txt</span></code></pre></div>
+<p>Dry run은 계획을 확인하고 실제 실행은 목표 파일을 만든다. 예상 결과는
+OpenWith이다. 입력과 출력 파일에 기반한 재실행 판단을 이해하는 최소
+예제이며 설치 환경 검증이 필요하다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="parallel.html">parallel</a> — 여러 독립 작업의 병렬 실행</li><li><a href="nextflow.html">nextflow</a> — 데이터 흐름 기반 Workflow 실행</li><li><a href="sbatch.html">sbatch</a> — Batch 작업 제출</li></ul><a href="../d0-d1.html#과학-파일과-workflow의-확장-도구">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://snakemake.readthedocs.io/en/stable/" rel="noopener noreferrer" target="_blank">Snakemake
+documentation</a> — Workflow 규칙, 실행 및 재현성. (개별 링크 확인
+예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/snakemake.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — snakemake(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와
+구현을 확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man snakemake</code></p>
+</div>
+</main></html>

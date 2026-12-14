@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>seqkit | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-seqkit">기능별 본문에서 보기</a></header><main><h3 id="cmd-seqkit"><span class="command-name">seqkit</span>  FASTA 및 FASTQ 서열 처리</h3>
+<p>서열 수와 길이 등을 조사하고 서열 형식에 맞는 검색 및 변환을
+수행한다.</p>
+<p><strong>예제</strong></p>
+<div class="sourceCode" id="cb437"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb437-1"><a aria-hidden="true" href="#cb437-1" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'&gt;s1\nACGT\n&gt;s2\nAC\n'</span> <span class="op">&gt;</span> demo.fa<span class="kw">;</span> <span class="ex">seqkit</span> stats demo.fa</span></code></pre></div>
+<p>두 서열, 총 길이 6인 합성 데이터의 통계를 확인한다.</p>
+<p><strong>서열 선택과 통계 비교</strong></p>
+<div class="sourceCode" id="cb438"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb438-1"><a aria-hidden="true" href="#cb438-1" tabindex="-1"></a><span class="ex">seqkit</span> grep <span class="at">-p</span> s1 demo.fa</span>
+<span id="cb438-2"><a aria-hidden="true" href="#cb438-2" tabindex="-1"></a><span class="ex">seqkit</span> fx2tab <span class="at">-n</span> <span class="at">-l</span> demo.fa</span></code></pre></div>
+<p>첫 명령은 s1 서열을 FASTA 형식으로 출력한다. 두 번째는 이름과 길이를
+표 형태로 조회하는 예이다. 일반 grep은 FASTA Header와 여러 줄 서열의
+관계를 이해하지 못하므로 레코드 단위 선택에는 전용 도구가 적합하다. 설치
+환경에서 출력 형식을 확인한다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="samtools.html">samtools</a> — 정렬된 Sequencing 데이터 조사</li><li><a href="bedtools.html">bedtools</a> — 유전체 구간 연산</li></ul><a href="../d0-d1.html#과학-파일과-workflow의-확장-도구">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://bioinf.shenwei.me/seqkit/usage/" rel="noopener noreferrer" target="_blank">SeqKit usage</a> —
+FASTA/FASTQ 처리 하위 명령과 예제. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/seqkit.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — seqkit(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man seqkit</code></p>
+</div>
+</main></html>

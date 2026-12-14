@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>traceroute | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-traceroute">기능별 본문에서 보기</a></header><main><h3 id="cmd-traceroute"><span class="command-name">traceroute</span>  중간 경로 조사</h3>
+<div class="sourceCode" id="cb304"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb304-1"><a aria-hidden="true" href="#cb304-1" tabindex="-1"></a><span class="ex">traceroute</span> <span class="at">-n</span> <span class="at">-m</span> 5 127.0.0.1</span></code></pre></div>
+<p>TTL을 단계적으로 변화시켜 경로상의 응답을 관찰한다. <code>-n</code>은
+주소를 이름으로 변환하지 않고 <code>-m</code>은 최대 Hop 수를 제한한다.
+중간의 <code>*</code>는 응답을 얻지 못했다는 뜻이며 해당 Router가 모든
+트래픽을 차단한다는 뜻은 아니다. 실제 원격 경로는 방향과 시간에 따라
+달라질 수 있다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="ping.html">ping</a> — ICMP 응답으로 도달 가능성 조사</li><li><a href="mtr.html">mtr</a> — 경로와 지연을 반복 관찰</li><li><a href="ip.html">ip</a> — 인터페이스, 주소 및 경로 조회</li><li><a href="ss.html">ss</a> — Socket 및 포트 상태 조사</li></ul><a href="../d0-d1.html#네트워크-장애-진단">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/traceroute.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — traceroute(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와
+구현을 확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man traceroute</code></p>
+</div>
+</main></html>

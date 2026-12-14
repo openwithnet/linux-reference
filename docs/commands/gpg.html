@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>gpg | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-gpg">기능별 본문에서 보기</a></header><main><h3 id="cmd-gpg"><span class="command-name">gpg</span>  파일 서명 및 암호화 도구</h3>
+<p>OpenPGP 형식의 공개키 관리, 서명 검증 및 암호화를 제공한다.</p>
+<p><strong>예제</strong></p>
+<div class="sourceCode" id="cb357"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb357-1"><a aria-hidden="true" href="#cb357-1" tabindex="-1"></a><span class="ex">gpg</span> <span class="at">--version</span></span></code></pre></div>
+<p>지원 알고리즘과 버전을 표시한다. 신뢰할 수 있는 경로에서 공개키의
+Fingerprint를 검증해야 한다.</p>
+<p><strong>활용 및 해석</strong></p>
+<p>서명 검증은 파일 암호화와 다르다. 공개키와 서명 파일을 확보한 뒤
+서명을 검증할 수 있다.</p>
+<div class="sourceCode" id="cb358"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb358-1"><a aria-hidden="true" href="#cb358-1" tabindex="-1"></a><span class="ex">gpg</span> <span class="at">--verify</span> dataset.tar.sig dataset.tar</span></code></pre></div>
+<p>예제 파일은 실제 배포자가 제공한 파일로 대체한다. 유효한 서명만으로
+서명자의 신원이 신뢰할 만하다는 결론을 내리지 않는다. 신뢰할 수 있는
+경로에서 공개키 지문을 확인해야 한다. 개인키는 외부에 공유하지
+않는다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="openssl.html">openssl</a> — 암호 및 TLS 관련 도구</li><li><a href="sha256sum.html">sha256sum</a> — SHA-256 Hash 계산 및 검사</li></ul><a href="../d0-d1.html#암호화-및-데이터-인증">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.gnupg.org/documentation/manuals/gnupg/" rel="noopener noreferrer" target="_blank">GnuPG
+Manual</a> — 키 및 서명, 암호화 작업. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/gpg.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — gpg(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man gpg</code></p>
+</div>
+</main></html>

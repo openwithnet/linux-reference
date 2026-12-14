@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>dmesg | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-dmesg">기능별 본문에서 보기</a></header><main><h3 id="cmd-dmesg"><span class="command-name">dmesg</span>  Kernel 메시지 조회</h3>
+<div class="sourceCode" id="cb343"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb343-1"><a aria-hidden="true" href="#cb343-1" tabindex="-1"></a><span class="fu">dmesg</span> <span class="at">--level</span><span class="op">=</span>err,warn</span></code></pre></div>
+<p>Kernel이 기록한 오류 및 경고 수준 메시지를 조사한다. 장치 초기화, I/O
+오류, 메모리 문제의 단서를 얻을 수 있다. 일반 사용자의 읽기 권한이
+제한될 수 있으며 이는 시스템 오류와 구별한다.</p>
+<p><strong>Kernel 로그의 해석</strong></p>
+<p>Kernel Ring Buffer는 장치 인식 및 드라이버 문제의 단서를 제공한다.
+일반 응용 프로그램 로그와는 다르다.</p>
+<div class="sourceCode" id="cb344"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb344-1"><a aria-hidden="true" href="#cb344-1" tabindex="-1"></a><span class="fu">dmesg</span> <span class="at">--level</span><span class="op">=</span>err,warn <span class="kw">|</span> <span class="fu">tail</span> <span class="at">-n</span> 20</span></code></pre></div>
+<p>최근 오류와 경고 중 일부를 확인한다. 배포판의 보안 정책에 따라 일반
+사용자의 조회가 제한될 수 있다. systemd 환경에서는 journalctl -k도
+관련된다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="systemctl.html">systemctl</a> — systemd 서비스 관리</li><li><a href="service.html">service</a> — 서비스 관리 호환 인터페이스</li><li><a href="journalctl.html">journalctl</a> — 서비스 및 시스템 로그 조회</li><li><a href="logger.html">logger</a> — 시스템 로그에 메시지 기록</li></ul><a href="../d0-d1.html#서비스-로그-및-kernel-메시지">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/dmesg.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — dmesg(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man dmesg</code></p>
+</div>
+</main></html>

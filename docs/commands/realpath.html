@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>realpath | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-realpath">기능별 본문에서 보기</a></header><main><h3 id="cmd-realpath"><span class="command-name">realpath</span>  경로 정규화 및 절대 경로 확인</h3>
+<p><code>realpath</code>는 상대 경로, <code>.</code> 및 <code>..</code>,
+Symbolic Link 등을 해석하여 정규화된 경로를 출력한다. 문자열 조작만
+수행하는 <code>basename</code>, <code>dirname</code>과 달리 파일시스템에
+의존한다.</p>
+<p><code>realpath [OPTIONS] FILE...</code></p>
+<table>
+<thead>
+<tr class="header">
+<th>옵션</th>
+<th>의미</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>-e</code></td>
+<td>모든 구성 요소가 존재해야 함</td>
+</tr>
+<tr class="even">
+<td><code>-m</code></td>
+<td>존재하지 않는 구성 요소 허용</td>
+</tr>
+<tr class="odd">
+<td><code>--relative-to=DIR</code></td>
+<td>지정 디렉터리 기준 상대 경로 출력</td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb62"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb62-1"><a aria-hidden="true" href="#cb62-1" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> run/results</span>
+<span id="cb62-2"><a aria-hidden="true" href="#cb62-2" tabindex="-1"></a><span class="fu">realpath</span> <span class="at">-e</span> run/results</span>
+<span id="cb62-3"><a aria-hidden="true" href="#cb62-3" tabindex="-1"></a><span class="fu">realpath</span> <span class="at">--relative-to</span><span class="op">=</span><span class="st">"</span><span class="va">$PWD</span><span class="st">"</span> run/results</span></code></pre></div>
+<p>첫 번째 결과는 현재 실습 위치에 따라 달라지고 두 번째는
+<code>run/results</code>이다. 경로 정규화 결과가 이후에도 동일하다는
+보장은 없다. 다른 프로세스가 링크나 디렉터리를 변경할 수 있기 때문이다.
+공식 자료: GNU Coreutils manual.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="pwd.html">pwd</a> — 현재 작업 디렉터리 확인</li><li><a href="cd.html">cd</a> — 작업 디렉터리 변경</li><li><a href="dirname.html">dirname</a> — 경로에서 디렉터리 부분 추출</li><li><a href="basename.html">basename</a> — 경로에서 마지막 요소 추출</li><li><a href="readlink.html">readlink</a> — Symbolic Link 대상 확인</li><li><a href="ln.html">ln</a> — 링크 생성</li><li><a href="cp.html">cp</a> — 파일 및 디렉터리 복사</li><li><a href="stat.html">stat</a> — 파일 속성 조회</li></ul><a href="../d0-d1.html#파일-식별-및-경로-처리">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.gnu.org/software/coreutils/manual/html_node/realpath-invocation.html" rel="noopener noreferrer" target="_blank">GNU
+Coreutils — realpath</a> — GNU 구현의 사용 형식, 옵션 및 동작 규칙.
+(개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/realpath.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — realpath(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와
+구현을 확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man realpath</code></p>
+</div>
+</main></html>

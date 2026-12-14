@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>apt | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-apt">기능별 본문에서 보기</a></header><main><h3 id="cmd-apt"><span class="command-name">apt</span>  Ubuntu 패키지 관리</h3>
+<div class="sourceCode" id="cb334"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb334-1"><a aria-hidden="true" href="#cb334-1" tabindex="-1"></a><span class="ex">apt</span> list <span class="at">--installed</span></span>
+<span id="cb334-2"><a aria-hidden="true" href="#cb334-2" tabindex="-1"></a><span class="ex">apt</span> show bash</span>
+<span id="cb334-3"><a aria-hidden="true" href="#cb334-3" tabindex="-1"></a><span class="ex">apt</span> <span class="at">-s</span> install bash</span></code></pre></div>
+<p>설치 상태와 패키지 정보를 조회하고 설치를 모의 실행한다.
+<code>apt update</code>는 패키지 목록을 갱신하며 설치된 패키지를
+업그레이드하지 않는다. <code>apt upgrade</code>는 업그레이드를 수행한다.
+실제 설치·업그레이드는 권한 및 의존성 변경을 수반한다. 스크립트에서는
+안정적인 CLI를 위해 <code>apt-get</code> 사용을 고려한다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="apt-cache.html">apt-cache</a> — APT 패키지 정보 조회</li><li><a href="dpkg.html">dpkg</a> — Debian 패키지 데이터베이스 조회</li><li><a href="dnf.html">dnf</a> — RPM 계열 저장소 및 패키지 관리</li><li><a href="rpm.html">rpm</a> — RPM 패키지 정보 조회</li><li><a href="snap.html">snap</a> — Snap 패키지 관리</li><li><a href="flatpak.html">flatpak</a> — Flatpak 응용프로그램 관리</li></ul><a href="../d0-d1.html#패키지-관리의-구조">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man8/apt.8.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — apt(8)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man apt</code></p>
+</div>
+</main></html>

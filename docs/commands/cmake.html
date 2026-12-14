@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>cmake | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-cmake">기능별 본문에서 보기</a></header><main><h3 id="cmd-cmake"><span class="command-name">cmake</span>  빌드 구성 생성</h3>
+<div class="sourceCode" id="cb370"><pre class="sourceCode cmake"><code class="sourceCode cmake"><span id="cb370-1"><a aria-hidden="true" href="#cb370-1" tabindex="-1"></a><span class="kw">cmake_minimum_required</span>(<span class="ot">VERSION</span> <span class="dt">3.16</span>)</span>
+<span id="cb370-2"><a aria-hidden="true" href="#cb370-2" tabindex="-1"></a><span class="kw">project</span>(Hello <span class="ot">C</span>)</span>
+<span id="cb370-3"><a aria-hidden="true" href="#cb370-3" tabindex="-1"></a><span class="kw">add_executable</span>(<span class="bn">hello</span> hello.c)</span></code></pre></div>
+<p>위 내용을 CMakeLists.txt로 저장한다.</p>
+<div class="sourceCode" id="cb371"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb371-1"><a aria-hidden="true" href="#cb371-1" tabindex="-1"></a><span class="fu">cmake</span> <span class="at">-S</span> . <span class="at">-B</span> build</span>
+<span id="cb371-2"><a aria-hidden="true" href="#cb371-2" tabindex="-1"></a><span class="fu">cmake</span> <span class="at">--build</span> build</span></code></pre></div>
+<p>소스 디렉터리와 빌드 디렉터리를 분리하고 빌드 구성을 생성한 후 실제
+빌드 도구를 호출한다. CMake 자체를 컴파일러와 혼동하지 않는다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="gcc.html">gcc</a> — C 프로그램 빌드</li><li><a href="g-plus-plus.html">g++</a> — C++ 프로그램 빌드</li><li><a href="clang.html">clang</a> — LLVM 기반 C 컴파일러 Driver</li><li><a href="make.html">make</a> — 의존성에 기반한 빌드 실행</li><li><a href="ninja.html">ninja</a> — 빌드 규칙 실행</li><li><a href="pkg-config.html">pkg-config</a> — 라이브러리 빌드 설정 조회</li></ul><a href="../d0-d1.html#소스코드에서-실행-파일까지">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://cmake.org/cmake/help/latest/manual/cmake.1.html" rel="noopener noreferrer" target="_blank">CMake
+command manual</a> — 빌드 구성과 실행 옵션. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/cmake.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — cmake(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man cmake</code></p>
+</div>
+</main></html>

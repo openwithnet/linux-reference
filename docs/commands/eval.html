@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>eval | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-eval">기능별 본문에서 보기</a></header><main><h3 id="cmd-eval"><span class="command-name">eval</span>  문자열을 Shell 코드로 재해석</h3>
+<p>인수를 연결하여 Shell 문법으로 다시 해석한다. 일반적인 변수 확장보다
+한 단계 더 해석하므로 외부 입력에는 사용하지 않는다. 배열과 직접 실행이
+더 안전한 경우가 많다.</p>
+<p><strong>예제</strong></p>
+<div class="sourceCode" id="cb32"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb32-1"><a aria-hidden="true" href="#cb32-1" tabindex="-1"></a><span class="bu">eval</span> <span class="st">'printf "%s\n" demo'</span></span></code></pre></div>
+<p>고정된 신뢰 가능한 코드가 실행되어 demo가 출력된다. 사용자 입력을
+결합하는 예제는 피한다.</p>
+<p><strong>참고자료</strong></p>
+<p>https://www.gnu.org/software/bash/manual/ — 해당 도구의 구현 및 설치
+버전에 맞는 매뉴얼과 함께 확인한다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="bash.html">bash</a> — Bash 실행 및 스크립트 해석</li><li><a href="sh.html">sh</a> — POSIX 계열 Shell 실행</li><li><a href="source.html">source</a> — 현재 Shell에서 파일 실행</li><li><a href="exec.html">exec</a> — 현재 프로세스를 다른 프로그램으로 대체</li><li><a href="shellcheck.html">shellcheck</a> — Shell Script 정적 분석</li></ul><a href="../d0-d1.html#명령어의-발견과-실행-환경">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.gnu.org/software/bash/manual/html_node/Bash-Builtins.html" rel="noopener noreferrer" target="_blank">GNU
+Bash — 내장 명령</a> — Bash 내장 명령과 실행 환경을 확인한다. (개별 링크
+확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/bash.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — bash(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>help eval</code></p>
+</div>
+</main></html>

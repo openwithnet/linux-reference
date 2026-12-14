@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>unalias | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-unalias">기능별 본문에서 보기</a></header><main><h3 id="cmd-unalias"><span class="command-name">unalias</span>  별칭 제거</h3>
+<p>현재 Shell에서 Alias 정의를 제거한다. 실행 파일 자체를 삭제하지
+않는다.</p>
+<p><strong>예제</strong></p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><a aria-hidden="true" href="#cb11-1" tabindex="-1"></a><span class="bu">alias</span> demo=<span class="st">'printf hello'</span></span>
+<span id="cb11-2"><a aria-hidden="true" href="#cb11-2" tabindex="-1"></a><span class="bu">unalias</span> demo</span></code></pre></div>
+<p>demo라는 별칭만 제거한다. <code>unalias -a</code>는 모든 별칭을
+제거하므로 신중히 사용한다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="alias.html">alias</a> — 명령어 별칭 정의</li><li><a href="type.html">type</a> — 명령어 해석 유형 확인</li></ul><a href="../d0-d1.html#명령어의-발견과-실행-환경">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.gnu.org/software/bash/manual/html_node/Aliases.html" rel="noopener noreferrer" target="_blank">GNU
+Bash — Aliases</a> — 명령어 별칭의 해석과 제약. (확인)</li>
+<li><a href="https://www.gnu.org/software/bash/manual/html_node/Bash-Builtins.html" rel="noopener noreferrer" target="_blank">GNU
+Bash — 내장 명령</a> — Bash 내장 명령과 실행 환경을 확인한다. (개별 링크
+확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/bash.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — bash(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/unalias.html" rel="noopener noreferrer" target="_blank">POSIX.1-2024
+— unalias</a> — 표준이 정의하는 동작과 옵션. GNU 확장 기능과 구별한다.
+(개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>help unalias</code></p>
+</div>
+</main></html>

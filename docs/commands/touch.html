@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>touch | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-touch">기능별 본문에서 보기</a></header><main><h3 id="cmd-touch"><span class="command-name">touch</span>  파일 생성 및 시간 정보 변경</h3>
+<p><code>touch</code> — GNU Coreutils.</p>
+<p>파일의 접근 시간(atime)과 수정 시간(mtime)을 변경한다. 기본적으로
+존재하지 않는 파일은 빈 파일로 생성한다.</p>
+<p>mtime은 내용 수정 시각, atime은 접근 시각, ctime은 inode 상태 변경
+시각이다. ctime은 생성 시각이 아니다. 파일시스템에 따라 별도의 birth
+time을 제공할 수 있다. touch로 기존 파일의 시간을 변경해도 내용은
+지워지지 않는다. 커널의 atime 갱신 정책은 실제 접근 시각 기록에 영향을
+준다.</p>
+<p><strong>사용 형식</strong></p>
+<p><code>touch [OPTION]... FILE...</code></p>
+<p><strong>예제</strong></p>
+<p><code>touch notes.txt</code>는 파일이 없으면 생성한다. 이미 존재하면
+내용을 유지하면서 시간을 갱신한다.</p>
+<p><strong>주요 옵션 및 Expression</strong></p>
+<p><code>-a</code>: 접근 시간만 변경. <code>-m</code>: 수정 시간만 변경.
+<code>-c</code>: 없는 파일을 생성하지 않음. <code>-r REF</code>: 기준
+파일의 시간을 사용. <code>-d STRING</code>: 지정 시각 사용(GNU).
+<code>-t STAMP</code>: 숫자 형식 시각 지정.</p>
+<p><strong>실무 활용</strong></p>
+<p><code>touch -d '2026-01-01 00:00:00 UTC' marker</code>로 시간 기준
+파일을 만든다. 이어서 <code>find data -type f -newer marker</code>로
+기준보다 mtime이 새로운 파일을 찾는다.</p>
+<p><strong>다른 명령어와의 조합</strong></p>
+<p><code>touch -r original.txt copy.txt</code>로 접근 및 수정 시간을
+맞춘 후 <code>stat</code>으로 비교한다. 시간 일치는 내용 일치를 보장하지
+않는다.</p>
+<p><strong>흔히 발생하는 오류</strong></p>
+<p>파일 생성 시각을 바꾸는 도구로 오해하기 쉽다.
+<code>touch -c missing</code>은 파일을 생성하지 않으면서 성공할 수
+있으므로 성공 코드만으로 존재를 판단하지 않는다.</p>
+<p><strong>주의사항</strong></p>
+<p>원본 연구 데이터의 타임스탬프는 provenance의 일부일 수 있다. 원본이
+아니라 복사본 또는 합성 데이터에서 실습한다.</p>
+<p><strong>구현 및 호환성</strong></p>
+<p>GNU <code>-d</code>는 POSIX 이식성을 가정하지 않는다. 시간대와
+파일시스템의 시간 해상도를 기록한다.</p>
+<p><strong>관련 명령어</strong></p>
+<p><code>stat</code>, <code>find</code>, <code>date</code>,
+<code>test</code>.</p>
+<p><strong>공식 참고자료</strong></p>
+<p>https://www.gnu.org/software/coreutils/manual/</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="cp.html">cp</a> — 파일 및 디렉터리 복사</li><li><a href="mv.html">mv</a> — 파일 이동 및 이름 변경</li><li><a href="rm.html">rm</a> — 파일 및 디렉터리 삭제</li><li><a href="mkdir.html">mkdir</a> — 디렉터리 생성</li><li><a href="rmdir.html">rmdir</a> — 빈 디렉터리 삭제</li></ul><a href="../d0-d1.html#파일-생성-복사-이동-및-삭제">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.gnu.org/software/coreutils/manual/html_node/touch-invocation.html" rel="noopener noreferrer" target="_blank">GNU
+Coreutils — touch</a> — GNU 구현의 사용 형식, 옵션 및 동작 규칙. (개별
+링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/touch.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — touch(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/touch.html" rel="noopener noreferrer" target="_blank">POSIX.1-2024
+— touch</a> — 표준이 정의하는 동작과 옵션. GNU 확장 기능과 구별한다.
+(개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man touch</code></p>
+</div>
+</main></html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>parallel | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-parallel">기능별 본문에서 보기</a></header><main><h3 id="cmd-parallel"><span class="command-name">parallel</span>  여러 독립 작업의 병렬 실행</h3>
+<p>GNU Parallel은 입력 항목마다 명령을 실행할 수 있다. -j는 동시 작업
+수, -k는 입력 순서대로 출력을 유지하는 옵션이다.</p>
+<p><strong>예제</strong></p>
+<div class="sourceCode" id="cb442"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb442-1"><a aria-hidden="true" href="#cb442-1" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'%s\n'</span> A B C <span class="kw">|</span> <span class="ex">parallel</span> <span class="at">-k</span> <span class="at">-j</span> 2 echo {}</span></code></pre></div>
+<p>A, B, C가 순서대로 출력된다. CPU뿐 아니라 메모리와 I/O 사용량에 맞춰
+작업 수를 제한한다.</p>
+<p><strong>작업 단위와 출력 순서</strong></p>
+<div class="sourceCode" id="cb443"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb443-1"><a aria-hidden="true" href="#cb443-1" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'%s\n'</span> A B C <span class="kw">|</span> <span class="ex">parallel</span> <span class="at">-j</span> 2 <span class="at">-k</span> <span class="st">'printf "%s\n" {}'</span></span></code></pre></div>
+<p>고정된 합성 입력에 대해 최대 두 작업을 동시에 실행한다.
+<code>-k</code>는 출력 순서를 보존할 뿐 작업의 실제 완료 순서를 강제하지
+않는다. 파일명에 공백이나 줄바꿈이 있는 경우 입력 구분자와 인용 규칙을
+확인한다. 병렬 작업의 결과 파일이 같은 경로에 기록되지 않도록
+설계한다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="split.html">split</a> — 파일 분할</li><li><a href="csplit.html">csplit</a> — 패턴에 따른 파일 분할</li><li><a href="tee.html">tee</a> — 출력의 복제 및 저장</li><li><a href="xargs.html">xargs</a> — 입력 레코드로 명령 인수 구성</li><li><a href="snakemake.html">snakemake</a> — 파일 의존성 기반 Workflow 실행</li><li><a href="nextflow.html">nextflow</a> — 데이터 흐름 기반 Workflow 실행</li><li><a href="sbatch.html">sbatch</a> — Batch 작업 제출</li></ul><a href="../d0-d1.html#과학-파일과-workflow의-확장-도구">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.gnu.org/software/parallel/parallel.html" rel="noopener noreferrer" target="_blank">GNU
+Parallel manual</a> — 병렬 명령 실행 및 작업 제어. (개별 링크 확인
+예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/parallel.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — parallel(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와
+구현을 확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man parallel</code></p>
+</div>
+</main></html>

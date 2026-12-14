@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>split | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-split">기능별 본문에서 보기</a></header><main><h3 id="cmd-split"><span class="command-name">split</span>  파일 분할</h3>
+<p><code>split</code>은 큰 파일을 작은 파일로 나누는 Utility이다. 전송
+크기에 제한이 있거나 데이터를 여러 작업 단위로 분리해야 할 때 활용한다.
+행 단위 분할은 레코드 경계를 보존하지만, 바이트 단위 분할은 행이나 UTF-8
+문자 중간에서도 끊어질 수 있다. FASTQ와 같이 여러 행이 하나의 레코드를
+이루는 형식은 단순 행 단위 분할에도 주의해야 한다.</p>
+<p><strong>사용 형식</strong></p>
+<div class="sourceCode" id="cb177"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb177-1"><a aria-hidden="true" href="#cb177-1" tabindex="-1"></a><span class="fu">split</span> <span class="pp">[</span><span class="ss">OPTIONS</span><span class="pp">]</span> [INPUT <span class="pp">[</span><span class="ss">PREFIX</span><span class="pp">]</span>]</span></code></pre></div>
+<table>
+<thead>
+<tr class="header">
+<th>옵션</th>
+<th>설명</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>-l N</code></td>
+<td>N행씩 분할</td>
+</tr>
+<tr class="even">
+<td><code>-b SIZE</code></td>
+<td>지정한 바이트 크기로 분할</td>
+</tr>
+<tr class="odd">
+<td><code>-d</code></td>
+<td>숫자 접미사 사용</td>
+</tr>
+<tr class="even">
+<td><code>-a N</code></td>
+<td>접미사 길이 지정</td>
+</tr>
+</tbody>
+</table>
+<p><strong>예제</strong></p>
+<div class="sourceCode" id="cb178"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb178-1"><a aria-hidden="true" href="#cb178-1" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'%s\n'</span> A B C D E <span class="op">&gt;</span> records.txt</span>
+<span id="cb178-2"><a aria-hidden="true" href="#cb178-2" tabindex="-1"></a><span class="fu">split</span> <span class="at">-l</span> 2 <span class="at">-d</span> <span class="at">-a</span> 2 records.txt chunk_</span>
+<span id="cb178-3"><a aria-hidden="true" href="#cb178-3" tabindex="-1"></a><span class="fu">cat</span> chunk_00 chunk_01 chunk_02</span></code></pre></div>
+<pre class="text"><code>A
+B
+C
+D
+E</code></pre>
+<p>조각을 생성할 때 전용 디렉터리를 사용하면 이전 실행의 조각이 섞이는
+문제를 예방할 수 있다. 복원 시에는 이름 순서와 누락 여부를 확인한다.
+관련 명령어: <code>cat</code>, <code>wc</code>,
+<code>sha256sum</code>.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="csplit.html">csplit</a> — 패턴에 따른 파일 분할</li><li><a href="tee.html">tee</a> — 출력의 복제 및 저장</li><li><a href="xargs.html">xargs</a> — 입력 레코드로 명령 인수 구성</li><li><a href="parallel.html">parallel</a> — 여러 독립 작업의 병렬 실행</li></ul><a href="../d0-d1.html#파일-분할과-데이터-흐름">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.gnu.org/software/coreutils/manual/html_node/split-invocation.html" rel="noopener noreferrer" target="_blank">GNU
+Coreutils — split</a> — GNU 구현의 사용 형식, 옵션 및 동작 규칙. (개별
+링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/split.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — split(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/split.html" rel="noopener noreferrer" target="_blank">POSIX.1-2024
+— split</a> — 표준이 정의하는 동작과 옵션. GNU 확장 기능과 구별한다.
+(개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man split</code></p>
+</div>
+</main></html>

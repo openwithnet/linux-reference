@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>tshark | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-tshark">기능별 본문에서 보기</a></header><main><h3 id="cmd-tshark"><span class="command-name">tshark</span>  터미널 기반 패킷 분석</h3>
+<p>Wireshark의 CLI 도구이다. 저장된 PCAP의 필드와 프로토콜을 상세하게
+분석한다.</p>
+<p><strong>예제</strong></p>
+<div class="sourceCode" id="cb332"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb332-1"><a aria-hidden="true" href="#cb332-1" tabindex="-1"></a><span class="ex">tshark</span> <span class="at">--version</span></span></code></pre></div>
+<p>설치된 버전을 확인한다. tcpdump와 필터 문법 및 상세 해석 기능이
+다르다.</p>
+<p><strong>저장된 캡처에서 필드 선택</strong></p>
+<p>Wireshark의 Display Filter와 필드 선택을 사용하면 저장된 패킷을
+구조화된 결과로 조사할 수 있다. 직접 만든 실습 PCAP만 사용한다.</p>
+<div class="sourceCode" id="cb333"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb333-1"><a aria-hidden="true" href="#cb333-1" tabindex="-1"></a><span class="ex">tshark</span> <span class="at">-r</span> demo.pcap <span class="at">-Y</span> <span class="st">"ip"</span> <span class="at">-T</span> fields <span class="at">-e</span> ip.src <span class="at">-e</span> ip.dst</span></code></pre></div>
+<p>IPv4 패킷의 출발지와 목적지 주소를 출력한다. -Y는 표시 필터이며
+tcpdump의 캡처 필터와 문법이 다르다. PCAP에는 민감한 정보가 포함될 수
+있다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="tcpdump.html">tcpdump</a> — 패킷 헤더 및 트래픽 관찰</li><li><a href="ss.html">ss</a> — Socket 및 포트 상태 조사</li><li><a href="nc.html">nc</a> — TCP 및 UDP 연결 실험</li></ul><a href="../d0-d1.html#연결-구성과-패킷-관찰">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.wireshark.org/docs/man-pages/tshark.html" rel="noopener noreferrer" target="_blank">TShark
+manual</a> — 패킷 분석 및 출력 옵션. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/tshark.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — tshark(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man tshark</code></p>
+</div>
+</main></html>

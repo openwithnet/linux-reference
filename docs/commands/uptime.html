@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>uptime | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-uptime">기능별 본문에서 보기</a></header><main><h3 id="cmd-uptime"><span class="command-name">uptime</span>  가동 시간과 시스템 부하</h3>
+<div class="sourceCode" id="cb247"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb247-1"><a aria-hidden="true" href="#cb247-1" tabindex="-1"></a><span class="fu">uptime</span></span></code></pre></div>
+<p>시스템 가동 시간과 1분, 5분, 15분 load average 등을 표시한다. Linux
+load average는 실행 가능한 작업 및 인터럽트 불가능한 대기 상태의 작업
+수를 반영한다. CPU 사용률의 백분율이 아니므로 논리 CPU 수와 I/O 대기를
+함께 고려한다.</p>
+<p><strong>해석 예:</strong> 논리 CPU가 8개인 시스템에서 load average가
+8이라고 해서 CPU 사용률이 정확히 100%라는 뜻은 아니다. CPU 실행 대기
+외에도 인터럽트 불가능한 대기가 포함된다. <code>nproc</code>,
+<code>vmstat 1 3</code>, <code>top</code>을 함께 사용하여 현재 부하의
+원인을 구분한다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="uname.html">uname</a> — Kernel 및 시스템 식별</li><li><a href="hostname.html">hostname</a> — 호스트 이름 확인</li><li><a href="hostnamectl.html">hostnamectl</a> — 시스템 호스트 이름과 정보
+조회</li></ul><a href="../d0-d1.html#시스템-자원의-관찰">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.gnu.org/software/coreutils/manual/html_node/uptime-invocation.html" rel="noopener noreferrer" target="_blank">GNU
+Coreutils — uptime</a> — GNU 구현의 사용 형식, 옵션 및 동작 규칙. (개별
+링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/uptime.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — uptime(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man uptime</code></p>
+</div>
+</main></html>

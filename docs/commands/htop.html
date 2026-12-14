@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>htop | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-htop">기능별 본문에서 보기</a></header><main><h3 id="cmd-htop"><span class="command-name">htop</span>  대화형 프로세스 관찰</h3>
+<div class="sourceCode" id="cb241"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb241-1"><a aria-hidden="true" href="#cb241-1" tabindex="-1"></a><span class="ex">htop</span></span></code></pre></div>
+<p>CPU별 사용량, 메모리, 프로세스 목록을 대화형 화면으로 확인한다. F6은
+정렬 기준 선택, F10은 종료에 일반적으로 사용된다. 프로세스 종료 기능도
+있으므로 선택된 대상을 확인한다. 설치가 필요한 경우가 있으며 화면 구성은
+버전에 따라 다르다.</p>
+<p><strong>CPU와 메모리 화면의 해석</strong></p>
+<p>대화형 프로세스 화면에서 CPU 사용률, 메모리, 프로세스 상태를 반복
+관찰한다. 시스템 전체의 부하와 개별 프로세스의 사용량을 구별한다.</p>
+<div class="sourceCode" id="cb242"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb242-1"><a aria-hidden="true" href="#cb242-1" tabindex="-1"></a><span class="ex">htop</span></span></code></pre></div>
+<p>일반적으로 F6으로 정렬 기준을 선택하고 q로 종료할 수 있다. 버전별 키
+차이가 있을 수 있다. 프로세스 종료 메뉴는 조회와 달리 시스템 상태를
+변경한다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="ps.html">ps</a> — 프로세스 상태 조회</li><li><a href="pstree.html">pstree</a> — 프로세스 계층 조회</li><li><a href="pgrep.html">pgrep</a> — 조건에 맞는 프로세스 찾기</li><li><a href="pidof.html">pidof</a> — 프로그램 이름으로 PID 조회</li><li><a href="top.html">top</a> — 자원 사용 상태의 반복 관찰</li><li><a href="free.html">free</a> — 메모리 사용량 조회</li><li><a href="vmstat.html">vmstat</a> — 프로세스와 메모리 및 CPU 통계</li><li><a href="iostat.html">iostat</a> — CPU 및 저장장치 통계</li></ul><a href="../d0-d1.html#시스템-자원의-관찰">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/htop.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — htop(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man htop</code></p>
+</div>
+</main></html>

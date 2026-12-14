@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>perf | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-perf">기능별 본문에서 보기</a></header><main><h3 id="cmd-perf"><span class="command-name">perf</span>  Kernel 성능 이벤트 관찰</h3>
+<p>CPU 이벤트, 실행 시간 등의 성능 정보를 측정한다. stat은 집계,
+record는 프로파일 데이터 수집이다.</p>
+<p><strong>예제</strong></p>
+<div class="sourceCode" id="cb255"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb255-1"><a aria-hidden="true" href="#cb255-1" tabindex="-1"></a><span class="ex">perf</span> stat <span class="at">--</span> sleep 0.1</span></code></pre></div>
+<p>실행 비용 통계가 표시될 수 있다. Kernel 설정 및 권한으로 제한될 수
+있으며 작은 실행의 수치는 안정적인 Benchmark가 아니다.</p>
+<p><strong>실행 성능의 측정</strong></p>
+<p>perf stat은 실행 시간과 하드웨어 또는 소프트웨어 이벤트의 집계를
+제공한다. 사용 가능한 이벤트는 CPU, 커널 설정 및 권한에 의존한다.</p>
+<div class="sourceCode" id="cb256"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb256-1"><a aria-hidden="true" href="#cb256-1" tabindex="-1"></a><span class="ex">perf</span> stat <span class="at">-e</span> task-clock,context-switches <span class="at">--</span> sleep 0.1</span></code></pre></div>
+<p>실행 환경이 허용하면 task-clock과 context-switches가 표시된다. 권한
+오류는 프로그램 자체의 성능 결함을 의미하지 않는다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="time.html">time</a> — 명령 실행 시간 측정</li><li><a href="timeout.html">timeout</a> — 명령 실행 시간 제한</li><li><a href="ulimit.html">ulimit</a> — Shell과 자식 프로세스의 자원 제한 조회</li><li><a href="prlimit.html">prlimit</a> — 프로세스 자원 제한 조회 및 설정</li><li><a href="stress-ng.html">stress-ng</a> — 제한된 시스템 부하 실험</li><li><a href="vmstat.html">vmstat</a> — 프로세스와 메모리 및 CPU 통계</li><li><a href="mpstat.html">mpstat</a> — CPU별 사용률 관찰</li><li><a href="gdb.html">gdb</a> — 프로그램 내부 상태 디버깅</li></ul><a href="../d0-d1.html#실행-비용과-자원-제한">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/perf.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — perf(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man perf</code></p>
+</div>
+</main></html>

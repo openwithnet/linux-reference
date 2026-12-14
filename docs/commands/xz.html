@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>xz | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-xz">기능별 본문에서 보기</a></header><main><h3 id="cmd-xz"><span class="command-name">xz</span>  xz 형식의 압축 및 해제</h3>
+<p><code>xz</code>는 LZMA2 기반 압축을 제공한다. 높은 압축 수준은 처리
+시간과 메모리 요구량을 늘릴 수 있다. 대용량 데이터에서는 실제 데이터로
+성능을 측정한 뒤 설정을 선택한다.</p>
+<div class="sourceCode" id="cb191"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb191-1"><a aria-hidden="true" href="#cb191-1" tabindex="-1"></a><span class="fu">xz</span> <span class="at">-c</span> ids.txt <span class="op">&gt;</span> ids.txt.xz</span>
+<span id="cb191-2"><a aria-hidden="true" href="#cb191-2" tabindex="-1"></a><span class="fu">xz</span> <span class="at">-dc</span> ids.txt.xz</span></code></pre></div>
+<pre class="text"><code>sample_01</code></pre>
+<p><code>-t</code>는 검사, <code>-T N</code>은 스레드 수 지정이다. 파일
+및 구현에 따라 병렬 처리의 효과가 다르다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="tar.html">tar</a> — 파일 및 디렉터리 묶기</li><li><a href="gzip.html">gzip</a> — gzip 형식의 압축 및 해제</li><li><a href="bzip2.html">bzip2</a> — bzip2 형식의 압축 및 해제</li><li><a href="zstd.html">zstd</a> — Zstandard 압축</li><li><a href="zip.html">zip</a> — ZIP Archive 생성</li><li><a href="unzip.html">unzip</a> — ZIP Archive 열람과 해제</li></ul><a href="../d0-d1.html#archive와-압축-도구의-선택">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://tukaani.org/xz/" rel="noopener noreferrer" target="_blank">XZ Utils 공식 프로젝트</a> — 압축
+및 관련 매뉴얼. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/xz.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — xz(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man xz</code></p>
+</div>
+</main></html>

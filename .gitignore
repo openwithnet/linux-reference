@@ -1,0 +1,5 @@
+source/web/
+source/generated_reference_source/
+source/review.docx
+__pycache__/
+.venv/

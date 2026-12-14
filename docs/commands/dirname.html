@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>dirname | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-dirname">기능별 본문에서 보기</a></header><main><h3 id="cmd-dirname"><span class="command-name">dirname</span>  경로에서 디렉터리 부분 추출</h3>
+<p>마지막 경로 요소를 제거한 문자열을 반환한다. 입력 경로가 실제
+디렉터리를 가리키는지 검사하지 않는다.</p>
+<p><code>dirname NAME...</code> (GNU)</p>
+<div class="sourceCode" id="cb61"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb61-1"><a aria-hidden="true" href="#cb61-1" tabindex="-1"></a><span class="fu">dirname</span> /data/run/sample.tsv</span>
+<span id="cb61-2"><a aria-hidden="true" href="#cb61-2" tabindex="-1"></a><span class="fu">dirname</span> sample.tsv</span></code></pre></div>
+<p>결과는 각각 <code>/data/run</code>, <code>.</code>이다.
+<code>dirname</code>으로 얻은 경로를 <code>mkdir -p</code>에 전달하면
+필요한 출력 디렉터리를 만들 수 있다. 변수로 전달할 때는 따옴표로 감싼다.
+GNU <code>-z</code>는 NUL 종료 출력을 사용한다. 공식 자료: GNU Coreutils
+manual.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="pwd.html">pwd</a> — 현재 작업 디렉터리 확인</li><li><a href="cd.html">cd</a> — 작업 디렉터리 변경</li><li><a href="realpath.html">realpath</a> — 경로 정규화 및 절대 경로 확인</li><li><a href="basename.html">basename</a> — 경로에서 마지막 요소 추출</li><li><a href="readlink.html">readlink</a> — Symbolic Link 대상 확인</li></ul><a href="../d0-d1.html#파일-식별-및-경로-처리">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.gnu.org/software/coreutils/manual/html_node/dirname-invocation.html" rel="noopener noreferrer" target="_blank">GNU
+Coreutils — dirname</a> — GNU 구현의 사용 형식, 옵션 및 동작 규칙. (개별
+링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/dirname.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — dirname(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/dirname.html" rel="noopener noreferrer" target="_blank">POSIX.1-2024
+— dirname</a> — 표준이 정의하는 동작과 옵션. GNU 확장 기능과 구별한다.
+(개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man dirname</code></p>
+</div>
+</main></html>

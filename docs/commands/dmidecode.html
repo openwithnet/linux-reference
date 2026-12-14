@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>dmidecode | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-dmidecode">기능별 본문에서 보기</a></header><main><h3 id="cmd-dmidecode"><span class="command-name">dmidecode</span>  SMBIOS 정보 조회</h3>
+<p>펌웨어가 제공하는 시스템 및 메모리 정보를 조사한다. 일반적으로 관리자
+권한이 필요하며 가상 환경에서는 정보가 다를 수 있다.</p>
+<p><strong>예제</strong></p>
+<div class="sourceCode" id="cb269"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb269-1"><a aria-hidden="true" href="#cb269-1" tabindex="-1"></a><span class="ex">dmidecode</span> <span class="at">--help</span></span></code></pre></div>
+<p>사용 가능한 조회 옵션을 확인한다. 실제 펌웨어 정보 읽기는 별도
+환경에서 수행한다.</p>
+<p><strong>동작 원리와 활용</strong></p>
+<p>SMBIOS가 제공하는 하드웨어 정보를 읽는다. 운영체제가 실제로 이용
+가능한 자원과 펌웨어의 기록이 다를 수 있다. 일반적으로 관리자 권한이
+필요하다.</p>
+<div class="sourceCode" id="cb270"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb270-1"><a aria-hidden="true" href="#cb270-1" tabindex="-1"></a><span class="fu">sudo</span> dmidecode <span class="at">-t</span> memory</span></code></pre></div>
+<p>허가된 장비에서 메모리 장치 정보를 조회한다. 일련번호 등이 포함될 수
+있으므로 공개 전 검토한다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="lspci.html">lspci</a> — PCI 장치 조회</li><li><a href="lsusb.html">lsusb</a> — USB 장치 조회</li><li><a href="lshw.html">lshw</a> — 하드웨어 구성 조사</li></ul><a href="../d0-d1.html#시스템-및-계산-자원-조회">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man8/dmidecode.8.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — dmidecode(8)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와
+구현을 확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man dmidecode</code></p>
+</div>
+</main></html>

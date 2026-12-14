@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>sh | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-sh">기능별 본문에서 보기</a></header><main><h3 id="cmd-sh"><span class="command-name">sh</span>  POSIX 계열 Shell 실행</h3>
+<p>/bin/sh는 배포판이 제공하는 Shell을 가리킨다. Ubuntu에서는 일반적으로
+dash이며 Bash 전용 문법을 가정해서는 안 된다.</p>
+<p><strong>예제</strong></p>
+<div class="sourceCode" id="cb35"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb35-1"><a aria-hidden="true" href="#cb35-1" tabindex="-1"></a><span class="fu">sh</span> <span class="at">-c</span> <span class="st">'printf "%s\n" POSIX'</span></span></code></pre></div>
+<p>POSIX가 출력된다. 배열이나 <code>[[ ]]</code> 등 Bash 전용 기능은
+사용하지 않는다.</p>
+<p><strong>POSIX 문법과 Bash 확장</strong></p>
+<p>스크립트의 첫 줄에 /bin/sh를 지정하면 Bash 전용 배열이나 [[ ]]를
+사용할 수 있다고 가정해서는 안 된다.</p>
+<div class="sourceCode" id="cb36"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb36-1"><a aria-hidden="true" href="#cb36-1" tabindex="-1"></a><span class="fu">sh</span> <span class="at">-c</span> <span class="st">'for item in A B; do printf "%s\n" "$item"; done'</span></span></code></pre></div>
+<p>A와 B가 각각 출력된다. 실행 파일의 실제 구현은 배포판마다 다르며
+POSIX 문법을 사용하면 이식성이 높아진다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="bash.html">bash</a> — Bash 실행 및 스크립트 해석</li><li><a href="source.html">source</a> — 현재 Shell에서 파일 실행</li><li><a href="exec.html">exec</a> — 현재 프로세스를 다른 프로그램으로 대체</li><li><a href="eval.html">eval</a> — 문자열을 Shell 코드로 재해석</li><li><a href="shellcheck.html">shellcheck</a> — Shell Script 정적 분석</li></ul><a href="../d0-d1.html#shell-실행-및-입력출력">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/sh.html" rel="noopener noreferrer" target="_blank">POSIX
+— sh</a> — 표준 Shell의 실행 및 이식성 기준. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/dash.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — dash(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man sh</code></p>
+</div>
+</main></html>

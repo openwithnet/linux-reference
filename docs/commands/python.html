@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>python | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-python">기능별 본문에서 보기</a></header><main><h3 id="cmd-python"><span class="command-name">python</span>  Python 실행 환경 확인</h3>
+<div class="sourceCode" id="cb387"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb387-1"><a aria-hidden="true" href="#cb387-1" tabindex="-1"></a><span class="ex">python3</span> <span class="at">--version</span></span>
+<span id="cb387-2"><a aria-hidden="true" href="#cb387-2" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-c</span> <span class="st">'import sys; print(sys.executable)'</span></span></code></pre></div>
+<p>실제로 사용되는 Python 인터프리터의 버전과 경로를 확인한다.
+Ubuntu에서는 python3 명령이 기본일 수 있으며 python이라는 이름의 존재를
+가정하지 않는다.</p>
+<p><strong>실행 환경 확인</strong></p>
+<p>python이라는 이름이 Python 3를 가리킨다고 모든 배포판에서 가정할 수
+없다. 현재 인터프리터와 패키지 환경을 함께 조사한다.</p>
+<div class="sourceCode" id="cb388"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb388-1"><a aria-hidden="true" href="#cb388-1" tabindex="-1"></a><span class="ex">python</span> <span class="at">-c</span> <span class="st">"import sys; print(sys.executable); print(sys.version)"</span></span></code></pre></div>
+<p>실행 파일 경로와 버전을 확인한다. python이 없으면 python3를 사용한다.
+패키지는 같은 인터프리터의 -m pip로 관리하는 것이 환경 혼동을
+줄인다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="python3.html">python3</a> — Python 3 인터프리터 실행</li><li><a href="venv.html">venv</a> — 독립적인 Python 패키지 환경</li><li><a href="pip.html">pip</a> — Python 패키지 조회 및 관리</li><li><a href="conda.html">conda</a> — 과학 계산용 패키지 환경 관리</li><li><a href="mamba.html">mamba</a> — Conda 계열 환경 및 패키지 관리</li></ul><a href="../d0-d1.html#버전-관리-및-python-실행-환경">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://docs.python.org/3/using/cmdline.html" rel="noopener noreferrer" target="_blank">Python
+command line</a> — 인터프리터 옵션 및 실행 환경. (개별 링크 확인
+예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/python3.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — python3(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>python3 --help</code></p>
+</div>
+</main></html>

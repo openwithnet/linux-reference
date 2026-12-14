@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>cmp | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-cmp">기능별 본문에서 보기</a></header><main><h3 id="cmd-cmp"><span class="command-name">cmp</span>  바이트 단위 비교</h3>
+<p><code>cmp FILE1 FILE2</code>는 첫 번째 차이의 위치를 표시한다.
+<code>-s</code>는 출력 없이 종료 상태만 반환하며 <code>-l</code>은 서로
+다른 바이트를 보고한다. 동일한 파일은 종료 상태 0, 차이가 있으면 1, 실행
+오류는 2(GNU 기준)이다.</p>
+<div class="sourceCode" id="cb67"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb67-1"><a aria-hidden="true" href="#cb67-1" tabindex="-1"></a><span class="fu">cmp</span> old.txt new.txt</span>
+<span id="cb67-2"><a aria-hidden="true" href="#cb67-2" tabindex="-1"></a><span class="fu">cmp</span> <span class="at">-s</span> old.txt old.txt<span class="kw">;</span> <span class="bu">printf</span> <span class="st">'%s\n'</span> <span class="st">"</span><span class="va">$?</span><span class="st">"</span></span></code></pre></div>
+<p>두 번째 결과는 0이다. 큰 바이너리 데이터의 복사 여부 검사에서 직접
+비교가 유용하며 해시 기반 무결성 기록과 목적이 다르다. 공식 자료: GNU
+Diffutils manual.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="diff.html">diff</a> — 텍스트 변경 사항 비교</li><li><a href="comm.html">comm</a> — 정렬된 두 목록의 공통 및 차이 확인</li><li><a href="patch.html">patch</a> — 변경 기록을 파일에 적용</li><li><a href="diff3.html">diff3</a> — 세 파일의 차이 비교</li><li><a href="cksum.html">cksum</a> — Checksum 계산</li><li><a href="md5sum.html">md5sum</a> — MD5 Hash 계산</li><li><a href="sha256sum.html">sha256sum</a> — SHA-256 Hash 계산 및 검사</li></ul><a href="../d0-d1.html#파일-비교-및-변경-사항-적용">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.gnu.org/software/diffutils/manual/" rel="noopener noreferrer" target="_blank">GNU
+Diffutils Manual</a> — 파일 비교와 차이 표현의 원본 설명. (개별 링크
+확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/cmp.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — cmp(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/cmp.html" rel="noopener noreferrer" target="_blank">POSIX.1-2024
+— cmp</a> — 표준이 정의하는 동작과 옵션. GNU 확장 기능과 구별한다. (개별
+링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man cmp</code></p>
+</div>
+</main></html>

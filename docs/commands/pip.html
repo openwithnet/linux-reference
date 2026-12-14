@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>pip | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-pip">기능별 본문에서 보기</a></header><main><h3 id="cmd-pip"><span class="command-name">pip</span>  Python 패키지 조회 및 관리</h3>
+<div class="sourceCode" id="cb390"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb390-1"><a aria-hidden="true" href="#cb390-1" tabindex="-1"></a><span class="bu">.</span> .venv/bin/activate</span>
+<span id="cb390-2"><a aria-hidden="true" href="#cb390-2" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip <span class="at">--version</span></span>
+<span id="cb390-3"><a aria-hidden="true" href="#cb390-3" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip list</span></code></pre></div>
+<p><code>python -m pip</code>는 명시한 인터프리터의 pip를 실행한다. OS
+관리 Python에 무분별하게 패키지를 설치하지 않고 가상환경을 사용한다.
+<code>pip freeze</code>는 설치 상태 기록에 유용하지만 플랫폼을 초월한
+완전한 재현성을 보장하지는 않는다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="python.html">python</a> — Python 실행 환경 확인</li><li><a href="python3.html">python3</a> — Python 3 인터프리터 실행</li><li><a href="venv.html">venv</a> — 독립적인 Python 패키지 환경</li><li><a href="conda.html">conda</a> — 과학 계산용 패키지 환경 관리</li><li><a href="mamba.html">mamba</a> — Conda 계열 환경 및 패키지 관리</li></ul><a href="../d0-d1.html#버전-관리-및-python-실행-환경">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://pip.pypa.io/en/stable/cli/" rel="noopener noreferrer" target="_blank">pip CLI Reference</a> —
+패키지 설치 및 조회 명령. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/pip.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — pip(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man pip</code></p>
+</div>
+</main></html>

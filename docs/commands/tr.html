@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>tr | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-tr">기능별 본문에서 보기</a></header><main><h3 id="cmd-tr"><span class="command-name">tr</span>  문자 변환 및 삭제</h3>
+<p><code>tr</code>은 표준 입력의 문자 집합을 변환하거나 삭제한다.
+파일명을 인수로 받는 일반적인 파일 처리 명령어와 달리 stdin에서 읽는다.
+여러 글자로 구성된 단어를 다른 단어로 치환하는 일반적인 문자열 치환
+도구는 아니다.</p>
+<div class="sourceCode" id="cb128"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb128-1"><a aria-hidden="true" href="#cb128-1" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'%s\n'</span> <span class="st">'sample-01'</span> <span class="kw">|</span> <span class="va">LC_ALL</span><span class="op">=</span>C <span class="fu">tr</span> <span class="st">'[:lower:]'</span> <span class="st">'[:upper:]'</span></span></code></pre></div>
+<pre class="text"><code>SAMPLE-01</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th>옵션</th>
+<th>의미</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>-d</code></td>
+<td>지정 문자 삭제</td>
+</tr>
+<tr class="even">
+<td><code>-s</code></td>
+<td>지정 문자들의 연속 반복 축소</td>
+</tr>
+<tr class="odd">
+<td><code>-c</code></td>
+<td>첫 번째 문자 집합의 여집합 사용</td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb130"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb130-1"><a aria-hidden="true" href="#cb130-1" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'A\r\nB\r\n'</span> <span class="kw">|</span> <span class="fu">tr</span> <span class="at">-d</span> <span class="st">'\r'</span></span>
+<span id="cb130-2"><a aria-hidden="true" href="#cb130-2" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'A    B\n'</span> <span class="kw">|</span> <span class="fu">tr</span> <span class="at">-s</span> <span class="st">' '</span></span></code></pre></div>
+<pre class="text"><code>A
+B
+A B</code></pre>
+<p>첫 번째 예제는 CR 문자를 모두 제거한다. 일반적인 CRLF 텍스트의
+변환에는 활용할 수 있지만 데이터 내부의 CR도 삭제한다. 두 번째는 연속
+공백을 하나로 축소한다. GNU tr의 다중 바이트 문자 지원은 제한적이므로
+Unicode 문자열의 일반적인 변환에는 Python 등의 적절한 문자열 도구를
+사용한다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="sed.html">sed</a> — 행 기반 텍스트 편집</li><li><a href="awk.html">awk</a> — 레코드와 필드 기반 데이터 처리</li><li><a href="cut.html">cut</a> — 지정된 필드 또는 위치 추출</li></ul><a href="../d0-d1.html#텍스트-변환과-필드-처리">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.gnu.org/software/coreutils/manual/html_node/tr-invocation.html" rel="noopener noreferrer" target="_blank">GNU
+Coreutils — tr</a> — GNU 구현의 사용 형식, 옵션 및 동작 규칙. (개별 링크
+확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/tr.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — tr(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/tr.html" rel="noopener noreferrer" target="_blank">POSIX.1-2024
+— tr</a> — 표준이 정의하는 동작과 옵션. GNU 확장 기능과 구별한다. (개별
+링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man tr</code></p>
+</div>
+</main></html>

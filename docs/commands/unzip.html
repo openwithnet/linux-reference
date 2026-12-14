@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>unzip | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-unzip">기능별 본문에서 보기</a></header><main><h3 id="cmd-unzip"><span class="command-name">unzip</span>  ZIP Archive 열람과 해제</h3>
+<p>ZIP 내부 목록을 조사하거나 압축을 해제한다. -l은 목록, -t는 무결성
+검사, -d는 출력 경로이다.</p>
+<p><strong>예제</strong></p>
+<div class="sourceCode" id="cb206"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb206-1"><a aria-hidden="true" href="#cb206-1" tabindex="-1"></a><span class="fu">unzip</span> <span class="at">-l</span> demo.zip</span></code></pre></div>
+<p>앞서 만든 Archive의 파일 목록이 표시된다. 신뢰하지 않는 Archive는
+격리된 새 디렉터리에서 검사한다.</p>
+<p><strong>검사와 별도 경로에 풀기</strong></p>
+<p>-t는 Archive 검사를, -l은 목록을 표시한다. -d는 추출 위치를 지정한다.
+직접 생성한 demo.zip으로 실습한다.</p>
+<div class="sourceCode" id="cb207"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb207-1"><a aria-hidden="true" href="#cb207-1" tabindex="-1"></a><span class="fu">unzip</span> <span class="at">-t</span> demo.zip</span>
+<span id="cb207-2"><a aria-hidden="true" href="#cb207-2" tabindex="-1"></a><span class="va">d</span><span class="op">=</span><span class="va">$(</span><span class="fu">mktemp</span> <span class="at">-d</span><span class="va">)</span></span>
+<span id="cb207-3"><a aria-hidden="true" href="#cb207-3" tabindex="-1"></a><span class="fu">unzip</span> demo.zip <span class="at">-d</span> <span class="st">"</span><span class="va">$d</span><span class="st">"</span></span>
+<span id="cb207-4"><a aria-hidden="true" href="#cb207-4" tabindex="-1"></a><span class="fu">cat</span> <span class="st">"</span><span class="va">$d</span><span class="st">/demo.txt"</span></span></code></pre></div>
+<p>sample이 출력된다. 실제 외부 Archive에서는 경로 및 심볼릭 링크, 압축
+해제 크기, 덮어쓰기 가능성을 확인한다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="tar.html">tar</a> — 파일 및 디렉터리 묶기</li><li><a href="gzip.html">gzip</a> — gzip 형식의 압축 및 해제</li><li><a href="bzip2.html">bzip2</a> — bzip2 형식의 압축 및 해제</li><li><a href="xz.html">xz</a> — xz 형식의 압축 및 해제</li><li><a href="zstd.html">zstd</a> — Zstandard 압축</li><li><a href="zip.html">zip</a> — ZIP Archive 생성</li><li><a href="gunzip.html">gunzip</a> — gzip 압축 해제</li><li><a href="zcat.html">zcat</a> — gzip 압축 내용을 표준 출력으로 전달</li></ul><a href="../d0-d1.html#압축-파일의-열람과-교환">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/unzip.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — unzip(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man unzip</code></p>
+</div>
+</main></html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>service | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-service">기능별 본문에서 보기</a></header><main><h3 id="cmd-service"><span class="command-name">service</span>  서비스 관리 호환 인터페이스</h3>
+<p>서비스 상태 조회 및 제어를 제공하는 호환 명령이다. systemd 환경에서는
+systemctl이 더 직접적인 정보를 제공한다.</p>
+<p><strong>예제</strong></p>
+<div class="sourceCode" id="cb356"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb356-1"><a aria-hidden="true" href="#cb356-1" tabindex="-1"></a><span class="ex">service</span> <span class="at">--status-all</span></span></code></pre></div>
+<p>지원 환경에서 서비스 상태 목록을 조회한다. 서비스를 시작하거나
+중지하는 예제는 운영 시스템에서 수행하지 않는다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="systemctl.html">systemctl</a> — systemd 서비스 관리</li><li><a href="journalctl.html">journalctl</a> — 서비스 및 시스템 로그 조회</li><li><a href="dmesg.html">dmesg</a> — Kernel 메시지 조회</li><li><a href="logger.html">logger</a> — 시스템 로그에 메시지 기록</li></ul><a href="../d0-d1.html#패키지-조회와-서비스-호환-도구">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man8/service.8.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — service(8)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man service</code></p>
+</div>
+</main></html>

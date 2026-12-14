@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>rsync | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-rsync">기능별 본문에서 보기</a></header><main><h3 id="cmd-rsync"><span class="command-name">rsync</span>  파일 및 디렉터리 동기화</h3>
+<div class="sourceCode" id="cb325"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb325-1"><a aria-hidden="true" href="#cb325-1" tabindex="-1"></a><span class="fu">rsync</span> <span class="at">-avn</span> experiment/ backup/</span>
+<span id="cb325-2"><a aria-hidden="true" href="#cb325-2" tabindex="-1"></a><span class="fu">rsync</span> <span class="at">-av</span> experiment/ backup/</span></code></pre></div>
+<p>첫 줄은 Dry Run이며 실제 변경을 하지 않는다. 두 번째는 복사를
+실행한다. 원본 경로 끝의 <code>/</code>는 디렉터리 자체가 아니라 그
+내용물을 대상으로 하는 의미를 가진다. <code>-a</code>는 Archive 모드,
+<code>-v</code>는 상세 표시, <code>-n</code>은 Dry Run이다. 원격
+전송에는 <code>USER@SERVER:PATH</code>를 사용할 수 있다.
+<code>--delete</code>는 대상의 여분 파일을 삭제하므로 실제 실행 전에 Dry
+Run 결과를 확인해야 한다.</p>
+<p><strong>전송 범위 비교</strong> — <code>rsync -a src/ dst/</code>는
+src의 내용을 dst에 복사하지만 <code>rsync -a src dst/</code>는
+일반적으로 dst 아래 src 디렉터리를 만든다. <code>-i</code>는 변경 항목을
+표시한다. <code>-c</code>는 기본 크기·수정 시간 비교 대신 checksum
+비교를 사용하므로 파일 전체를 읽는 비용이 증가할 수 있다. 동기화는
+버전별 백업이나 복구 가능성을 자동 보장하지 않는다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="ssh.html">ssh</a> — 원격 Shell과 명령 실행</li><li><a href="scp.html">scp</a> — 원격 파일 복사</li><li><a href="sftp.html">sftp</a> — 대화형 파일 전송</li></ul><a href="../d0-d1.html#ssh-접속-및-원격-데이터-전송">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://download.samba.org/pub/rsync/rsync.1" rel="noopener noreferrer" target="_blank">rsync
+manual</a> — 동기화 옵션과 전송 방식. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/rsync.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — rsync(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man rsync</code></p>
+</div>
+</main></html>

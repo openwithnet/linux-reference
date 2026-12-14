@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>vmstat | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-vmstat">기능별 본문에서 보기</a></header><main><h3 id="cmd-vmstat"><span class="command-name">vmstat</span>  프로세스와 메모리 및 CPU 통계</h3>
+<p><code>vmstat</code>은 실행 대기 중인 프로세스, 메모리, Swap, 블록 I/O
+및 CPU 통계를 함께 보여준다. 첫 보고서는 부팅 이후 평균을 포함하며 이후
+보고서는 지정한 간격의 변화를 나타낸다.</p>
+<div class="sourceCode" id="cb230"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb230-1"><a aria-hidden="true" href="#cb230-1" tabindex="-1"></a><span class="fu">vmstat</span> 1 3</span></code></pre></div>
+<p><code>r</code>은 실행 가능한 작업, <code>si</code>와
+<code>so</code>는 Swap 입출력, <code>us</code>와 <code>sy</code>는
+사용자 및 Kernel CPU 시간 비율, <code>wa</code>는 I/O 대기 관련 CPU 시간
+비율을 나타낸다. 단일 수치만으로 병목을 확정하지 않는다. 공식 자료:
+https://man7.org/linux/man-pages/man5/proc.5.html 및 각 도구의
+<code>man</code> 페이지.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="free.html">free</a> — 메모리 사용량 조회</li><li><a href="iostat.html">iostat</a> — CPU 및 저장장치 통계</li><li><a href="pidstat.html">pidstat</a> — 프로세스별 자원 통계</li><li><a href="mpstat.html">mpstat</a> — CPU별 사용률 관찰</li><li><a href="top.html">top</a> — 자원 사용 상태의 반복 관찰</li><li><a href="htop.html">htop</a> — 대화형 프로세스 관찰</li><li><a href="stress-ng.html">stress-ng</a> — 제한된 시스템 부하 실험</li><li><a href="perf.html">perf</a> — Kernel 성능 이벤트 관찰</li></ul><a href="../d0-d1.html#시스템-자원-관찰">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/vmstat.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — vmstat(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man vmstat</code></p>
+</div>
+</main></html>

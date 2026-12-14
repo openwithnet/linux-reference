@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>sinfo | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-sinfo">기능별 본문에서 보기</a></header><main><h3 id="cmd-sinfo"><span class="command-name">sinfo</span>  Cluster 자원 및 Partition 상태 조회</h3>
+<div class="sourceCode" id="cb423"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb423-1"><a aria-hidden="true" href="#cb423-1" tabindex="-1"></a><span class="ex">sinfo</span> <span class="at">-s</span></span></code></pre></div>
+<p>Partition 및 노드 상태를 요약한다. 실제 제출 권한, 자원 제한 및 Queue
+정책은 기관의 설명을 참조한다.</p>
+<p><strong>동작 원리와 활용</strong></p>
+<p>Partition 및 노드의 상태를 조회한다. idle, alloc, down 등은 자원
+상태를 나타내며 현재 사용자가 해당 자원을 요청할 수 있다는 보장은
+아니다.</p>
+<div class="sourceCode" id="cb424"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb424-1"><a aria-hidden="true" href="#cb424-1" tabindex="-1"></a><span class="ex">sinfo</span> <span class="at">-o</span> <span class="st">"%P %a %D %t"</span></span></code></pre></div>
+<p>Partition, 가용 상태, 노드 수와 상태를 표시한다. 실제 Cluster에서
+검증한다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="sbatch.html">sbatch</a> — Batch 작업 제출</li><li><a href="srun.html">srun</a> — Slurm 작업 또는 Job Step 실행</li><li><a href="salloc.html">salloc</a> — 대화형 자원 할당</li><li><a href="squeue.html">squeue</a> — 대기 및 실행 중인 작업 조회</li><li><a href="sacct.html">sacct</a> — 실행 이력 및 자원 사용 기록</li><li><a href="scancel.html">scancel</a> — 작업 취소</li></ul><a href="../d0-d1.html#hpc-자원-요청-및-상태-확인">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://slurm.schedmd.com/sinfo.html" rel="noopener noreferrer" target="_blank">Slurm — sinfo</a> —
+스케줄러 명령의 인수와 상태, 자원 관련 옵션. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/sinfo.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — sinfo(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man sinfo</code></p>
+</div>
+</main></html>

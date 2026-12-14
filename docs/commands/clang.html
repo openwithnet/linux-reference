@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>clang | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-clang">기능별 본문에서 보기</a></header><main><h3 id="cmd-clang"><span class="command-name">clang</span>  LLVM 기반 C 컴파일러 Driver</h3>
+<div class="sourceCode" id="cb366"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb366-1"><a aria-hidden="true" href="#cb366-1" tabindex="-1"></a><span class="fu">clang</span> <span class="at">-Wall</span> <span class="at">-Wextra</span> <span class="at">-g</span> hello.c <span class="at">-o</span> hello_clang</span></code></pre></div>
+<p>GCC와 유사한 기본 옵션을 사용할 수 있으나 모든 확장 옵션이나 진단
+결과가 같지는 않다. 복수 컴파일러에서 확인하는 것은 이식성 검토에
+유용하다.</p>
+<p><strong>구문 검사와 진단</strong></p>
+<p>-fsyntax-only는 구문 및 의미 검사를 수행하지만 Object File을 만들지
+않는다. 실제 실행 검증과는 구별된다.</p>
+<div class="sourceCode" id="cb367"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb367-1"><a aria-hidden="true" href="#cb367-1" tabindex="-1"></a><span class="fu">clang</span> <span class="at">-Wall</span> <span class="at">-Wextra</span> <span class="at">-fsyntax-only</span> hello.c</span></code></pre></div>
+<p>정상 소스에서는 보통 출력 없이 성공한다. 컴파일러별 경고의 차이는
+표준 준수 및 이식성 검토의 단서가 된다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="gcc.html">gcc</a> — C 프로그램 빌드</li><li><a href="g-plus-plus.html">g++</a> — C++ 프로그램 빌드</li><li><a href="make.html">make</a> — 의존성에 기반한 빌드 실행</li><li><a href="cmake.html">cmake</a> — 빌드 구성 생성</li><li><a href="ninja.html">ninja</a> — 빌드 규칙 실행</li><li><a href="pkg-config.html">pkg-config</a> — 라이브러리 빌드 설정 조회</li></ul><a href="../d0-d1.html#소스코드에서-실행-파일까지">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://clang.llvm.org/docs/CommandGuide/clang.html" rel="noopener noreferrer" target="_blank">Clang
+command guide</a> — 컴파일러 실행 옵션. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/clang.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — clang(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man clang</code></p>
+</div>
+</main></html>

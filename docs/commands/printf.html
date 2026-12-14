@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>printf | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-printf">기능별 본문에서 보기</a></header><main><h3 id="cmd-printf"><span class="command-name">printf</span>  형식을 지정한 출력</h3>
+<p>고정된 Format String에 값을 전달하여 일관된 출력을 만든다.
+<code>echo</code>와 달리 줄바꿈과 형식을 명시할 수 있다.</p>
+<p><strong>예제</strong></p>
+<div class="sourceCode" id="cb40"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb40-1"><a aria-hidden="true" href="#cb40-1" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'%s\t%.2f\n'</span> TP53 12.5</span></code></pre></div>
+<p>TP53과 12.50이 Tab으로 구분되어 출력된다. 외부 문자열을 Format String
+자체로 사용하지 않는다.</p>
+<p><strong>동작 원리와 활용</strong></p>
+<p>첫 인수는 출력 형식이다. 사용자 데이터는 형식 문자열에 직접 넣지 않고
+<code>%s</code>의 인수로 전달한다. <code>echo</code>와 달리 줄바꿈을
+명시한다.</p>
+<div class="sourceCode" id="cb41"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb41-1"><a aria-hidden="true" href="#cb41-1" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'%s\t%.2f\n'</span> TP53 12.5</span></code></pre></div>
+<p>TP53과 12.50이 Tab으로 구분된다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="echo.html">echo</a> — 간단한 문자열 출력</li><li><a href="read.html">read</a> — 입력을 Shell 변수에 저장</li><li><a href="test.html">test</a> — 조건의 참·거짓 판정</li><li><a href="true.html">true</a> — 성공 상태 반환</li><li><a href="false.html">false</a> — 실패 상태 반환</li></ul><a href="../d0-d1.html#shell-실행-및-입력출력">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.gnu.org/software/coreutils/manual/html_node/printf-invocation.html" rel="noopener noreferrer" target="_blank">GNU
+Coreutils — printf</a> — GNU 구현의 사용 형식, 옵션 및 동작 규칙. (개별
+링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/printf.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — printf(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/printf.html" rel="noopener noreferrer" target="_blank">POSIX.1-2024
+— printf</a> — 표준이 정의하는 동작과 옵션. GNU 확장 기능과 구별한다.
+(개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man printf</code></p>
+</div>
+</main></html>

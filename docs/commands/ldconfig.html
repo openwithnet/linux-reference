@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>ldconfig | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-ldconfig">기능별 본문에서 보기</a></header><main><h3 id="cmd-ldconfig"><span class="command-name">ldconfig</span>  공유 라이브러리 캐시 관리</h3>
+<p>공유 라이브러리 검색에 이용되는 캐시와 링크를 관리한다. -p는 현재
+캐시 조회이다.</p>
+<p><strong>예제</strong></p>
+<div class="sourceCode" id="cb394"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb394-1"><a aria-hidden="true" href="#cb394-1" tabindex="-1"></a><span class="ex">ldconfig</span> <span class="at">-p</span></span></code></pre></div>
+<p>캐시된 라이브러리 목록을 출력한다. 기본 실행은 시스템 설정에 영향을
+줄 수 있으므로 조회 모드만 사용한다.</p>
+<p><strong>링크 시점과 실행 시점의 구분</strong></p>
+<div class="sourceCode" id="cb395"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb395-1"><a aria-hidden="true" href="#cb395-1" tabindex="-1"></a><span class="ex">readelf</span> <span class="at">-d</span> ./hello <span class="kw">|</span> <span class="fu">grep</span> NEEDED</span>
+<span id="cb395-2"><a aria-hidden="true" href="#cb395-2" tabindex="-1"></a><span class="ex">ldconfig</span> <span class="at">-p</span> <span class="kw">|</span> <span class="fu">grep</span> <span class="st">'libc.so'</span></span></code></pre></div>
+<p>첫 명령은 ELF에 기록된 의존성 이름을, 두 번째 명령은 시스템의 공유
+라이브러리 캐시 후보를 보여준다. 캐시 조회가 실제 로딩 경로를 보장하지
+않는다. <code>ldd</code>는 신뢰하는 실행 파일에 한정하여 실제 의존성
+해석을 확인한다. <code>ldconfig</code>를 옵션 없이 관리자 권한으로
+실행하는 예제는 시스템을 변경하므로 여기서는 제외한다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="ld.html">ld</a> — Object File 링크</li><li><a href="ar.html">ar</a> — 정적 라이브러리 Archive 관리</li><li><a href="nm.html">nm</a> — 심볼 조사</li><li><a href="objdump.html">objdump</a> — 바이너리 및 기계어 조사</li><li><a href="readelf.html">readelf</a> — ELF 구조 조사</li><li><a href="ldd.html">ldd</a> — 공유 라이브러리 의존성 조사</li><li><a href="pkg-config.html">pkg-config</a> — 라이브러리 빌드 설정 조회</li><li><a href="strings.html">strings</a> — 바이너리에서 인쇄 가능한 문자열 조사</li></ul><a href="../d0-d1.html#바이너리-라이브러리와-개발-지원">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man8/ldconfig.8.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — ldconfig(8)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와
+구현을 확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man ldconfig</code></p>
+</div>
+</main></html>

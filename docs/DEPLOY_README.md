@@ -1,0 +1,1 @@
+v1.0 Release Candidate — unpublished. Read Control Tower handoff before publishing. Open linux-reference/index.html locally. Copy only linux-reference/ to confirmed GitHub Pages publishing root. Do not overwrite other site files. External link and actual browser QA remain open.

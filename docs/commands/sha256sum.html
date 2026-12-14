@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>sha256sum | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-sha256sum">기능별 본문에서 보기</a></header><main><h3 id="cmd-sha256sum"><span class="command-name">sha256sum</span>  SHA-256 Hash 계산 및 검사</h3>
+<p><code>sha256sum</code>은 SHA-256 Hash를 계산하거나 <code>-c</code>
+옵션으로 기록된 Hash와 현재 파일을 비교한다. 데이터 수집 단계에서
+Manifest를 기록하면 후속 복사 및 분석 단계의 파일 변경 여부를 확인할 수
+있다.</p>
+<div class="sourceCode" id="cb201"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb201-1"><a aria-hidden="true" href="#cb201-1" tabindex="-1"></a><span class="fu">sha256sum</span> sample.txt <span class="op">&gt;</span> checksums.txt</span>
+<span id="cb201-2"><a aria-hidden="true" href="#cb201-2" tabindex="-1"></a><span class="fu">sha256sum</span> <span class="at">-c</span> checksums.txt</span></code></pre></div>
+<pre class="text"><code>sample.txt: OK</code></pre>
+<p><strong>실무 활용</strong></p>
+<div class="sourceCode" id="cb203"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb203-1"><a aria-hidden="true" href="#cb203-1" tabindex="-1"></a><span class="fu">find</span> experiment <span class="at">-type</span> f <span class="at">-print0</span> <span class="kw">|</span> <span class="fu">sort</span> <span class="at">-z</span> <span class="kw">|</span> <span class="fu">xargs</span> <span class="at">-0</span> <span class="at">-r</span> sha256sum <span class="op">&gt;</span> experiment.sha256</span>
+<span id="cb203-2"><a aria-hidden="true" href="#cb203-2" tabindex="-1"></a><span class="fu">sha256sum</span> <span class="at">-c</span> experiment.sha256</span></code></pre></div>
+<p>GNU 도구를 기준으로 작성한 예이다. 파일명에 공백이 있어도 안전하게
+전달하도록 NUL 구분자를 사용한다. Manifest는 탐색 대상 밖에 작성하며,
+실행 중 데이터가 변경되지 않도록 한다. 공격자가 파일과 Manifest를 동시에
+바꿀 수 있는 상황에서는 신뢰할 수 있는 별도 채널이나 전자서명이
+필요하다. 공식 문서: https://www.gnu.org/software/coreutils/manual/</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="cksum.html">cksum</a> — Checksum 계산</li><li><a href="md5sum.html">md5sum</a> — MD5 Hash 계산</li><li><a href="cmp.html">cmp</a> — 바이트 단위 비교</li><li><a href="gpg.html">gpg</a> — 파일 서명 및 암호화 도구</li><li><a href="openssl.html">openssl</a> — 암호 및 TLS 관련 도구</li></ul><a href="../d0-d1.html#데이터-무결성-검사">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.gnu.org/software/coreutils/manual/html_node/sha256sum-invocation.html" rel="noopener noreferrer" target="_blank">GNU
+Coreutils — sha256sum</a> — GNU 구현의 사용 형식, 옵션 및 동작 규칙.
+(개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/sha256sum.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — sha256sum(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와
+구현을 확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man sha256sum</code></p>
+</div>
+</main></html>

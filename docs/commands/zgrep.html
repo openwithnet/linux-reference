@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>zgrep | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-zgrep">기능별 본문에서 보기</a></header><main><h3 id="cmd-zgrep"><span class="command-name">zgrep</span>  gzip 압축 텍스트 검색</h3>
+<p><code>zgrep</code>은 gzip 압축 데이터를 검색할 때 임시로 전체 압축
+해제 파일을 저장하지 않아도 되도록 한다. 압축 데이터는 검색 과정에서
+해제되므로 색인 검색은 아니며, 대용량 파일에서는 CPU 및 I/O 비용이
+발생한다.</p>
+<div class="sourceCode" id="cb126"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb126-1"><a aria-hidden="true" href="#cb126-1" tabindex="-1"></a><span class="fu">gzip</span> <span class="at">-c</span> run.log <span class="op">&gt;</span> run.log.gz</span>
+<span id="cb126-2"><a aria-hidden="true" href="#cb126-2" tabindex="-1"></a><span class="fu">zgrep</span> <span class="at">-n</span> <span class="st">'ERROR'</span> run.log.gz</span></code></pre></div>
+<pre class="text"><code>2:ERROR sample_02 timeout
+4:ERROR sample_04 timeout</code></pre>
+<p><code>gzip -dc run.log.gz | grep -n ERROR</code>도 유사한 역할을
+한다. 이 방식은 해제 과정과 검색 과정의 종료 상태를 각각 조사할 수
+있다는 장점이 있다. <code>zgrep</code>의 옵션 지원은 구현에 따라 다르며
+모든 grep 옵션이 동일하게 동작하는 것은 아니다. FASTQ 파일은 여러 행이
+한 레코드를 구성하므로 단순 행 검색을 완전한 레코드 검증으로 간주하지
+않는다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="grep.html">grep</a> — 패턴에 일치하는 행 검색</li><li><a href="rg.html">rg</a> — 여러 파일의 빠른 내용 검색</li><li><a href="gunzip.html">gunzip</a> — gzip 압축 해제</li><li><a href="gzip.html">gzip</a> — gzip 형식의 압축 및 해제</li><li><a href="zcat.html">zcat</a> — gzip 압축 내용을 표준 출력으로 전달</li><li><a href="unzip.html">unzip</a> — ZIP Archive 열람과 해제</li></ul><a href="../d0-d1.html#문자열-검색과-필터링">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.gnu.org/software/gzip/manual/" rel="noopener noreferrer" target="_blank">GNU Gzip
+Manual</a> — gzip 계열 압축 및 관련 유틸리티의 문서. (개별 링크 확인
+예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/zgrep.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — zgrep(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man zgrep</code></p>
+</div>
+</main></html>

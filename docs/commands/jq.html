@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>jq | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-jq">기능별 본문에서 보기</a></header><main><h3 id="cmd-jq"><span class="command-name">jq</span>  JSON 구조 검색 및 변환</h3>
+<p>JSON 객체와 배열을 파싱하고 Filter를 적용한다. <code>-r</code>은
+문자열 값을 JSON 인용부호 없이 출력한다.</p>
+<p><strong>예제</strong></p>
+<div class="sourceCode" id="cb166"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb166-1"><a aria-hidden="true" href="#cb166-1" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'%s\n'</span> <span class="st">'{"sample":"RNA01","value":12.5}'</span> <span class="kw">|</span> <span class="ex">jq</span> <span class="at">-r</span> <span class="st">'.sample'</span></span></code></pre></div>
+<p>RNA01이 출력된다. 누락된 키와 null, 오류를 구별할 필요가 있으면
+<code>-e</code> 및 명시적인 검사를 사용한다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="yq.html">yq</a> — YAML 구조 검색 및 변환</li><li><a href="awk.html">awk</a> — 레코드와 필드 기반 데이터 처리</li></ul><a href="../d0-d1.html#구조화된-데이터와-변환">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://jqlang.org/manual/" rel="noopener noreferrer" target="_blank">jq Manual</a> — JSON 필터,
+표현식 및 변환. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/jq.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — jq(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man jq</code></p>
+</div>
+</main></html>

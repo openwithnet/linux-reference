@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>g-plus-plus | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-g-plus-plus">기능별 본문에서 보기</a></header><main><h3 id="cmd-g-plus-plus"><span class="command-name">g++</span>  C++ 프로그램 빌드</h3>
+<div class="sourceCode" id="cb364"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb364-1"><a aria-hidden="true" href="#cb364-1" tabindex="-1"></a><span class="ex">g++</span> <span class="at">-Wall</span> <span class="at">-g</span> hello.cpp <span class="at">-o</span> hello_cpp</span></code></pre></div>
+<p>앞의 hello.c를 hello.cpp로 복사하여 실습할 수 있다. C++ 소스를
+컴파일하고 기본적으로 필요한 C++ 런타임 라이브러리도 링크한다. gcc와
+g++의 언어 및 링크 기본값을 구별한다.</p>
+<p><strong>C++ 표준과 링크</strong></p>
+<p>C++의 언어 표준을 명시하면 컴파일러 기본값에 따른 차이를 줄일 수
+있다. 다음은 앞의 hello.cpp를 이용한다.</p>
+<div class="sourceCode" id="cb365"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb365-1"><a aria-hidden="true" href="#cb365-1" tabindex="-1"></a><span class="ex">g++</span> <span class="at">-std</span><span class="op">=</span>c++17 <span class="at">-Wall</span> <span class="at">-Wextra</span> hello.cpp <span class="at">-o</span> hello_cpp</span>
+<span id="cb365-2"><a aria-hidden="true" href="#cb365-2" tabindex="-1"></a><span class="ex">./hello_cpp</span></span></code></pre></div>
+<p>OpenWith가 출력된다. -std는 언어 모드를 선택하며 모든 라이브러리 및
+플랫폼 호환성을 보장하지 않는다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="gcc.html">gcc</a> — C 프로그램 빌드</li><li><a href="clang.html">clang</a> — LLVM 기반 C 컴파일러 Driver</li><li><a href="make.html">make</a> — 의존성에 기반한 빌드 실행</li><li><a href="cmake.html">cmake</a> — 빌드 구성 생성</li><li><a href="ninja.html">ninja</a> — 빌드 규칙 실행</li><li><a href="pkg-config.html">pkg-config</a> — 라이브러리 빌드 설정 조회</li></ul><a href="../d0-d1.html#소스코드에서-실행-파일까지">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://gcc.gnu.org/onlinedocs/gcc/" rel="noopener noreferrer" target="_blank">GCC Manual</a> —
+컴파일 및 링크 옵션, 언어별 설정. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/g++.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — g++(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man g++</code></p>
+</div>
+</main></html>

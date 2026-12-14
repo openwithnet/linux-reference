@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>umask | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-umask">기능별 본문에서 보기</a></header><main><h3 id="cmd-umask"><span class="command-name">umask</span>  새 파일의 기본 권한 제한</h3>
+<p><code>umask</code>는 새 파일을 생성하는 과정에서 요청된 권한 중
+제거할 비트를 설정한다. 일반적인 파일 생성 요청은 666, 디렉터리 생성
+요청은 777이므로 027의 mask를 적용하면 각각 640과 750이 된다. 이는 단순
+뺄셈이 아니라 비트 연산이며 프로그램의 요청 모드와 기본 ACL에 따라
+결과가 달라질 수 있다.</p>
+<div class="sourceCode" id="cb287"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb287-1"><a aria-hidden="true" href="#cb287-1" tabindex="-1"></a><span class="kw">(</span> <span class="bu">umask</span> 027<span class="kw">;</span> <span class="fu">touch</span> new.txt<span class="kw">;</span> <span class="fu">mkdir</span> newdir<span class="kw">;</span> <span class="fu">stat</span> <span class="at">-c</span> <span class="st">'%a %n'</span> new.txt newdir <span class="kw">)</span></span></code></pre></div>
+<pre class="text"><code>640 new.txt
+750 newdir</code></pre>
+<p>괄호 안은 Subshell이므로 현재 Shell의 mask는 변경하지 않는다. 새
+파일과 디렉터리가 없는 실습 디렉터리에서 실행한다. 기존 파일의 권한은
+<code>umask</code>로 변경되지 않는다.</p>
+<p><strong>비교 실습</strong> — umask는 기존 파일을 변경하지 않는다. 새
+파일은 프로그램이 요청하는 권한에서 마스크의 비트를 제외해 생성된다.
+기본 ACL이 있는 디렉터리에서는 결과가 달라질 수 있다.</p>
+<div class="sourceCode" id="cb289"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb289-1"><a aria-hidden="true" href="#cb289-1" tabindex="-1"></a><span class="va">work</span><span class="op">=</span><span class="va">$(</span><span class="fu">mktemp</span> <span class="at">-d</span><span class="va">)</span></span>
+<span id="cb289-2"><a aria-hidden="true" href="#cb289-2" tabindex="-1"></a><span class="kw">(</span><span class="bu">umask</span> 027<span class="kw">;</span> <span class="fu">touch</span> <span class="st">"</span><span class="va">$work</span><span class="st">/data"</span><span class="kw">;</span> <span class="fu">mkdir</span> <span class="st">"</span><span class="va">$work</span><span class="st">/results"</span><span class="kw">)</span></span>
+<span id="cb289-3"><a aria-hidden="true" href="#cb289-3" tabindex="-1"></a><span class="fu">stat</span> <span class="at">-c</span> <span class="st">'%a %n'</span> <span class="st">"</span><span class="va">$work</span><span class="st">/data"</span> <span class="st">"</span><span class="va">$work</span><span class="st">/results"</span></span></code></pre></div>
+<p>일반적인 기본 ACL 없는 환경에서 파일은 640, 디렉터리는 750이다.
+Subshell을 사용하여 부모 Shell의 umask를 보존한다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="chown.html">chown</a> — 파일 소유권 변경</li><li><a href="chgrp.html">chgrp</a> — 파일 소유 그룹 변경</li><li><a href="chmod.html">chmod</a> — 파일 접근 권한 변경</li><li><a href="ls.html">ls</a> — 파일 및 디렉터리 목록 확인</li><li><a href="stat.html">stat</a> — 파일 속성 조회</li><li><a href="id.html">id</a> — 사용자 및 그룹 식별</li><li><a href="getfacl.html">getfacl</a> — ACL 조회</li><li><a href="setfacl.html">setfacl</a> — ACL 설정</li></ul><a href="../d0-d1.html#파일-접근-권한의-이해">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.gnu.org/software/bash/manual/html_node/Bash-Builtins.html" rel="noopener noreferrer" target="_blank">GNU
+Bash — 내장 명령</a> — Bash 내장 명령과 실행 환경을 확인한다. (개별 링크
+확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/bash.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — bash(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>help umask</code></p>
+</div>
+</main></html>

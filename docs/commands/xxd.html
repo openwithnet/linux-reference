@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>xxd | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-xxd">기능별 본문에서 보기</a></header><main><h3 id="cmd-xxd"><span class="command-name">xxd</span>  16진수 덤프 생성 및 역변환</h3>
+<p>바이트 오프셋과 16진수 및 문자 표현을 함께 표시한다.
+<code>-r</code>은 지원 형식의 덤프를 바이트로 복원할 수 있다.</p>
+<p><strong>예제</strong></p>
+<div class="sourceCode" id="cb105"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb105-1"><a aria-hidden="true" href="#cb105-1" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'ABC'</span> <span class="kw">|</span> <span class="ex">xxd</span> <span class="at">-p</span></span></code></pre></div>
+<p>414243이 출력된다. 덤프에서 복원할 때는 대상 파일을 덮어쓰지 않도록
+새 경로를 사용한다.</p>
+<p><strong>16진수 표현과 원래 바이트</strong></p>
+<p>-p는 주소와 문자 열을 제외한 단순 16진수 표현을 출력한다. -r -p는 그
+표현을 바이트로 복원한다.</p>
+<div class="sourceCode" id="cb106"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb106-1"><a aria-hidden="true" href="#cb106-1" tabindex="-1"></a><span class="bu">printf</span> ABC <span class="kw">|</span> <span class="ex">xxd</span> <span class="at">-p</span></span>
+<span id="cb106-2"><a aria-hidden="true" href="#cb106-2" tabindex="-1"></a><span class="bu">printf</span> 414243 <span class="kw">|</span> <span class="ex">xxd</span> <span class="at">-r</span> <span class="at">-p</span></span></code></pre></div>
+<p>첫 출력은 414243이고 두 번째 출력은 ABC이다. 16진수 표기는 인코딩이나
+암호화와 구별해야 한다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="od.html">od</a> — 바이트 및 수치 표현 검사</li><li><a href="hexdump.html">hexdump</a> — 바이너리의 16진수 표현</li><li><a href="file.html">file</a> — 파일 형식 조사</li><li><a href="strings.html">strings</a> — 바이너리에서 인쇄 가능한 문자열 조사</li></ul><a href="../d0-d1.html#파일-내용형식임시-작업-공간">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/xxd.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — xxd(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man xxd</code></p>
+</div>
+</main></html>

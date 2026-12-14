@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>nohup | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-nohup">기능별 본문에서 보기</a></header><main><h3 id="cmd-nohup"><span class="command-name">nohup</span>  연결 종료에 따른 SIGHUP 무시</h3>
+<p><code>nohup</code>은 실행할 프로그램이 SIGHUP을 무시하도록 설정한다.
+자동으로 Background 실행을 수행하지 않으므로 필요하면
+<code>&amp;</code>를 함께 사용한다.</p>
+<div class="sourceCode" id="cb227"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb227-1"><a aria-hidden="true" href="#cb227-1" tabindex="-1"></a><span class="fu">nohup</span> bash <span class="at">-c</span> <span class="st">'sleep 1; printf "%s\n" done'</span> <span class="op">&gt;</span> run.log <span class="dv">2</span><span class="op">&gt;&amp;</span><span class="dv">1</span> <span class="kw">&amp;</span></span>
+<span id="cb227-2"><a aria-hidden="true" href="#cb227-2" tabindex="-1"></a><span class="va">worker</span><span class="op">=</span><span class="va">$!</span></span>
+<span id="cb227-3"><a aria-hidden="true" href="#cb227-3" tabindex="-1"></a><span class="bu">wait</span> <span class="st">"</span><span class="va">$worker</span><span class="st">"</span></span>
+<span id="cb227-4"><a aria-hidden="true" href="#cb227-4" tabindex="-1"></a><span class="fu">cat</span> run.log</span></code></pre></div>
+<pre class="text"><code>done</code></pre>
+<p>터미널 연결 종료 이후의 실행 지속은 서비스 정책, 세션 관리자, HPC
+Scheduler 등에 따라 달라질 수 있다. 장기 실행 관리에는
+<code>tmux</code>, <code>screen</code>, systemd 또는 HPC Scheduler가 더
+적합할 수 있다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="jobs.html">jobs</a> — 현재 Shell의 Job 조회</li><li><a href="bg.html">bg</a> — 정지된 Job을 Background에서 재개</li><li><a href="fg.html">fg</a> — Job을 Foreground로 이동</li><li><a href="wait.html">wait</a> — 자식 작업의 종료 대기</li><li><a href="disown.html">disown</a> — Bash Job 목록에서 분리</li><li><a href="tmux.html">tmux</a> — 터미널 세션 관리</li><li><a href="screen.html">screen</a> — 터미널 세션 유지</li></ul><a href="../d0-d1.html#shell-job과-장시간-실행">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.gnu.org/software/coreutils/manual/html_node/nohup-invocation.html" rel="noopener noreferrer" target="_blank">GNU
+Coreutils — nohup</a> — GNU 구현의 옵션 및 사용 방법. (개별 링크 확인
+예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/nohup.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — nohup(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/nohup.html" rel="noopener noreferrer" target="_blank">POSIX.1-2024
+— nohup</a> — 표준이 정의하는 동작과 옵션. GNU 확장 기능과 구별한다.
+(개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man nohup</code></p>
+</div>
+</main></html>

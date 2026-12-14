@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>ln | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-ln">기능별 본문에서 보기</a></header><main><h3 id="cmd-ln"><span class="command-name">ln</span>  링크 생성</h3>
+<p><code>ln</code> — make links between files.</p>
+<p>기본적으로 hard link를 생성하며 <code>-s</code>를 사용하면 symbolic
+link를 생성한다.</p>
+<p>Hard link는 같은 파일시스템의 동일 inode를 가리키는 새로운 디렉터리
+항목이다. Symbolic link는 별도 파일 객체로서 대상 경로 문자열을 갖는다.
+상대적인 심볼릭 링크의 대상은 링크가 위치한 디렉터리를 기준으로
+해석한다. 일반적인 Linux 환경에서 디렉터리 hard link 생성은 제한되며
+파일시스템을 가로질러 hard link를 만들 수 없다.</p>
+<figure>
+<img alt="Figure II-3. Hard links and symbolic links" src="../assets/inodes.png" style="width:95.0%"/>
+<figcaption aria-hidden="true">Figure II-3. Hard links and symbolic
+links</figcaption>
+</figure>
+<p><strong>사용 형식</strong></p>
+<p><code>ln [OPTION]... TARGET LINK_NAME</code></p>
+<p><strong>예제</strong></p>
+<div class="sourceCode" id="cb56"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb56-1"><a aria-hidden="true" href="#cb56-1" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'sample\n'</span> <span class="op">&gt;</span> original.txt</span>
+<span id="cb56-2"><a aria-hidden="true" href="#cb56-2" tabindex="-1"></a><span class="fu">ln</span> original.txt hard.txt</span>
+<span id="cb56-3"><a aria-hidden="true" href="#cb56-3" tabindex="-1"></a><span class="fu">ln</span> <span class="at">-s</span> original.txt sym.txt</span>
+<span id="cb56-4"><a aria-hidden="true" href="#cb56-4" tabindex="-1"></a><span class="fu">stat</span> <span class="at">-c</span> <span class="st">'%d:%i %h %n'</span> original.txt hard.txt</span>
+<span id="cb56-5"><a aria-hidden="true" href="#cb56-5" tabindex="-1"></a><span class="fu">readlink</span> sym.txt</span></code></pre></div>
+<p>original.txt와 hard.txt는 장치 및 inode가 동일하고 link count는
+2이다. sym.txt는 별개의 링크이며 readlink는 저장된 대상 경로를
+출력한다.</p>
+<p><strong>주요 옵션 및 Expression</strong></p>
+<p><code>-s</code>: symbolic link. <code>-i</code>: 기존 대상 교체 전
+확인. <code>-v</code>: 처리 내역 표시. <code>-T</code>: 대상 디렉터리
+해석 방지(GNU).</p>
+<p><strong>실무 활용</strong></p>
+<p><code>ln -s dataset-v2 current</code>로 버전별 데이터셋의 현재 선택을
+표현할 수 있다. 기존 current의 교체 및 동시 접근은 별도 정책을 요구한다.
+링크만 복사할 것인지 실제 데이터를 복사할 것인지 구분한다.</p>
+<p><strong>다른 명령어와의 조합</strong></p>
+<p><code>ls -li</code>와 <code>stat</code>으로 hard link 관계를 조사하고
+<code>readlink</code>와 <code>realpath</code>로 symbolic link의 대상 및
+해석 경로를 조사한다.</p>
+<p><strong>흔히 발생하는 오류</strong></p>
+<p>hard link는 독립적인 백업이 아니다. 한 이름을 통해 파일 내용을
+수정하면 다른 이름에서도 변경된 내용을 볼 수 있다. symbolic link는
+대상이 삭제되면 dangling link가 될 수 있다. 대상이 존재하지 않아도
+symbolic link 자체는 생성 가능하다.</p>
+<p><strong>주의사항</strong></p>
+<p>강제 링크 교체를 수행하기 전에 기존 대상이 일반 파일인지 링크인지
+확인한다. 중요한 데이터의 보존을 hard link 하나에 의존하지 않는다.</p>
+<p><strong>구현 및 호환성</strong></p>
+<p>GNU 옵션 및 파일시스템별 링크 지원을 확인한다.</p>
+<p><strong>관련 명령어</strong></p>
+<p><code>stat</code>, <code>ls</code>, <code>readlink</code>,
+<code>realpath</code>, <code>unlink</code>, <code>cp</code>.</p>
+<p><strong>공식 참고자료</strong></p>
+<p>https://www.gnu.org/software/coreutils/manual/</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="cp.html">cp</a> — 파일 및 디렉터리 복사</li><li><a href="stat.html">stat</a> — 파일 속성 조회</li><li><a href="readlink.html">readlink</a> — Symbolic Link 대상 확인</li><li><a href="realpath.html">realpath</a> — 경로 정규화 및 절대 경로 확인</li></ul><a href="../d0-d1.html#파일-속성과-링크">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.gnu.org/software/coreutils/manual/html_node/ln-invocation.html" rel="noopener noreferrer" target="_blank">GNU
+Coreutils — ln</a> — GNU 구현의 사용 형식, 옵션 및 동작 규칙. (개별 링크
+확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/ln.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — ln(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/ln.html" rel="noopener noreferrer" target="_blank">POSIX.1-2024
+— ln</a> — 표준이 정의하는 동작과 옵션. GNU 확장 기능과 구별한다. (개별
+링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man ln</code></p>
+</div>
+</main></html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>yq | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-yq">기능별 본문에서 보기</a></header><main><h3 id="cmd-yq"><span class="command-name">yq</span>  YAML 구조 검색 및 변환</h3>
+<p>동일한 실행 이름을 쓰는 여러 구현이 있어 문법을 확인해야 한다. Mike
+Farah 구현과 Python 기반 yq의 옵션 및 출력 방식이 다를 수 있다.</p>
+<p><strong>예제</strong></p>
+<div class="sourceCode" id="cb167"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb167-1"><a aria-hidden="true" href="#cb167-1" tabindex="-1"></a><span class="ex">yq</span> <span class="at">--version</span></span></code></pre></div>
+<p>설치된 구현을 먼저 확인한다. 구현이 확인되기 전에는 다른 yq의 명령을
+그대로 사용하지 않는다.</p>
+<p><strong>동작 원리와 활용</strong></p>
+<p>YAML의 구조를 기준으로 값을 조회한다. Mike Farah yq와 Python 기반
+yq는 옵션과 구현이 다르므로 먼저 설치된 구현을 확인한다. 다음은 Mike
+Farah v4 기준이다.</p>
+<div class="sourceCode" id="cb168"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb168-1"><a aria-hidden="true" href="#cb168-1" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'sample: RNA01\n'</span> <span class="kw">|</span> <span class="ex">yq</span> <span class="st">'.sample'</span> <span class="at">-</span></span></code></pre></div>
+<p>RNA01을 출력한다. 해당 구현이 설치된 환경에서 검증한다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="jq.html">jq</a> — JSON 구조 검색 및 변환</li><li><a href="awk.html">awk</a> — 레코드와 필드 기반 데이터 처리</li></ul><a href="../d0-d1.html#구조화된-데이터와-변환">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://mikefarah.gitbook.io/yq/" rel="noopener noreferrer" target="_blank">Mike Farah yq</a> — Go
+기반 yq 구현의 문서. Python 기반 yq와 다르다. (개별 링크 확인 예정)</li>
+<li><a href="https://kislyuk.github.io/yq/" rel="noopener noreferrer" target="_blank">Python yq</a> — jq 기반 yq
+구현의 문서. 설치된 구현을 확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/yq.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — yq(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man yq</code></p>
+</div>
+</main></html>

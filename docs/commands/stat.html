@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>stat | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-stat">기능별 본문에서 보기</a></header><main><h3 id="cmd-stat"><span class="command-name">stat</span>  파일 속성 조회</h3>
+<p><code>stat</code> — display file or filesystem status.</p>
+<p>파일의 유형, 크기, inode, 권한, 소유권, 시간 정보 등을 조회한다.</p>
+<p>논리적 파일 크기와 실제 할당 블록은 같지 않을 수 있다. sparse file이
+대표적인 예이다. inode 번호는 파일시스템 내에서 의미를 갖는다. 파일의
+식별에는 장치 식별자와 inode 번호의 조합을 고려한다. ctime은 inode 상태
+변경 시간이다.</p>
+<p><strong>사용 형식</strong></p>
+<p><code>stat [OPTION]... FILE...</code></p>
+<p><strong>예제</strong></p>
+<p><code>stat sample.tsv</code> 및
+<code>stat -c '%s %a %n' sample.tsv</code>.</p>
+<p><strong>주요 옵션 및 Expression</strong></p>
+<p><code>-L</code>: 심볼릭 링크 역참조. <code>-c FORMAT</code>: 출력
+형식 지정. <code>-f</code>: 파일 대신 파일시스템 상태 조회. GNU 형식
+<code>%s</code>: byte 크기, <code>%i</code>: inode 번호,
+<code>%h</code>: hard link 수, <code>%a</code>: 숫자 권한,
+<code>%d</code>: 장치 번호, <code>%y</code>: mtime.</p>
+<p><strong>실무 활용</strong></p>
+<p><code>stat -c '%d:%i %h %n' sample.tsv alias.tsv</code>로 두 이름의
+장치와 inode 정보를 비교한다. 동일 파일 객체를 가리키는지 판단하는 데
+도움이 된다.</p>
+<p><strong>다른 명령어와의 조합</strong></p>
+<p><code>stat -c '%s' sample.tsv</code>와
+<code>du -B1 sample.tsv</code>로 논리 크기와 할당 공간의 차이를
+조사한다. 압축, 공유 블록 등 파일시스템의 특성에 따라 해석이 달라질 수
+있다.</p>
+<p><strong>흔히 발생하는 오류</strong></p>
+<p>inode 번호가 같다는 이유만으로 서로 다른 파일시스템의 파일을 동일하게
+판단하면 안 된다. 타임스탬프도 내용의 동일성을 보장하지 않는다.</p>
+<p><strong>주의사항</strong></p>
+<p>조회 전용이지만 경로, 소유자, 시간 정보 공개 시 민감한 정보가 포함될
+수 있다.</p>
+<p><strong>구현 및 호환성</strong></p>
+<p>GNU stat의 <code>-c</code> 형식은 BSD 계열 stat과 다르다.</p>
+<p><strong>관련 명령어</strong></p>
+<p><code>ls</code>, <code>file</code>, <code>ln</code>, <code>du</code>,
+<code>find</code>.</p>
+<p><strong>공식 참고자료</strong></p>
+<p>https://www.gnu.org/software/coreutils/manual/</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="ls.html">ls</a> — 파일 및 디렉터리 목록 확인</li><li><a href="file.html">file</a> — 파일 형식 조사</li><li><a href="ln.html">ln</a> — 링크 생성</li><li><a href="cp.html">cp</a> — 파일 및 디렉터리 복사</li><li><a href="readlink.html">readlink</a> — Symbolic Link 대상 확인</li><li><a href="realpath.html">realpath</a> — 경로 정규화 및 절대 경로 확인</li><li><a href="chown.html">chown</a> — 파일 소유권 변경</li><li><a href="chgrp.html">chgrp</a> — 파일 소유 그룹 변경</li></ul><a href="../d0-d1.html#파일-속성과-링크">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.gnu.org/software/coreutils/manual/html_node/stat-invocation.html" rel="noopener noreferrer" target="_blank">GNU
+Coreutils — stat</a> — GNU 구현의 사용 형식, 옵션 및 동작 규칙. (개별
+링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/stat.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — stat(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man stat</code></p>
+</div>
+</main></html>

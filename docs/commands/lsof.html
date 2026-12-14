@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>lsof | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-lsof">기능별 본문에서 보기</a></header><main><h3 id="cmd-lsof"><span class="command-name">lsof</span>  열린 파일 및 소켓 확인</h3>
+<div class="sourceCode" id="cb245"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb245-1"><a aria-hidden="true" href="#cb245-1" tabindex="-1"></a><span class="ex">lsof</span> <span class="at">-p</span> <span class="va">$$</span></span></code></pre></div>
+<p>현재 Shell의 열린 파일 등을 조회한다. Linux에서는 소켓도 파일
+디스크립터로 표현된다. <code>lsof +L1</code>은 링크 수가 1 미만인 열린
+파일을 조사할 때 유용하다. 삭제한 파일이 프로세스에 의해 계속 열려 있어
+공간이 회수되지 않는 상황에서 <code>df</code>와 <code>du</code>의 차이를
+분석하는 단서가 된다. 다른 사용자의 정보는 권한에 의해 제한된다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="df.html">df</a> — 파일시스템 공간 조회</li><li><a href="du.html">du</a> — 파일 및 디렉터리 공간 사용량 조회</li><li><a href="lsblk.html">lsblk</a> — 블록 장치 구조 조회</li><li><a href="findmnt.html">findmnt</a> — 마운트 관계 확인</li><li><a href="pmap.html">pmap</a> — 프로세스의 메모리 매핑</li><li><a href="ps.html">ps</a> — 프로세스 상태 조회</li><li><a href="free.html">free</a> — 메모리 사용량 조회</li></ul><a href="../d0-d1.html#시스템-자원의-관찰">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man8/lsof.8.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — lsof(8)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man lsof</code></p>
+</div>
+</main></html>

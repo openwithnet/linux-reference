@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>ssh-add | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-ssh-add">기능별 본문에서 보기</a></header><main><h3 id="cmd-ssh-add"><span class="command-name">ssh-add</span>  Agent에 키 등록 및 조회</h3>
+<div class="sourceCode" id="cb322"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb322-1"><a aria-hidden="true" href="#cb322-1" tabindex="-1"></a><span class="fu">ssh-add</span> ./demo_key</span>
+<span id="cb322-2"><a aria-hidden="true" href="#cb322-2" tabindex="-1"></a><span class="fu">ssh-add</span> <span class="at">-l</span></span></code></pre></div>
+<p>실행 중인 Agent에 실습용 개인 키를 등록하고 등록된 키 지문을
+조회한다. <code>-d</code>는 지정한 키를 Agent에서 제거한다. 키 파일
+자체를 삭제하는 명령은 아니다.</p>
+<p><strong>활용 및 해석</strong></p>
+<p><code>ssh-add -t 600 ./demo_key</code>는 실습 키를 600초 동안
+등록한다. <code>ssh-add -l</code>은 지문 목록, <code>ssh-add -L</code>은
+공개키 목록을 표시한다. 별도로 만든 실습 키만 사용하며 개인키 내용을
+출력하거나 공유하지 않는다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="ssh.html">ssh</a> — 원격 Shell과 명령 실행</li><li><a href="ssh-keygen.html">ssh-keygen</a> — SSH 키 생성 및 확인</li><li><a href="ssh-agent.html">ssh-agent</a> — SSH 인증 Agent 관리</li></ul><a href="../d0-d1.html#ssh-접속-및-원격-데이터-전송">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://man.openbsd.org/ssh-add.1" rel="noopener noreferrer" target="_blank">OpenSSH — ssh-add(1)</a>
+— OpenSSH 계열 원본 매뉴얼. Ubuntu 버전과 차이가 있을 수 있다. (개별
+링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/ssh-add.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — ssh-add(1)</a> — Ubuntu 24.04 공식 매뉴얼. 사용 형식과 옵션 및
+주의사항을 확인한다. (확인)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man ssh-add</code></p>
+</div>
+</main></html>

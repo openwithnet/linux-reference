@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>csplit | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-csplit">기능별 본문에서 보기</a></header><main><h3 id="cmd-csplit"><span class="command-name">csplit</span>  패턴에 따른 파일 분할</h3>
+<p>지정한 패턴이나 행 번호를 기준으로 파일을 여러 조각으로 나눈다. 단순
+크기 분할의 split과 구별한다.</p>
+<p><strong>예제</strong></p>
+<div class="sourceCode" id="cb175"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb175-1"><a aria-hidden="true" href="#cb175-1" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'A\nSECTION\nB\n'</span> <span class="op">&gt;</span> demo.txt</span>
+<span id="cb175-2"><a aria-hidden="true" href="#cb175-2" tabindex="-1"></a><span class="fu">csplit</span> <span class="at">-f</span> part- demo.txt <span class="st">'/^SECTION$/'</span></span></code></pre></div>
+<p>part-00과 part-01을 만들며 각 조각의 바이트 수를 출력한다. 새 임시
+디렉터리에서 실행한다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="split.html">split</a> — 파일 분할</li><li><a href="tee.html">tee</a> — 출력의 복제 및 저장</li><li><a href="xargs.html">xargs</a> — 입력 레코드로 명령 인수 구성</li><li><a href="parallel.html">parallel</a> — 여러 독립 작업의 병렬 실행</li></ul><a href="../d0-d1.html#구조화된-데이터와-변환">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.gnu.org/software/coreutils/manual/html_node/csplit-invocation.html" rel="noopener noreferrer" target="_blank">GNU
+Coreutils — csplit</a> — GNU 구현의 옵션 및 사용 방법. (개별 링크 확인
+예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/csplit.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — csplit(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man csplit</code></p>
+</div>
+</main></html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>systemctl | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-systemctl">기능별 본문에서 보기</a></header><main><h3 id="cmd-systemctl"><span class="command-name">systemctl</span>  systemd 서비스 관리</h3>
+<div class="sourceCode" id="cb339"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb339-1"><a aria-hidden="true" href="#cb339-1" tabindex="-1"></a><span class="ex">systemctl</span> list-units <span class="at">--type</span><span class="op">=</span>service <span class="at">--state</span><span class="op">=</span>running</span>
+<span id="cb339-2"><a aria-hidden="true" href="#cb339-2" tabindex="-1"></a><span class="ex">systemctl</span> status ssh.service</span></code></pre></div>
+<p>첫 번째는 현재 실행 중인 서비스 Unit을 조회한다. 두 번째는 Ubuntu의
+OpenSSH 서비스가 설치된 경우 상태를 확인한다. <code>start</code>와
+<code>enable</code>은 다르다. start는 현재 시작을, enable은 일반적으로
+부팅 시 자동 시작을 위한 설정을 뜻한다. WSL 및 컨테이너에서는 systemd가
+PID 1로 실행되지 않을 수 있다.</p>
+<p><strong>상태 조사와 설정 조사</strong></p>
+<div class="sourceCode" id="cb340"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb340-1"><a aria-hidden="true" href="#cb340-1" tabindex="-1"></a><span class="ex">systemctl</span> is-active ssh.service</span>
+<span id="cb340-2"><a aria-hidden="true" href="#cb340-2" tabindex="-1"></a><span class="ex">systemctl</span> is-enabled ssh.service</span>
+<span id="cb340-3"><a aria-hidden="true" href="#cb340-3" tabindex="-1"></a><span class="ex">systemctl</span> cat ssh.service</span></code></pre></div>
+<p>각각 현재 활성 상태, 부팅 시 활성화 설정, Unit 정의를 조회한다.
+<code>is-active</code> 및 <code>is-enabled</code>의 비정상 종료 상태가
+반드시 명령 실행 자체의 오류를 의미하지는 않는다.
+<code>daemon-reload</code>는 Unit 정의를 다시 읽는 기능이며 실행
+서비스의 설정을 자동으로 다시 읽는 것은 아니다. systemd가 동작하는
+허가된 환경에서 검증한다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="service.html">service</a> — 서비스 관리 호환 인터페이스</li><li><a href="journalctl.html">journalctl</a> — 서비스 및 시스템 로그 조회</li><li><a href="dmesg.html">dmesg</a> — Kernel 메시지 조회</li><li><a href="logger.html">logger</a> — 시스템 로그에 메시지 기록</li></ul><a href="../d0-d1.html#서비스-로그-및-kernel-메시지">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.freedesktop.org/software/systemd/man/latest/systemctl.html" rel="noopener noreferrer" target="_blank">systemd
+— systemctl</a> — 최신 upstream 매뉴얼. Ubuntu 설치 버전과 비교한다.
+(개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/systemctl.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — systemctl(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와
+구현을 확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man systemctl</code></p>
+</div>
+</main></html>

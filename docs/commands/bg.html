@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>bg | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-bg">기능별 본문에서 보기</a></header><main><h3 id="cmd-bg"><span class="command-name">bg</span>  정지된 Job을 Background에서 재개</h3>
+<p>대화형 Bash에서 Foreground 작업 중 Ctrl-Z를 누르면 일반적으로 작업이
+정지된다. <code>bg</code>는 이 작업을 Background에서 다시 실행한다.</p>
+<div class="sourceCode" id="cb221"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb221-1"><a aria-hidden="true" href="#cb221-1" tabindex="-1"></a><span class="co"># 대화형 Bash에서 실행: sleep 30 후 Ctrl-Z 입력</span></span>
+<span id="cb221-2"><a aria-hidden="true" href="#cb221-2" tabindex="-1"></a><span class="bu">bg</span> %1</span></code></pre></div>
+<p><code>%1</code>은 Job 번호 1을 뜻한다. 실제 번호는
+<code>jobs</code>로 확인한다. 터미널 입력을 요구하는 Background 작업은
+다시 정지될 수 있다.</p>
+<p><strong>동작 원리와 활용</strong></p>
+<p>정지된 Job을 백그라운드에서 계속 실행한다. 현재 대화형 Shell의 Job
+Control이 활성화되어 있어야 한다.</p>
+<div class="sourceCode" id="cb222"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb222-1"><a aria-hidden="true" href="#cb222-1" tabindex="-1"></a><span class="fu">sleep</span> 60</span>
+<span id="cb222-2"><a aria-hidden="true" href="#cb222-2" tabindex="-1"></a><span class="co"># Ctrl-Z를 눌러 정지한 뒤</span></span>
+<span id="cb222-3"><a aria-hidden="true" href="#cb222-3" tabindex="-1"></a><span class="bu">jobs</span></span>
+<span id="cb222-4"><a aria-hidden="true" href="#cb222-4" tabindex="-1"></a><span class="bu">bg</span> %+</span>
+<span id="cb222-5"><a aria-hidden="true" href="#cb222-5" tabindex="-1"></a><span class="bu">jobs</span></span></code></pre></div>
+<p>현재 Job이 Running 상태로 바뀐다. 대화형 터미널에서 직접 확인하며
+실습 후 wait로 종료를 기다린다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="jobs.html">jobs</a> — 현재 Shell의 Job 조회</li><li><a href="fg.html">fg</a> — Job을 Foreground로 이동</li><li><a href="wait.html">wait</a> — 자식 작업의 종료 대기</li><li><a href="disown.html">disown</a> — Bash Job 목록에서 분리</li><li><a href="nohup.html">nohup</a> — 연결 종료에 따른 SIGHUP 무시</li></ul><a href="../d0-d1.html#shell-job과-장시간-실행">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.gnu.org/software/bash/manual/html_node/Bash-Builtins.html" rel="noopener noreferrer" target="_blank">GNU
+Bash — 내장 명령</a> — Bash 내장 명령과 실행 환경을 확인한다. (개별 링크
+확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/bash.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — bash(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/bg.html" rel="noopener noreferrer" target="_blank">POSIX.1-2024
+— bg</a> — 표준이 정의하는 동작과 옵션. GNU 확장 기능과 구별한다. (개별
+링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>help bg</code></p>
+</div>
+</main></html>

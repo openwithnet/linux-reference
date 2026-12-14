@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>scp | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-scp">기능별 본문에서 보기</a></header><main><h3 id="cmd-scp"><span class="command-name">scp</span>  원격 파일 복사</h3>
+<div class="sourceCode" id="cb323"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb323-1"><a aria-hidden="true" href="#cb323-1" tabindex="-1"></a><span class="fu">scp</span> results.tsv USER@SERVER:~/results.tsv</span></code></pre></div>
+<p>로컬 파일을 원격 서버로 복사한다. 반대 방향으로 복사하려면 원격
+경로를 먼저 지정한다. <code>-r</code>은 디렉터리 복사, <code>-P</code>는
+포트 지정이다. 현대 OpenSSH의 scp는 기본적으로 SFTP 프로토콜을 사용한다.
+기존 파일 덮어쓰기와 원격 경로를 확인한다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="ssh.html">ssh</a> — 원격 Shell과 명령 실행</li><li><a href="sftp.html">sftp</a> — 대화형 파일 전송</li><li><a href="rsync.html">rsync</a> — 파일 및 디렉터리 동기화</li></ul><a href="../d0-d1.html#ssh-접속-및-원격-데이터-전송">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://man.openbsd.org/scp.1" rel="noopener noreferrer" target="_blank">OpenSSH — scp(1)</a> —
+OpenSSH 계열 원본 매뉴얼. Ubuntu 버전과 차이가 있을 수 있다. (개별 링크
+확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/scp.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — scp(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man scp</code></p>
+</div>
+</main></html>

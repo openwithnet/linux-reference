@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>squeue | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-squeue">기능별 본문에서 보기</a></header><main><h3 id="cmd-squeue"><span class="command-name">squeue</span>  대기 및 실행 중인 작업 조회</h3>
+<div class="sourceCode" id="cb421"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb421-1"><a aria-hidden="true" href="#cb421-1" tabindex="-1"></a><span class="ex">squeue</span> <span class="at">-u</span> <span class="st">"</span><span class="va">$USER</span><span class="st">"</span></span></code></pre></div>
+<p>자신의 작업 상태를 조회한다. PD는 Pending, R은 Running을 의미한다.
+대기 상태의 이유를 확인하고 단순히 오래 기다린다는 이유만으로 작업
+실패라고 판단하지 않는다.</p>
+<p><strong>대기 이유와 시간 확인</strong></p>
+<div class="sourceCode" id="cb422"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb422-1"><a aria-hidden="true" href="#cb422-1" tabindex="-1"></a><span class="ex">squeue</span> <span class="at">-u</span> <span class="st">"</span><span class="va">$USER</span><span class="st">"</span> <span class="at">-o</span> <span class="st">'%.18i %.9P %.8T %.10M %.30R'</span></span></code></pre></div>
+<p>Job ID, Partition, 상태, 실행 시간, 대기 이유 또는 노드 정보를
+조회한다. 대기 이유가 Resources이면 자원 할당을 기다리는 상태일 수
+있으며 Priority는 우선순위와 관련된다. 상태 및 사유는 순간 관찰 결과이고
+Cluster 정책에 따라 달라진다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="sbatch.html">sbatch</a> — Batch 작업 제출</li><li><a href="srun.html">srun</a> — Slurm 작업 또는 Job Step 실행</li><li><a href="salloc.html">salloc</a> — 대화형 자원 할당</li><li><a href="sinfo.html">sinfo</a> — Cluster 자원 및 Partition 상태 조회</li><li><a href="sacct.html">sacct</a> — 실행 이력 및 자원 사용 기록</li><li><a href="scancel.html">scancel</a> — 작업 취소</li></ul><a href="../d0-d1.html#hpc-자원-요청-및-상태-확인">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://slurm.schedmd.com/squeue.html" rel="noopener noreferrer" target="_blank">Slurm — squeue</a> —
+스케줄러 명령의 인수와 상태, 자원 관련 옵션. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/squeue.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — squeue(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man squeue</code></p>
+</div>
+</main></html>

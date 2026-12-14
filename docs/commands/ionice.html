@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>ionice | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-ionice">기능별 본문에서 보기</a></header><main><h3 id="cmd-ionice"><span class="command-name">ionice</span>  I/O 우선순위 조회 및 설정</h3>
+<div class="sourceCode" id="cb233"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb233-1"><a aria-hidden="true" href="#cb233-1" tabindex="-1"></a><span class="ex">ionice</span> <span class="at">-p</span> <span class="va">$$</span></span>
+<span id="cb233-2"><a aria-hidden="true" href="#cb233-2" tabindex="-1"></a><span class="ex">ionice</span> <span class="at">-c</span> 3 sh <span class="at">-c</span> <span class="st">'echo background-io'</span></span></code></pre></div>
+<p>첫 번째 명령은 현재 Shell의 I/O 클래스와 우선순위를 조회한다. 두 번째
+명령은 idle I/O 클래스로 간단한 작업을 실행한다. 실제 I/O 성능은 블록
+장치와 스케줄러, cgroup 및 작업 특성에 따라 달라지며 이 예제는 성능
+개선을 검증하는 것이 아니다.</p>
+<p><strong>클래스 비교:</strong> <code>-c 2</code>는 best-effort,
+<code>-c 3</code>은 idle 클래스이다. best-effort의 <code>-n</code>은
+0~7이며 작은 값이 높은 우선순위를 뜻한다. 실시간 클래스는 다른 작업에
+영향을 미칠 수 있어 일반 연구 작업에 기본값으로 권하지 않는다.
+<code>ionice</code> 설정과 실제 장치 처리량은 별개의 관찰 대상이다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="nice.html">nice</a> — CPU 우선순위를 조정하여 실행</li><li><a href="renice.html">renice</a> — 실행 중인 프로세스의 nice 값 변경</li><li><a href="taskset.html">taskset</a> — CPU affinity 조회 및 설정</li></ul><a href="../d0-d1.html#실행-우선순위와-cpu-배치">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/ionice.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — ionice(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man ionice</code></p>
+</div>
+</main></html>

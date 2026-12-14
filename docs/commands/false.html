@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>false | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-false">기능별 본문에서 보기</a></header><main><h3 id="cmd-false"><span class="command-name">false</span>  실패 상태 반환</h3>
+<p>입력을 처리하지 않고 상태 1을 반환한다. 오류 처리 분기를 확인할 때
+유용하다.</p>
+<p><strong>예제</strong></p>
+<div class="sourceCode" id="cb51"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb51-1"><a aria-hidden="true" href="#cb51-1" tabindex="-1"></a><span class="fu">false</span> <span class="kw">||</span> <span class="bu">printf</span> <span class="st">'%s\n'</span> fallback</span></code></pre></div>
+<p>fallback을 출력한다.</p>
+<p><strong>참고자료</strong></p>
+<p>https://www.gnu.org/software/bash/manual/ — 해당 도구의 구현 및 설치
+버전에 맞는 매뉴얼과 함께 확인한다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="printf.html">printf</a> — 형식을 지정한 출력</li><li><a href="echo.html">echo</a> — 간단한 문자열 출력</li><li><a href="read.html">read</a> — 입력을 Shell 변수에 저장</li><li><a href="test.html">test</a> — 조건의 참·거짓 판정</li><li><a href="true.html">true</a> — 성공 상태 반환</li><li><a href="trap.html">trap</a> — Signal 및 종료 시 처리 지정</li><li><a href="wait.html">wait</a> — 자식 작업의 종료 대기</li></ul><a href="../d0-d1.html#shell-실행-및-입력출력">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.gnu.org/software/coreutils/manual/html_node/false-invocation.html" rel="noopener noreferrer" target="_blank">GNU
+Coreutils — false</a> — GNU 구현의 사용 형식, 옵션 및 동작 규칙. (개별
+링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/false.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — false(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/false.html" rel="noopener noreferrer" target="_blank">POSIX.1-2024
+— false</a> — 표준이 정의하는 동작과 옵션. GNU 확장 기능과 구별한다.
+(개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man false</code></p>
+</div>
+</main></html>

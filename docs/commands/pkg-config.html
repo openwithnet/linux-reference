@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>pkg-config | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-pkg-config">기능별 본문에서 보기</a></header><main><h3 id="cmd-pkg-config"><span class="command-name">pkg-config</span>  라이브러리 빌드 설정 조회</h3>
+<p>라이브러리의 컴파일 및 링크 플래그를 조회한다. –cflags와 –libs는 각각
+해당 정보를 제공한다.</p>
+<p><strong>예제</strong></p>
+<div class="sourceCode" id="cb402"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb402-1"><a aria-hidden="true" href="#cb402-1" tabindex="-1"></a><span class="ex">pkg-config</span> <span class="at">--version</span></span></code></pre></div>
+<p>설치된 구현 버전을 확인한다. 필요한 .pc 파일이 없으면 라이브러리가
+존재해도 조회에 실패할 수 있다.</p>
+<p><strong>동작 원리와 주요 옵션</strong></p>
+<p>컴파일러는 헤더 파일의 위치를, Linker는 라이브러리의 위치와 이름을
+알아야 한다. <code>.pc</code> 파일은 이러한 정보와 라이브러리 버전 및
+의존성을 기술한다. pkg-config는 이를 읽어 필요한 플래그를 출력할 뿐 직접
+컴파일하거나 패키지를 설치하지 않는다.</p>
+<table>
+<thead>
+<tr class="header">
+<th>옵션</th>
+<th>목적</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>--exists NAME</code></td>
+<td>모듈 존재 여부를 종료 상태로 확인</td>
+</tr>
+<tr class="even">
+<td><code>--modversion NAME</code></td>
+<td>모듈의 버전 조회</td>
+</tr>
+<tr class="odd">
+<td><code>--cflags NAME</code></td>
+<td>컴파일 플래그 조회</td>
+</tr>
+<tr class="even">
+<td><code>--libs NAME</code></td>
+<td>링크 플래그 조회</td>
+</tr>
+<tr class="odd">
+<td><code>--static --libs NAME</code></td>
+<td>정적 링크에 필요한 추가 의존성 조회</td>
+</tr>
+</tbody>
+</table>
+<p><strong>실무 활용</strong></p>
+<p>zlib 개발 패키지가 설치된 환경에서 다음 C 파일을
+<code>version.c</code>로 저장한다.</p>
+<div class="sourceCode" id="cb403"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb403-1"><a aria-hidden="true" href="#cb403-1" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;stdio.h&gt;</span></span>
+<span id="cb403-2"><a aria-hidden="true" href="#cb403-2" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;zlib.h&gt;</span></span>
+<span id="cb403-3"><a aria-hidden="true" href="#cb403-3" tabindex="-1"></a><span class="dt">int</span> main<span class="op">(</span><span class="dt">void</span><span class="op">)</span> <span class="op">{</span> puts<span class="op">(</span>zlibVersion<span class="op">());</span> <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span> <span class="op">}</span></span></code></pre></div>
+<div class="sourceCode" id="cb404"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb404-1"><a aria-hidden="true" href="#cb404-1" tabindex="-1"></a><span class="ex">pkg-config</span> <span class="at">--exists</span> zlib <span class="kw">&amp;&amp;</span> <span class="ex">pkg-config</span> <span class="at">--modversion</span> zlib</span>
+<span id="cb404-2"><a aria-hidden="true" href="#cb404-2" tabindex="-1"></a><span class="fu">gcc</span> <span class="va">$(</span><span class="ex">pkg-config</span> <span class="at">--cflags</span> zlib<span class="va">)</span> version.c <span class="at">-o</span> version <span class="va">$(</span><span class="ex">pkg-config</span> <span class="at">--libs</span> zlib<span class="va">)</span></span>
+<span id="cb404-3"><a aria-hidden="true" href="#cb404-3" tabindex="-1"></a><span class="ex">./version</span></span></code></pre></div>
+<p>출력은 설치된 zlib 버전이다. Ubuntu에서는 일반적으로
+<code>zlib1g-dev</code>가 개발 헤더와 메타데이터를 제공한다.
+<code>PKG_CONFIG_PATH</code>는 추가 .pc 검색 경로이며 런타임 공유
+라이브러리 검색 경로와 다르다. 위 명령은 신뢰할 수 있는 로컬 .pc 파일을
+전제로 한다. 관련 명령어: <code>gcc</code>, <code>ld</code>,
+<code>ldconfig</code>, <code>cmake</code>.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="gcc.html">gcc</a> — C 프로그램 빌드</li><li><a href="g-plus-plus.html">g++</a> — C++ 프로그램 빌드</li><li><a href="clang.html">clang</a> — LLVM 기반 C 컴파일러 Driver</li><li><a href="make.html">make</a> — 의존성에 기반한 빌드 실행</li><li><a href="cmake.html">cmake</a> — 빌드 구성 생성</li><li><a href="ninja.html">ninja</a> — 빌드 규칙 실행</li><li><a href="ld.html">ld</a> — Object File 링크</li><li><a href="ar.html">ar</a> — 정적 라이브러리 Archive 관리</li></ul><a href="../d0-d1.html#바이너리-라이브러리와-개발-지원">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://people.freedesktop.org/~dbn/pkg-config-guide.html" rel="noopener noreferrer" target="_blank">Guide
+to pkg-config</a> — 컴파일 및 링크 설정과 .pc 파일의 구조. (개별 링크
+확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/pkgconf.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — pkgconf(1)</a> — Ubuntu에서 사용하는 pkgconf 구현의 옵션.
+(확인)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man pkgconf</code></p>
+</div>
+</main></html>

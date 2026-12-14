@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>nvidia-smi | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-nvidia-smi">기능별 본문에서 보기</a></header><main><h3 id="cmd-nvidia-smi"><span class="command-name">nvidia-smi</span>  NVIDIA GPU 상태 관찰</h3>
+<div class="sourceCode" id="cb433"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb433-1"><a aria-hidden="true" href="#cb433-1" tabindex="-1"></a><span class="ex">nvidia-smi</span></span>
+<span id="cb433-2"><a aria-hidden="true" href="#cb433-2" tabindex="-1"></a><span class="ex">nvidia-smi</span> <span class="at">--query-gpu</span><span class="op">=</span>index,name,memory.used,memory.total,utilization.gpu <span class="at">--format</span><span class="op">=</span>csv</span></code></pre></div>
+<p>GPU 이름, 메모리 사용량, GPU 사용률을 관찰한다. GPU 메모리 사용량과
+연산 사용률은 서로 다른 지표이다. NVIDIA Driver가 구성된 환경에서
+실행해야 하며 AMD GPU에는 다른 도구가 필요하다.</p>
+<p><strong>GPU 메모리와 사용률 구분</strong></p>
+<div class="sourceCode" id="cb434"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb434-1"><a aria-hidden="true" href="#cb434-1" tabindex="-1"></a><span class="ex">nvidia-smi</span> <span class="at">--query-gpu</span><span class="op">=</span>index,memory.used,memory.total,utilization.gpu <span class="at">--format</span><span class="op">=</span>csv <span class="at">-l</span> 2</span></code></pre></div>
+<p>2초 간격으로 관찰하며 Ctrl+C로 종료한다. 메모리 점유량이 높더라도 GPU
+연산 사용률이 낮을 수 있다. 데이터 공급 지연, CPU 전처리, 동기화 등 여러
+원인이 있으므로 이 수치만으로 병목을 확정하지 않는다. GPU와 드라이버가
+있는 환경에서 검증해야 한다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="nvtop.html">nvtop</a> — GPU 자원의 대화형 관찰</li></ul><a href="../d0-d1.html#실행-환경과-gpu-관찰">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://docs.nvidia.com/deploy/nvidia-smi/index.html" rel="noopener noreferrer" target="_blank">NVIDIA
+SMI</a> — GPU 상태와 지표의 정의. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>nvidia-smi --help</code></p>
+</div>
+</main></html>

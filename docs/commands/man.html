@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>man | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-man">기능별 본문에서 보기</a></header><main><h3 id="cmd-man"><span class="command-name">man</span>  설치된 매뉴얼 조회</h3>
+<p>명령어와 시스템 호출, 설정 파일 등의 매뉴얼을 조회한다. 같은 이름이
+여러 Section에 존재할 수 있다.</p>
+<p><strong>예제</strong></p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb14-1"><a aria-hidden="true" href="#cb14-1" tabindex="-1"></a><span class="fu">man</span> 1 printf</span></code></pre></div>
+<p>일반 명령 printf에 관한 문서를 연다. <code>man 3 printf</code>는 C
+라이브러리 함수 문서이며 설치 여부에 따라 달라진다.</p>
+<p><strong>매뉴얼의 Section 선택</strong></p>
+<p>일반 명령(1), 시스템 호출(2), 라이브러리 함수(3), 설정 파일(5), 관리
+명령(8)은 서로 다른 문서 영역이다.</p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb15-1"><a aria-hidden="true" href="#cb15-1" tabindex="-1"></a><span class="fu">man</span> <span class="at">-f</span> printf</span>
+<span id="cb15-2"><a aria-hidden="true" href="#cb15-2" tabindex="-1"></a><span class="fu">man</span> 1 printf</span>
+<span id="cb15-3"><a aria-hidden="true" href="#cb15-3" tabindex="-1"></a><span class="co"># 필요하면 man 3 printf</span></span></code></pre></div>
+<p>-f는 이름과 짧은 설명을 확인한다. 설치된 문서에 따라 Section 3이 없을
+수 있다. 매뉴얼의 SYNOPSIS와 OPTIONS, EXIT STATUS를 함께 확인한다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="help.html">help</a> — Bash 내장 명령 도움말</li><li><a href="info.html">info</a> — GNU 매뉴얼 탐색</li><li><a href="apropos.html">apropos</a> — 매뉴얼 설명으로 검색</li><li><a href="whatis.html">whatis</a> — 매뉴얼의 짧은 설명 조회</li></ul><a href="../d0-d1.html#명령어의-발견과-실행-환경">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/man.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — man(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man man</code></p>
+</div>
+</main></html>

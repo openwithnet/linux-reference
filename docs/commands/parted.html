@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>parted | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-parted">기능별 본문에서 보기</a></header><main><h3 id="cmd-parted"><span class="command-name">parted</span>  파티션 구조 조회 및 관리</h3>
+<p>GPT 등의 파티션 테이블을 다룬다. print는 조회 동작이며 일부 편집
+명령은 즉시 반영된다.</p>
+<p><strong>예제</strong></p>
+<div class="sourceCode" id="cb84"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb84-1"><a aria-hidden="true" href="#cb84-1" tabindex="-1"></a><span class="ex">parted</span> <span class="at">--help</span></span></code></pre></div>
+<p>옵션을 조사한다. 실제 장치에 대한 편집은 전용 VM과 백업이 확보된
+경우에만 수행한다.</p>
+<p><strong>동작 원리와 활용</strong></p>
+<p>파티션 테이블을 조사하거나 관리한다. <code>print</code>는 조회이며
+<code>mklabel</code>, <code>mkpart</code>는 상태를 변경한다. 실제
+디스크에는 실습하지 않는다.</p>
+<div class="sourceCode" id="cb85"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb85-1"><a aria-hidden="true" href="#cb85-1" tabindex="-1"></a><span class="va">scratch</span><span class="op">=</span><span class="va">$(</span><span class="fu">mktemp</span><span class="va">)</span></span>
+<span id="cb85-2"><a aria-hidden="true" href="#cb85-2" tabindex="-1"></a><span class="fu">truncate</span> <span class="at">-s</span> 16M <span class="st">"</span><span class="va">$scratch</span><span class="st">"</span></span>
+<span id="cb85-3"><a aria-hidden="true" href="#cb85-3" tabindex="-1"></a><span class="ex">parted</span> <span class="at">-s</span> <span class="st">"</span><span class="va">$scratch</span><span class="st">"</span> print</span>
+<span id="cb85-4"><a aria-hidden="true" href="#cb85-4" tabindex="-1"></a><span class="fu">rm</span> <span class="at">--</span> <span class="st">"</span><span class="va">$scratch</span><span class="st">"</span></span></code></pre></div>
+<p>빈 이미지에서는 인식 가능한 파티션 테이블이 없다는 메시지가 나타날 수
+있다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="mount.html">mount</a> — 파일시스템 연결 및 조회</li><li><a href="umount.html">umount</a> — 파일시스템 연결 해제</li><li><a href="blkid.html">blkid</a> — 블록 장치의 식별 정보 조회</li><li><a href="lsblk.html">lsblk</a> — 블록 장치 구조 조회</li><li><a href="fdisk.html">fdisk</a> — 파티션 테이블 조사</li><li><a href="findmnt.html">findmnt</a> — 마운트 관계 확인</li></ul><a href="../d0-d1.html#장치와-파일시스템의-연결">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man8/parted.8.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — parted(8)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man parted</code></p>
+</div>
+</main></html>

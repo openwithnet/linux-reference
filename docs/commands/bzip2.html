@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>bzip2 | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-bzip2">기능별 본문에서 보기</a></header><main><h3 id="cmd-bzip2"><span class="command-name">bzip2</span>  bzip2 형식의 압축 및 해제</h3>
+<p><code>.bz2</code> 파일을 생성하거나 해제한다. 특히 기존 데이터와
+소프트웨어 Archive를 다룰 때 필요한 도구이다. <code>-c</code>는 표준
+출력, <code>-d</code>는 해제, <code>-k</code>는 원본 보존,
+<code>-t</code>는 무결성 검사이다.</p>
+<div class="sourceCode" id="cb188"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb188-1"><a aria-hidden="true" href="#cb188-1" tabindex="-1"></a><span class="fu">bzip2</span> <span class="at">-c</span> ids.txt <span class="op">&gt;</span> ids.txt.bz2</span>
+<span id="cb188-2"><a aria-hidden="true" href="#cb188-2" tabindex="-1"></a><span class="fu">bzip2</span> <span class="at">-dc</span> ids.txt.bz2</span></code></pre></div>
+<pre class="text"><code>sample_01</code></pre>
+<p><strong>원본 보존과 압축 검사</strong></p>
+<p>-c를 사용하면 압축된 데이터를 표준 출력으로 전달하고 원본을 유지할 수
+있다. -t는 압축 스트림을 검사한다.</p>
+<div class="sourceCode" id="cb190"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb190-1"><a aria-hidden="true" href="#cb190-1" tabindex="-1"></a><span class="bu">printf</span> <span class="st">"sample\n"</span> <span class="op">&gt;</span> demo.txt</span>
+<span id="cb190-2"><a aria-hidden="true" href="#cb190-2" tabindex="-1"></a><span class="fu">bzip2</span> <span class="at">-c</span> demo.txt <span class="op">&gt;</span> demo.txt.bz2</span>
+<span id="cb190-3"><a aria-hidden="true" href="#cb190-3" tabindex="-1"></a><span class="fu">bzip2</span> <span class="at">-t</span> demo.txt.bz2</span>
+<span id="cb190-4"><a aria-hidden="true" href="#cb190-4" tabindex="-1"></a><span class="fu">bzip2</span> <span class="at">-dc</span> demo.txt.bz2</span></code></pre></div>
+<p>sample이 출력된다. 압축 스트림이 정상이라는 사실은 원래 연구 데이터의
+과학적 타당성을 증명하지 않는다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="tar.html">tar</a> — 파일 및 디렉터리 묶기</li><li><a href="gzip.html">gzip</a> — gzip 형식의 압축 및 해제</li><li><a href="xz.html">xz</a> — xz 형식의 압축 및 해제</li><li><a href="zstd.html">zstd</a> — Zstandard 압축</li><li><a href="zip.html">zip</a> — ZIP Archive 생성</li><li><a href="unzip.html">unzip</a> — ZIP Archive 열람과 해제</li></ul><a href="../d0-d1.html#archive와-압축-도구의-선택">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://sourceware.org/bzip2/" rel="noopener noreferrer" target="_blank">bzip2 공식 프로젝트</a> —
+압축 도구 및 원본 자료. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/bzip2.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — bzip2(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man bzip2</code></p>
+</div>
+</main></html>

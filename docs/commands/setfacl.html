@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>setfacl | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-setfacl">기능별 본문에서 보기</a></header><main><h3 id="cmd-setfacl"><span class="command-name">setfacl</span>  ACL 설정</h3>
+<div class="sourceCode" id="cb291"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb291-1"><a aria-hidden="true" href="#cb291-1" tabindex="-1"></a><span class="ex">setfacl</span> <span class="at">-m</span> <span class="st">"u:</span><span class="va">$(</span><span class="fu">id</span> <span class="at">-un</span><span class="va">)</span><span class="st">:r--"</span> sample.txt</span>
+<span id="cb291-2"><a aria-hidden="true" href="#cb291-2" tabindex="-1"></a><span class="ex">getfacl</span> sample.txt</span></code></pre></div>
+<p>자신의 이름을 지정한 ACL 항목을 생성하는 실습이다. 파일 소유자에게
+적용되는 권한 판정과 이름이 지정된 ACL 항목의 판정은 구별해야 하므로, 이
+예제는 실제 권한 확대를 입증하는 것이 아니라 ACL 항목의 설정과 조회를
+보여준다. <code>-m</code>은 수정, <code>-x</code>는 항목 삭제,
+<code>-b</code>는 확장 ACL 제거이다. ACL 지원 파일시스템에서만
+실행한다.</p>
+<p><strong>사용 형식과 안전한 적용</strong></p>
+<p><code>setfacl -m u:USER:r-- FILE</code>은 지정된 사용자의 ACL 항목을
+변경한다. <code>-x u:USER</code>는 해당 항목을 제거한다. 대상 계정과
+파일을 확인한 뒤 적용하고 <code>getfacl FILE</code>로 유효 권한을
+확인한다. 기본 ACL은 디렉터리에서 새 항목의 권한 상속에 영향을 미친다.
+기존 파일에 자동 소급되지는 않는다. 실제 공유 경로가 아닌 임시 파일에서
+실습한다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="chown.html">chown</a> — 파일 소유권 변경</li><li><a href="chgrp.html">chgrp</a> — 파일 소유 그룹 변경</li><li><a href="chmod.html">chmod</a> — 파일 접근 권한 변경</li><li><a href="ls.html">ls</a> — 파일 및 디렉터리 목록 확인</li><li><a href="stat.html">stat</a> — 파일 속성 조회</li><li><a href="id.html">id</a> — 사용자 및 그룹 식별</li><li><a href="umask.html">umask</a> — 새 파일의 기본 권한 제한</li><li><a href="getfacl.html">getfacl</a> — ACL 조회</li></ul><a href="../d0-d1.html#acl과-관리자-권한">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/setfacl.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — setfacl(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man setfacl</code></p>
+</div>
+</main></html>

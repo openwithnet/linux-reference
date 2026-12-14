@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>command | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-command">기능별 본문에서 보기</a></header><main><h3 id="cmd-command"><span class="command-name">command</span>  명령의 실행 및 해석 확인</h3>
+<p>Shell Function을 우회해 명령을 실행하거나 이름의 해석 결과를
+조회한다. <code>-v</code>는 해석되는 이름이나 경로를, <code>-V</code>는
+더 자세한 설명을 표시한다.</p>
+<p><strong>예제</strong></p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a aria-hidden="true" href="#cb7-1" tabindex="-1"></a><span class="bu">command</span> <span class="at">-v</span> printf</span></code></pre></div>
+<p>Bash에서는 일반적으로 printf가 출력된다. 외부 실행 파일 경로만을
+보장하는 명령은 아니다.</p>
+<p><strong>동작 원리와 활용</strong></p>
+<p>명령 해석과 실행을 구별한다. <code>command -v</code>는 현재 Shell의
+해석 결과이며 실행 파일 경로만을 뜻하지 않는다.
+<code>command NAME</code>은 같은 이름의 Shell 함수를 우회한다.</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a aria-hidden="true" href="#cb8-1" tabindex="-1"></a><span class="fu">bash</span> <span class="at">-c</span> <span class="st">'printf() { echo function; }; command printf "%s\n" external'</span></span></code></pre></div>
+<p>external이 출력된다. 여기서 printf는 내장 명령이다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="type.html">type</a> — 명령어 해석 유형 확인</li><li><a href="which.html">which</a> — PATH에서 실행 파일 찾기</li><li><a href="whereis.html">whereis</a> — 실행 파일 및 매뉴얼 위치 조사</li></ul><a href="../d0-d1.html#명령어의-발견과-실행-환경">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.gnu.org/software/bash/manual/html_node/Bash-Builtins.html" rel="noopener noreferrer" target="_blank">GNU
+Bash — 내장 명령</a> — Bash 내장 명령과 실행 환경을 확인한다. (개별 링크
+확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/bash.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — bash(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/command.html" rel="noopener noreferrer" target="_blank">POSIX.1-2024
+— command</a> — 표준이 정의하는 동작과 옵션. GNU 확장 기능과 구별한다.
+(개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>help command</code></p>
+</div>
+</main></html>

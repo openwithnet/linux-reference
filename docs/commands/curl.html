@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>curl | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-curl">기능별 본문에서 보기</a></header><main><h3 id="cmd-curl"><span class="command-name">curl</span>  URL 기반 데이터 전송 및 HTTP 요청</h3>
+<div class="sourceCode" id="cb314"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb314-1"><a aria-hidden="true" href="#cb314-1" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-fsS</span> https://example.org/ <span class="at">-o</span> page.html</span>
+<span id="cb314-2"><a aria-hidden="true" href="#cb314-2" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-I</span> https://example.org/</span></code></pre></div>
+<p><code>-f</code>는 일반적으로 HTTP 오류 응답에서 실패 상태를 반환하게
+하고, <code>-sS</code>는 진행 표시를 숨기되 오류를 표시한다.
+<code>-o</code>는 출력 파일명을 지정하고 <code>-I</code>는 HTTP HEAD
+요청을 보낸다. HTTP 응답 코드와 Shell Exit Status는 다른 개념이다.
+<code>-L</code>은 Redirect를 따라간다. API 키를 명령어에 직접 적으면
+Shell 기록 등에 남을 수 있으므로 주의한다. TLS 인증서 검증을 무조건 끄지
+않는다.</p>
+<p>공식 문서: <a class="uri" href="https://curl.se/docs/manpage.html">https://curl.se/docs/manpage.html</a> — 전송 옵션, HTTP
+요청과 오류 처리의 정확한 동작을 확인할 수 있다.</p>
+<p><strong>응답 본문과 HTTP 상태 분리</strong></p>
+<div class="sourceCode" id="cb315"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb315-1"><a aria-hidden="true" href="#cb315-1" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-sS</span> <span class="at">-o</span> response.json <span class="at">-w</span> <span class="st">'%{http_code}\n'</span> https://example.org/</span></code></pre></div>
+<p><code>-w</code>는 전송 후 상태 코드를 표시한다. 파일 이름이
+<code>.json</code>이라고 응답 형식이 JSON으로 바뀌지는 않는다. 실제
+API에서는 Content-Type을 확인하고 JSON이면 <code>jq</code> 등으로 구조를
+검증한다. <code>--connect-timeout</code>은 연결 단계,
+<code>--max-time</code>은 전체 작업의 시간 제한을 설정한다. HTTP 오류와
+네트워크 오류를 구별한다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="wget.html">wget</a> — 원격 파일 다운로드</li></ul><a href="../d0-d1.html#http-요청과-데이터-다운로드">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://curl.se/docs/manpage.html" rel="noopener noreferrer" target="_blank">curl 공식 매뉴얼</a> —
+HTTP 및 전송 옵션의 상세 설명. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/curl.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — curl(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man curl</code></p>
+</div>
+</main></html>

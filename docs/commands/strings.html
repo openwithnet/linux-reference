@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>strings | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-strings">기능별 본문에서 보기</a></header><main><h3 id="cmd-strings"><span class="command-name">strings</span>  바이너리에서 인쇄 가능한 문자열 조사</h3>
+<p>실행 파일 등에서 읽을 수 있는 문자열을 찾아 출력한다. -n은 최소
+길이이다.</p>
+<p><strong>예제</strong></p>
+<div class="sourceCode" id="cb391"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb391-1"><a aria-hidden="true" href="#cb391-1" tabindex="-1"></a><span class="fu">gcc</span> hello.c <span class="at">-o</span> hello<span class="kw">;</span> <span class="fu">strings</span> <span class="at">-n</span> 8 hello <span class="kw">|</span> <span class="fu">grep</span> OpenWith</span></code></pre></div>
+<p>OpenWith 문자열을 찾는다. 문자열 존재만으로 프로그램의 전체 동작을
+판단할 수 없다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="od.html">od</a> — 바이트 및 수치 표현 검사</li><li><a href="xxd.html">xxd</a> — 16진수 덤프 생성 및 역변환</li><li><a href="hexdump.html">hexdump</a> — 바이너리의 16진수 표현</li><li><a href="file.html">file</a> — 파일 형식 조사</li><li><a href="ld.html">ld</a> — Object File 링크</li><li><a href="ar.html">ar</a> — 정적 라이브러리 Archive 관리</li><li><a href="nm.html">nm</a> — 심볼 조사</li><li><a href="objdump.html">objdump</a> — 바이너리 및 기계어 조사</li></ul><a href="../d0-d1.html#바이너리-라이브러리와-개발-지원">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://sourceware.org/binutils/docs/binutils/" rel="noopener noreferrer" target="_blank">GNU
+Binutils Manual</a> — 바이너리와 오브젝트 파일 분석 도구. (개별 링크
+확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/strings.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — strings(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man strings</code></p>
+</div>
+</main></html>

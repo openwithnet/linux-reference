@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>du | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-du">기능별 본문에서 보기</a></header><main><h3 id="cmd-du"><span class="command-name">du</span>  파일 및 디렉터리 공간 사용량 조회</h3>
+<p><code>du [OPTIONS] [FILE...]</code>는 디렉터리 트리를 조사하여 저장
+공간 사용량을 집계한다. <code>-s</code>는 합계, <code>-h</code>는 읽기
+쉬운 단위, <code>--max-depth=1</code>은 표시 깊이 제한,
+<code>--apparent-size</code>는 논리적 파일 크기 기준이다.</p>
+<div class="sourceCode" id="cb73"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb73-1"><a aria-hidden="true" href="#cb73-1" tabindex="-1"></a><span class="fu">du</span> <span class="at">-sh</span> .</span>
+<span id="cb73-2"><a aria-hidden="true" href="#cb73-2" tabindex="-1"></a><span class="fu">du</span> <span class="at">-h</span> <span class="at">--max-depth</span><span class="op">=</span>1 . <span class="kw">|</span> <span class="fu">sort</span> <span class="at">-h</span></span></code></pre></div>
+<p>희소 파일, Hard Link 및 압축 파일시스템 등은 표시 값과 실제 물리적
+사용량의 관계에 영향을 준다. 접근 권한이 부족하면 집계가 불완전할 수
+있다. GNU <code>sort -h</code>와 조합할 수 있다. 공식 자료: GNU
+Coreutils manual.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="df.html">df</a> — 파일시스템 공간 조회</li><li><a href="lsblk.html">lsblk</a> — 블록 장치 구조 조회</li><li><a href="findmnt.html">findmnt</a> — 마운트 관계 확인</li><li><a href="lsof.html">lsof</a> — 열린 파일 및 소켓 확인</li></ul><a href="../d0-d1.html#저장-공간과-장치-조회">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.gnu.org/software/coreutils/manual/html_node/du-invocation.html" rel="noopener noreferrer" target="_blank">GNU
+Coreutils — du</a> — GNU 구현의 사용 형식, 옵션 및 동작 규칙. (개별 링크
+확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/du.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — du(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/du.html" rel="noopener noreferrer" target="_blank">POSIX.1-2024
+— du</a> — 표준이 정의하는 동작과 옵션. GNU 확장 기능과 구별한다. (개별
+링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man du</code></p>
+</div>
+</main></html>

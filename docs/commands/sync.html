@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>sync | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-sync">기능별 본문에서 보기</a></header><main><h3 id="cmd-sync"><span class="command-name">sync</span>  캐시된 쓰기 데이터의 동기화</h3>
+<p>커널에 남아 있는 쓰기 데이터를 저장장치로 반영하도록 요청한다.
+일반적인 파일 복제 도구와 달리 파일 내용을 새 경로에 복사하지
+않는다.</p>
+<p><strong>예제</strong></p>
+<div class="sourceCode" id="cb86"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb86-1"><a aria-hidden="true" href="#cb86-1" tabindex="-1"></a><span class="fu">sync</span> <span class="at">--help</span></span></code></pre></div>
+<p>동기화의 범위를 확인한다. 동기화 자체는 응용프로그램의 데이터
+일관성이나 백업을 보장하지 않는다.</p>
+<p><strong>동작 원리와 활용</strong></p>
+<p>Kernel이 지연 처리하는 쓰기 데이터를 저장장치로 전달하도록 요청한다.
+파일시스템을 안전하게 분리하는 작업 자체를 대체하지 않는다. GNU 구현의
+파일 인수는 지정 파일의 동기화에 사용된다.</p>
+<div class="sourceCode" id="cb87"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb87-1"><a aria-hidden="true" href="#cb87-1" tabindex="-1"></a><span class="va">scratch</span><span class="op">=</span><span class="va">$(</span><span class="fu">mktemp</span><span class="va">)</span></span>
+<span id="cb87-2"><a aria-hidden="true" href="#cb87-2" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'sample\n'</span> <span class="op">&gt;</span> <span class="st">"</span><span class="va">$scratch</span><span class="st">"</span></span>
+<span id="cb87-3"><a aria-hidden="true" href="#cb87-3" tabindex="-1"></a><span class="fu">sync</span> <span class="st">"</span><span class="va">$scratch</span><span class="st">"</span></span>
+<span id="cb87-4"><a aria-hidden="true" href="#cb87-4" tabindex="-1"></a><span class="fu">rm</span> <span class="at">--</span> <span class="st">"</span><span class="va">$scratch</span><span class="st">"</span></span></code></pre></div>
+<p>정상 실행 시 보통 출력은 없다. 임시 파일만 사용한다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="dd.html">dd</a> — 바이트 단위 데이터 복사</li><li><a href="lsblk.html">lsblk</a> — 블록 장치 구조 조회</li></ul><a href="../d0-d1.html#장치와-파일시스템의-연결">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.gnu.org/software/coreutils/manual/html_node/sync-invocation.html" rel="noopener noreferrer" target="_blank">GNU
+Coreutils — sync</a> — GNU 구현의 사용 형식, 옵션 및 동작 규칙. (개별
+링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/sync.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — sync(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man sync</code></p>
+</div>
+</main></html>

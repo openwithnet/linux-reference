@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>wget | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-wget">기능별 본문에서 보기</a></header><main><h3 id="cmd-wget"><span class="command-name">wget</span>  원격 파일 다운로드</h3>
+<div class="sourceCode" id="cb316"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb316-1"><a aria-hidden="true" href="#cb316-1" tabindex="-1"></a><span class="fu">wget</span> <span class="at">-O</span> page.html https://example.org/</span></code></pre></div>
+<p><code>-O</code>는 저장 파일명을 지정한다. <code>-c</code>는 서버가
+지원하는 경우 중단된 다운로드의 재개에 이용할 수 있다. 기존 부분 파일이
+동일한 원격 객체인지 확인해야 한다. 다운로드 완료 후 중요한 데이터는
+제공자가 공개한 checksum과 대조한다.</p>
+<p><strong>다운로드 대상과 저장 경로</strong></p>
+<p>단일 파일 다운로드에는 curl과 wget 모두 사용할 수 있다. wget -O는
+저장 파일을 명시한다. 자신이 실행한 로컬 HTTP 서버를 가정한다.</p>
+<div class="sourceCode" id="cb317"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb317-1"><a aria-hidden="true" href="#cb317-1" tabindex="-1"></a><span class="fu">wget</span> <span class="at">-O</span> downloaded.txt http://127.0.0.1:8000/demo.txt</span></code></pre></div>
+<p>다운로드 결과는 서버 내용에 의존한다. -O는 지정 파일을 덮어쓸 수
+있으므로 빈 실습 디렉터리를 사용한다. HTTPS 원격 전송에서는 인증서
+검증을 유지한다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="curl.html">curl</a> — URL 기반 데이터 전송 및 HTTP 요청</li></ul><a href="../d0-d1.html#http-요청과-데이터-다운로드">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.gnu.org/software/wget/manual/" rel="noopener noreferrer" target="_blank">GNU Wget
+Manual</a> — 다운로드, 재시도 및 전송 옵션. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/wget.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — wget(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man wget</code></p>
+</div>
+</main></html>

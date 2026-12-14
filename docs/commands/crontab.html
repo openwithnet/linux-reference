@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>crontab | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-crontab">기능별 본문에서 보기</a></header><main><h3 id="cmd-crontab"><span class="command-name">crontab</span>  사용자별 반복 작업 관리</h3>
+<div class="sourceCode" id="cb347"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb347-1"><a aria-hidden="true" href="#cb347-1" tabindex="-1"></a><span class="fu">crontab</span> <span class="at">-l</span></span></code></pre></div>
+<p>현재 사용자의 등록된 작업을 확인한다. <code>crontab -e</code>로
+편집한다. 일반적인 사용자 crontab은 분, 시, 일, 월, 요일, 명령으로
+구성된다. 예를 들어 <code>0 3 * * * /home/user/backup.sh</code>는 매일
+03시에 스크립트를 실행하도록 지정한다. 실제 등록 전에 절대 경로와 권한,
+시간대 및 환경 변수를 확인한다. 사용자 crontab과 시스템 crontab의 형식
+차이에도 주의한다.</p>
+<p><strong>예약 환경의 주의점</strong> — Cron의 PATH와 작업 디렉터리는
+대화형 Shell과 다를 수 있다. 절대 경로와 명시적인 로그 경로를 사용하는
+것이 좋다. 예를 들어
+<code>15 2 * * * /home/researcher/bin/report.sh &gt;&gt; /home/researcher/report.log 2&gt;&amp;1</code>은
+매일 02:15 실행을 뜻한다. 실제 파일과 권한 및 서버 시간대를 확인한다. 이
+예시는 예약을 설치하지 않는다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="cron.html">cron</a> — 예약 작업 실행 데몬</li><li><a href="at.html">at</a> — 일회성 작업 예약</li></ul><a href="../d0-d1.html#작업-예약">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/crontab.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — crontab(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man crontab</code></p>
+</div>
+</main></html>

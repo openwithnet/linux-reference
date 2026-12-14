@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>mktemp | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-mktemp">기능별 본문에서 보기</a></header><main><h3 id="cmd-mktemp"><span class="command-name">mktemp</span>  충돌을 방지하는 임시 파일 생성</h3>
+<p>예측하기 어려운 이름으로 임시 파일이나 디렉터리를 실제 생성한다.
+<code>-d</code>는 디렉터리를 생성한다.</p>
+<p><strong>예제</strong></p>
+<div class="sourceCode" id="cb101"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb101-1"><a aria-hidden="true" href="#cb101-1" tabindex="-1"></a><span class="va">scratch</span><span class="op">=</span><span class="va">$(</span><span class="fu">mktemp</span> <span class="at">-d</span><span class="va">)</span></span>
+<span id="cb101-2"><a aria-hidden="true" href="#cb101-2" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'%s\n'</span> <span class="st">"</span><span class="va">$scratch</span><span class="st">"</span></span>
+<span id="cb101-3"><a aria-hidden="true" href="#cb101-3" tabindex="-1"></a><span class="fu">rmdir</span> <span class="at">--</span> <span class="st">"</span><span class="va">$scratch</span><span class="st">"</span></span></code></pre></div>
+<p>생성한 빈 임시 디렉터리의 경로를 출력하고 제거한다. <code>-u</code>로
+이름만 만드는 방식은 경쟁 조건을 유발할 수 있다.</p>
+<p><strong>충돌 없는 작업 디렉터리</strong></p>
+<p>예측 가능한 고정 임시 파일명은 동시 실행 충돌이나 잘못된 파일 접근을
+초래할 수 있다. mktemp -d는 임시 디렉터리를 생성한다.</p>
+<div class="sourceCode" id="cb102"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb102-1"><a aria-hidden="true" href="#cb102-1" tabindex="-1"></a><span class="va">d</span><span class="op">=</span><span class="va">$(</span><span class="fu">mktemp</span> <span class="at">-d</span><span class="va">)</span> <span class="kw">||</span> <span class="bu">exit</span> 1</span>
+<span id="cb102-2"><a aria-hidden="true" href="#cb102-2" tabindex="-1"></a><span class="bu">printf</span> <span class="st">"%s\n"</span> sample <span class="op">&gt;</span> <span class="st">"</span><span class="va">$d</span><span class="st">/input.txt"</span></span>
+<span id="cb102-3"><a aria-hidden="true" href="#cb102-3" tabindex="-1"></a><span class="fu">cat</span> <span class="st">"</span><span class="va">$d</span><span class="st">/input.txt"</span></span>
+<span id="cb102-4"><a aria-hidden="true" href="#cb102-4" tabindex="-1"></a><span class="fu">rm</span> <span class="at">--</span> <span class="st">"</span><span class="va">$d</span><span class="st">/input.txt"</span></span>
+<span id="cb102-5"><a aria-hidden="true" href="#cb102-5" tabindex="-1"></a><span class="fu">rmdir</span> <span class="at">--</span> <span class="st">"</span><span class="va">$d</span><span class="st">"</span></span></code></pre></div>
+<p>sample이 출력된다. 정리하는 대상은 방금 생성한 경로로 제한한다.
+장시간 스크립트에서는 trap과 함께 사용할 수 있다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="mkdir.html">mkdir</a> — 디렉터리 생성</li><li><a href="rm.html">rm</a> — 파일 및 디렉터리 삭제</li></ul><a href="../d0-d1.html#파일-내용형식임시-작업-공간">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.gnu.org/software/coreutils/manual/html_node/mktemp-invocation.html" rel="noopener noreferrer" target="_blank">GNU
+Coreutils — mktemp</a> — GNU 구현의 사용 형식, 옵션 및 동작 규칙. (개별
+링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/mktemp.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — mktemp(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man mktemp</code></p>
+</div>
+</main></html>

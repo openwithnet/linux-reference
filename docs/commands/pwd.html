@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>pwd | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-pwd">기능별 본문에서 보기</a></header><main><h3 id="cmd-pwd"><span class="command-name">pwd</span>  현재 작업 디렉터리 확인</h3>
+<p><code>pwd</code> — print working directory.</p>
+<p>현재 작업 디렉터리 경로를 출력한다.</p>
+<p>현재 작업 디렉터리(CWD)는 프로세스의 상태이다. 상대 경로를 해석하는
+기준이며 논리 경로와 심볼릭 링크를 해소한 물리 경로는 다를 수 있다.</p>
+<p><strong>사용 형식</strong></p>
+<p><code>pwd [-L|-P]</code></p>
+<p><strong>예제</strong></p>
+<p><code>pwd</code>로 현재 위치를 확인한다.</p>
+<p><strong>주요 옵션 및 Expression</strong></p>
+<p><code>-L</code>: 논리 경로. <code>-P</code>: 심볼릭 링크를 해소한
+물리 경로.</p>
+<p><strong>실무 활용</strong></p>
+<p><code>pwd -P</code>로 연구 데이터 경로의 실제 위치를 확인한다.</p>
+<p><strong>다른 명령어와의 조합</strong></p>
+<p><code>printf 'working directory: %s\n' "$(pwd -P)"</code>를 실행
+로그에 기록한다.</p>
+<p><strong>흔히 발생하는 오류</strong></p>
+<p><code>pwd</code>는 실행 중인 스크립트 파일의 저장 디렉터리를 의미하지
+않는다. 호출자의 작업 디렉터리가 기준이다.</p>
+<p><strong>주의사항</strong></p>
+<p>조회 전용. 경로 로그를 공개하기 전 사용자 이름 등 민감한 정보가 들어
+있는지 확인한다.</p>
+<p><strong>구현 및 호환성</strong></p>
+<p>Bash built-in 및 GNU 외부 명령이 존재하며 기본 옵션 차이가 있을 수
+있으므로 <code>-L</code>/<code>-P</code>를 명시한다.</p>
+<p><strong>관련 명령어</strong></p>
+<p><code>cd</code>, <code>realpath</code>, <code>readlink</code>,
+<code>type</code>.</p>
+<p><strong>공식 참고자료</strong></p>
+<p>https://www.gnu.org/software/coreutils/manual/ 및 Bash Reference
+Manual.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="cd.html">cd</a> — 작업 디렉터리 변경</li><li><a href="realpath.html">realpath</a> — 경로 정규화 및 절대 경로 확인</li><li><a href="dirname.html">dirname</a> — 경로에서 디렉터리 부분 추출</li><li><a href="basename.html">basename</a> — 경로에서 마지막 요소 추출</li><li><a href="readlink.html">readlink</a> — Symbolic Link 대상 확인</li></ul><a href="../d0-d1.html#작업-디렉터리와-경로-이동">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.gnu.org/software/coreutils/manual/html_node/pwd-invocation.html" rel="noopener noreferrer" target="_blank">GNU
+Coreutils — pwd</a> — GNU 구현의 사용 형식, 옵션 및 동작 규칙. (개별
+링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/pwd.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — pwd(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pwd.html" rel="noopener noreferrer" target="_blank">POSIX.1-2024
+— pwd</a> — 표준이 정의하는 동작과 옵션. GNU 확장 기능과 구별한다. (개별
+링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man pwd</code></p>
+</div>
+</main></html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>rg | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-rg">기능별 본문에서 보기</a></header><main><h3 id="cmd-rg"><span class="command-name">rg</span>  여러 파일의 빠른 내용 검색</h3>
+<p>ripgrep의 실행 명령은 <code>rg</code>이다. 디렉터리를 재귀적으로
+검색하는 작업에 적합하며 기본적으로 숨김 파일, 무시 규칙에 해당하는 파일
+및 바이너리 파일을 피하는 특성이 있다. 이러한 기본값 덕분에 소스코드
+검색이 편리하지만 연구 데이터의 전수 조사에는 누락을 만들 수 있다.</p>
+<div class="sourceCode" id="cb123"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb123-1"><a aria-hidden="true" href="#cb123-1" tabindex="-1"></a><span class="ex">rg</span> <span class="at">-n</span> <span class="st">'ERROR'</span> run.log</span></code></pre></div>
+<pre class="text"><code>2:ERROR sample_02 timeout
+4:ERROR sample_04 timeout</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th>옵션</th>
+<th>설명</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>-n</code></td>
+<td>행 번호 표시</td>
+</tr>
+<tr class="even">
+<td><code>-F</code></td>
+<td>고정 문자열 검색</td>
+</tr>
+<tr class="odd">
+<td><code>-i</code></td>
+<td>대소문자 무시</td>
+</tr>
+<tr class="even">
+<td><code>-g '*.py'</code></td>
+<td>파일 경로 패턴으로 제한</td>
+</tr>
+<tr class="odd">
+<td><code>--hidden</code></td>
+<td>숨김 파일 포함</td>
+</tr>
+<tr class="even">
+<td><code>--no-ignore</code></td>
+<td>무시 규칙 적용하지 않음</td>
+</tr>
+<tr class="odd">
+<td><code>-P</code></td>
+<td>지원되는 빌드에서 PCRE2 사용</td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb125"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb125-1"><a aria-hidden="true" href="#cb125-1" tabindex="-1"></a><span class="ex">rg</span> <span class="at">-n</span> <span class="at">-g</span> <span class="st">'*.py'</span> <span class="st">'import numpy'</span> .</span></code></pre></div>
+<p>프로젝트 아래의 Python 파일 중 해당 문자열을 검색한다. 검색 범위를
+넓힐 때 <code>--hidden</code>과 <code>--no-ignore</code>는 서로 다른
+역할을 하므로 필요에 따라 함께 사용한다. 기본 정규표현식 엔진은 GNU
+grep의 ERE 또는 PCRE와 동일하지 않으며 Lookaround와 Backreference는 기본
+엔진에서 지원하지 않는다.</p>
+<p>Ubuntu에서 별도 설치가 필요할 수 있다. 패키지 이름은
+<code>ripgrep</code>이다. 공식 참고자료:
+https://github.com/BurntSushi/ripgrep</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="grep.html">grep</a> — 패턴에 일치하는 행 검색</li><li><a href="zgrep.html">zgrep</a> — gzip 압축 텍스트 검색</li></ul><a href="../d0-d1.html#문자열-검색과-필터링">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://github.com/BurntSushi/ripgrep" rel="noopener noreferrer" target="_blank">ripgrep 공식
+프로젝트</a> — 검색 규칙, 무시 파일과 설치 안내. (개별 링크 확인
+예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/rg.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — rg(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man rg</code></p>
+</div>
+</main></html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>ltrace | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-ltrace">기능별 본문에서 보기</a></header><main><h3 id="cmd-ltrace"><span class="command-name">ltrace</span>  동적 라이브러리 함수 호출 관찰</h3>
+<p>프로그램의 라이브러리 호출을 추적한다. strace는 주로 System Call을
+관찰한다.</p>
+<p><strong>예제</strong></p>
+<div class="sourceCode" id="cb398"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb398-1"><a aria-hidden="true" href="#cb398-1" tabindex="-1"></a><span class="ex">ltrace</span> <span class="at">--version</span></span></code></pre></div>
+<p>도구 설치를 확인한다. 실제 추적은 권한, 동적 링크 방식, 최적화에 따라
+제한될 수 있다.</p>
+<p><strong>라이브러리 호출과 System Call 비교</strong></p>
+<div class="sourceCode" id="cb399"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb399-1"><a aria-hidden="true" href="#cb399-1" tabindex="-1"></a><span class="ex">ltrace</span> <span class="at">-e</span> puts ./hello</span>
+<span id="cb399-2"><a aria-hidden="true" href="#cb399-2" tabindex="-1"></a><span class="ex">strace</span> <span class="at">-e</span> trace=write ./hello</span></code></pre></div>
+<p>앞에서 빌드한 hello 프로그램을 대상으로 한다. 첫 명령은 동적
+라이브러리 puts 호출을, 두 번째는 Kernel에 대한 write 요청을 관찰하는
+예이다. 실제 출력은 아키텍처, 링크 방식 및 최적화에 따라 다르다. ptrace
+권한이 필요한 실습이며 지원 환경에서 별도 검증한다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="gdb.html">gdb</a> — 프로그램 내부 상태 디버깅</li><li><a href="strace.html">strace</a> — System Call 관찰</li><li><a href="perf.html">perf</a> — Kernel 성능 이벤트 관찰</li></ul><a href="../d0-d1.html#바이너리-라이브러리와-개발-지원">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/ltrace.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — ltrace(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man ltrace</code></p>
+</div>
+</main></html>

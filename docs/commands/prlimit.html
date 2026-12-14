@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>prlimit | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-prlimit">기능별 본문에서 보기</a></header><main><h3 id="cmd-prlimit"><span class="command-name">prlimit</span>  프로세스 자원 제한 조회 및 설정</h3>
+<p>PID로 지정한 프로세스의 자원 제한을 확인한다. ulimit과 달리 다른
+프로세스도 권한 범위에서 조사할 수 있다.</p>
+<p><strong>예제</strong></p>
+<div class="sourceCode" id="cb254"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb254-1"><a aria-hidden="true" href="#cb254-1" tabindex="-1"></a><span class="ex">prlimit</span> <span class="at">--pid</span> <span class="va">$$</span> <span class="at">--nofile</span></span></code></pre></div>
+<p>현재 Bash의 파일 Descriptor 제한을 표시한다. 변경은 권한과 hard
+limit의 제약을 받는다.</p>
+<p><strong>ulimit과 비교:</strong> ulimit은 현재 Shell 및 이후 자식의
+실행 환경을 관리하는 내장 명령이고 prlimit은 특정 프로세스의 제한을
+조회하거나 권한이 허용되는 범위에서 변경하는 외부 도구이다.
+<code>prlimit --pid $$ --nofile</code>은 현재 Shell의 열린 파일 수
+제한을 조회한다. 다른 사용자 프로세스의 제한 변경은 권한이 필요하다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="time.html">time</a> — 명령 실행 시간 측정</li><li><a href="timeout.html">timeout</a> — 명령 실행 시간 제한</li><li><a href="ulimit.html">ulimit</a> — Shell과 자식 프로세스의 자원 제한 조회</li><li><a href="perf.html">perf</a> — Kernel 성능 이벤트 관찰</li></ul><a href="../d0-d1.html#실행-비용과-자원-제한">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/prlimit.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — prlimit(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man prlimit</code></p>
+</div>
+</main></html>

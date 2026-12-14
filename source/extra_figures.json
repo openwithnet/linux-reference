@@ -1,0 +1,22 @@
+[
+  {
+    "section": "구조화된 데이터와 변환",
+    "src": "assets/review-encoding.svg",
+    "caption": "그림. 문자와 바이트 표현"
+  },
+  {
+    "section": "소스코드에서 실행 파일까지",
+    "src": "assets/review-pkgconfig.svg",
+    "caption": "그림. 라이브러리 빌드 옵션의 전달"
+  },
+  {
+    "section": "소스코드에서 실행 파일까지",
+    "src": "assets/review-debug-layers.svg",
+    "caption": "그림. 프로그램 분석 계층과 도구"
+  },
+  {
+    "section": "파일 디스크립터와 리다이렉션의 순서",
+    "src": "assets/review-redirection.svg",
+    "caption": "그림. 리다이렉션의 처리 순서"
+  }
+]

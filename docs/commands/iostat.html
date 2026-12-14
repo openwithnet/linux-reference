@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>iostat | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-iostat">기능별 본문에서 보기</a></header><main><h3 id="cmd-iostat"><span class="command-name">iostat</span>  CPU 및 저장장치 통계</h3>
+<div class="sourceCode" id="cb243"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb243-1"><a aria-hidden="true" href="#cb243-1" tabindex="-1"></a><span class="ex">iostat</span> <span class="at">-xz</span> 1 3</span></code></pre></div>
+<p>1초 간격으로 세 번 보고한다. 첫 보고는 일반적으로 부팅 이후의 누적
+통계이므로 이후 보고와 구분한다. <code>-x</code>는 확장 장치 통계,
+<code>-z</code>는 활동 없는 장치 생략이다. await는 요청 처리 시간의
+지표이며 %util만으로 병렬 처리 장치의 포화 여부를 단정하지 않는다.
+sysstat 패키지가 필요할 수 있다.</p>
+<p><strong>결과 읽기:</strong> <code>r/s</code>, <code>w/s</code>는 초당
+읽기·쓰기 요청 수, <code>rkB/s</code>, <code>wkB/s</code>는 전송량의
+지표이다. <code>await</code>에는 대기 시간과 서비스 시간이 포함된다.
+<code>aqu-sz</code>는 평균 요청 큐 길이이다.
+<code>iostat -y -xz 1 3</code>은 부팅 이후 첫 누적 보고를 생략한다. 장치
+유형과 작업 패턴을 함께 고려하고 단일 수치만으로 병목을 확정하지
+않는다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="free.html">free</a> — 메모리 사용량 조회</li><li><a href="vmstat.html">vmstat</a> — 프로세스와 메모리 및 CPU 통계</li><li><a href="pidstat.html">pidstat</a> — 프로세스별 자원 통계</li><li><a href="mpstat.html">mpstat</a> — CPU별 사용률 관찰</li><li><a href="top.html">top</a> — 자원 사용 상태의 반복 관찰</li><li><a href="htop.html">htop</a> — 대화형 프로세스 관찰</li></ul><a href="../d0-d1.html#시스템-자원의-관찰">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/iostat.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — iostat(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man iostat</code></p>
+</div>
+</main></html>

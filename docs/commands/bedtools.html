@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>bedtools | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-bedtools">기능별 본문에서 보기</a></header><main><h3 id="cmd-bedtools"><span class="command-name">bedtools</span>  유전체 구간 연산</h3>
+<p>BED 등의 좌표 구간을 비교한다. intersect는 겹치는 구간을 찾는다.</p>
+<p><strong>예제</strong></p>
+<div class="sourceCode" id="cb439"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb439-1"><a aria-hidden="true" href="#cb439-1" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'chr1\t10\t20\n'</span> <span class="op">&gt;</span> a.bed<span class="kw">;</span> <span class="bu">printf</span> <span class="st">'chr1\t15\t25\n'</span> <span class="op">&gt;</span> b.bed<span class="kw">;</span> <span class="ex">bedtools</span> intersect <span class="at">-a</span> a.bed <span class="at">-b</span> b.bed</span></code></pre></div>
+<p>기본 BED 출력에서 chr1의 15~20 구간이 표시된다. BED 좌표 체계와 다른
+형식의 좌표 체계를 혼동하지 않는다.</p>
+<p><strong>겹침의 의미 선택</strong></p>
+<div class="sourceCode" id="cb440"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb440-1"><a aria-hidden="true" href="#cb440-1" tabindex="-1"></a><span class="ex">bedtools</span> intersect <span class="at">-a</span> a.bed <span class="at">-b</span> b.bed <span class="at">-wa</span></span>
+<span id="cb440-2"><a aria-hidden="true" href="#cb440-2" tabindex="-1"></a><span class="ex">bedtools</span> intersect <span class="at">-a</span> a.bed <span class="at">-b</span> b.bed <span class="at">-wo</span></span></code></pre></div>
+<p><code>-wa</code>는 겹침이 있는 원본 A 구간을 출력하고
+<code>-wo</code>는 두 구간과 겹친 길이를 출력한다. 앞의 예에서 겹친
+길이는 5이다. BED는 0-based, half-open 좌표이므로 [10,20)과 [15,25)의
+교집합은 [15,20)이다. 서로 다른 genome assembly의 좌표는 직접 비교하지
+않는다. 도구 미설치 환경에서는 계산상 예상 결과로 취급한다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="samtools.html">samtools</a> — 정렬된 Sequencing 데이터 조사</li><li><a href="seqkit.html">seqkit</a> — FASTA 및 FASTQ 서열 처리</li></ul><a href="../d0-d1.html#과학-파일과-workflow의-확장-도구">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://bedtools.readthedocs.io/en/latest/" rel="noopener noreferrer" target="_blank">BEDTools
+documentation</a> — 유전체 구간 연산 및 좌표 처리. (개별 링크 확인
+예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/bedtools.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — bedtools(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와
+구현을 확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man bedtools</code></p>
+</div>
+</main></html>

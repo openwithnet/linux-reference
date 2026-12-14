@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>pidof | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-pidof">기능별 본문에서 보기</a></header><main><h3 id="cmd-pidof"><span class="command-name">pidof</span>  프로그램 이름으로 PID 조회</h3>
+<p>실행 중인 프로그램 이름으로 PID를 찾는다. pgrep은 패턴과 추가 조건을
+제공한다.</p>
+<p><strong>예제</strong></p>
+<div class="sourceCode" id="cb250"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb250-1"><a aria-hidden="true" href="#cb250-1" tabindex="-1"></a><span class="fu">pidof</span> bash</span></code></pre></div>
+<p>실행 중인 Bash의 PID가 표시될 수 있다. 존재하지 않으면 실패 상태를
+반환할 수 있으며 PID는 매번 바뀐다.</p>
+<p><strong>동작 원리와 활용</strong></p>
+<p>프로그램 이름에 대응하는 PID를 찾는다. 하나의 이름에 여러 PID가
+대응할 수 있다. 조건 검색에는 pgrep, 상세 상태 확인에는 ps를
+사용한다.</p>
+<div class="sourceCode" id="cb251"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb251-1"><a aria-hidden="true" href="#cb251-1" tabindex="-1"></a><span class="fu">pidof</span> bash</span></code></pre></div>
+<p>실행 중인 Bash가 있다면 하나 이상의 PID가 출력된다. 결과 없음도
+가능하다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="ps.html">ps</a> — 프로세스 상태 조회</li><li><a href="pstree.html">pstree</a> — 프로세스 계층 조회</li><li><a href="pgrep.html">pgrep</a> — 조건에 맞는 프로세스 찾기</li><li><a href="top.html">top</a> — 자원 사용 상태의 반복 관찰</li><li><a href="htop.html">htop</a> — 대화형 프로세스 관찰</li></ul><a href="../d0-d1.html#실행-비용과-자원-제한">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/pidof.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — pidof(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man pidof</code></p>
+</div>
+</main></html>

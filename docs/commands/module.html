@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>module | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-module">기능별 본문에서 보기</a></header><main><h3 id="cmd-module"><span class="command-name">module</span>  HPC 소프트웨어 환경 선택</h3>
+<div class="sourceCode" id="cb429"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb429-1"><a aria-hidden="true" href="#cb429-1" tabindex="-1"></a><span class="ex">module</span> avail</span>
+<span id="cb429-2"><a aria-hidden="true" href="#cb429-2" tabindex="-1"></a><span class="ex">module</span> list</span></code></pre></div>
+<p>Environment Modules 또는 Lmod가 구성된 환경에서 사용할 수 있는
+소프트웨어와 현재 선택 상태를 조사한다. module은 Shell 함수로 제공되는
+경우가 많다. <code>module load NAME</code>에서 실제 모듈 이름과 버전은
+기관의 목록을 확인한다.</p>
+<p><strong>환경 모듈과 실행 파일 선택</strong></p>
+<p>HPC 모듈은 PATH나 라이브러리 검색 환경을 조정할 수 있다. 패키지를
+개인 환경에 설치하는 것과는 다르다.</p>
+<div class="sourceCode" id="cb430"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb430-1"><a aria-hidden="true" href="#cb430-1" tabindex="-1"></a><span class="ex">module</span> list</span>
+<span id="cb430-2"><a aria-hidden="true" href="#cb430-2" tabindex="-1"></a><span class="ex">module</span> avail</span>
+<span id="cb430-3"><a aria-hidden="true" href="#cb430-3" tabindex="-1"></a><span class="bu">command</span> <span class="at">-v</span> python3</span></code></pre></div>
+<p>현재 활성화된 모듈과 실제 선택되는 실행 파일을 비교한다. module은
+Shell 초기화가 되어 있는 클러스터 환경에서만 제공될 수 있다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="conda.html">conda</a> — 과학 계산용 패키지 환경 관리</li><li><a href="mamba.html">mamba</a> — Conda 계열 환경 및 패키지 관리</li><li><a href="srun.html">srun</a> — Slurm 작업 또는 Job Step 실행</li></ul><a href="../d0-d1.html#실행-환경과-gpu-관찰">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://modules.readthedocs.io/en/latest/" rel="noopener noreferrer" target="_blank">Environment
+Modules</a> — Shell 환경 변경 및 모듈 관리. Lmod 구현과 구별한다. (개별
+링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>module help</code></p>
+</div>
+</main></html>

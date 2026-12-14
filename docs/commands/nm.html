@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>nm | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-nm">기능별 본문에서 보기</a></header><main><h3 id="cmd-nm"><span class="command-name">nm</span>  심볼 조사</h3>
+<div class="sourceCode" id="cb376"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb376-1"><a aria-hidden="true" href="#cb376-1" tabindex="-1"></a><span class="fu">nm</span> hello <span class="kw">|</span> <span class="fu">grep</span> <span class="st">' main$'</span></span></code></pre></div>
+<p>심볼 테이블에서 main을 검색한다. 제거된 심볼이나 동적 심볼은 일반
+출력에서 보이지 않을 수 있다. <code>nm -D</code>는 동적 심볼 조회에
+사용한다.</p>
+<p><strong>정의된 심볼과 미해결 심볼</strong></p>
+<p>Object File에는 다른 파일이나 라이브러리에서 해결할 심볼이 남을 수
+있다. -u는 미정의 심볼만 표시한다.</p>
+<div class="sourceCode" id="cb377"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb377-1"><a aria-hidden="true" href="#cb377-1" tabindex="-1"></a><span class="fu">gcc</span> <span class="at">-c</span> hello.c <span class="at">-o</span> hello.o</span>
+<span id="cb377-2"><a aria-hidden="true" href="#cb377-2" tabindex="-1"></a><span class="fu">nm</span> hello.o</span>
+<span id="cb377-3"><a aria-hidden="true" href="#cb377-3" tabindex="-1"></a><span class="fu">nm</span> <span class="at">-u</span> hello.o</span></code></pre></div>
+<p>main은 정의된 코드 심볼이며 puts 등 외부 함수는 미정의 심볼로 표시될
+수 있다. 최적화 및 컴파일러에 따라 외부 함수 이름은 달라진다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="ld.html">ld</a> — Object File 링크</li><li><a href="ar.html">ar</a> — 정적 라이브러리 Archive 관리</li><li><a href="objdump.html">objdump</a> — 바이너리 및 기계어 조사</li><li><a href="readelf.html">readelf</a> — ELF 구조 조사</li><li><a href="ldd.html">ldd</a> — 공유 라이브러리 의존성 조사</li><li><a href="ldconfig.html">ldconfig</a> — 공유 라이브러리 캐시 관리</li><li><a href="pkg-config.html">pkg-config</a> — 라이브러리 빌드 설정 조회</li><li><a href="strings.html">strings</a> — 바이너리에서 인쇄 가능한 문자열 조사</li></ul><a href="../d0-d1.html#실행-파일과-라이브러리-관찰">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://sourceware.org/binutils/docs/binutils/" rel="noopener noreferrer" target="_blank">GNU
+Binutils Manual</a> — 바이너리와 오브젝트 파일 분석 도구. (개별 링크
+확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/nm.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — nm(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man nm</code></p>
+</div>
+</main></html>

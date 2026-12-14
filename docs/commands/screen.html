@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>screen | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-screen">기능별 본문에서 보기</a></header><main><h3 id="cmd-screen"><span class="command-name">screen</span>  터미널 세션 유지</h3>
+<div class="sourceCode" id="cb240"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb240-1"><a aria-hidden="true" href="#cb240-1" tabindex="-1"></a><span class="ex">screen</span> <span class="at">-S</span> analysis</span></code></pre></div>
+<p>Ctrl-a 다음 d로 세션을 분리하고 <code>screen -r analysis</code>로
+복귀한다. <code>screen -ls</code>는 세션 목록을 조회한다. tmux와
+유사하지만 조작 키와 설정 형식이 다르다. 실제 원격 연결 종료 및 재접속
+검증은 별도 환경에서 수행해야 한다.</p>
+<p><strong>활용 및 해석</strong></p>
+<p>기존 세션과 이름이 겹치지 않도록 <code>screen -ls</code>로 먼저
+확인한다. 세션 안에서 <code>exit</code>하면 해당 Shell이 종료된다.
+분리와 종료는 다른 동작이다. HPC에서는 screen 자체가 배치 시스템의 자원
+할당을 대신하지 않는다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="nohup.html">nohup</a> — 연결 종료에 따른 SIGHUP 무시</li><li><a href="disown.html">disown</a> — Bash Job 목록에서 분리</li><li><a href="tmux.html">tmux</a> — 터미널 세션 관리</li></ul><a href="../d0-d1.html#장시간-실행과-터미널-세션">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.gnu.org/software/screen/manual/screen.html" rel="noopener noreferrer" target="_blank">GNU
+Screen Manual</a> — 터미널 세션 관리. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/screen.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — screen(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man screen</code></p>
+</div>
+</main></html>

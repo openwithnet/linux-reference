@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>tail | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-tail">기능별 본문에서 보기</a></header><main><h3 id="cmd-tail"><span class="command-name">tail</span>  파일 뒷부분 확인</h3>
+<p><strong>사용 형식:</strong> <code>tail [OPTIONS] [FILE...]</code></p>
+<div class="sourceCode" id="cb96"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb96-1"><a aria-hidden="true" href="#cb96-1" tabindex="-1"></a><span class="fu">tail</span> <span class="at">-n</span> 3 records.txt</span></code></pre></div>
+<pre class="text"><code>10
+11
+12</code></pre>
+<p>분석 로그의 마지막 20개 행은 <code>tail -n 20 analysis.log</code>로
+확인한다. 실행 중인 프로그램이 추가하는 로그를 지속적으로 확인하려면
+다음 명령을 사용한다.</p>
+<div class="sourceCode" id="cb98"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb98-1"><a aria-hidden="true" href="#cb98-1" tabindex="-1"></a><span class="fu">tail</span> <span class="at">-f</span> training.log</span></code></pre></div>
+<p>이는 AI Training 또는 Bioinformatics Pipeline의 모니터링에 유용하다.
+<code>-f</code>는 기본적으로 열린 파일을 추적하며 GNU <code>-F</code>는
+이름을 추적하고 파일이 다시 생성될 때 재시도한다. Ctrl-C로 관찰을
+종료한다. 로그를 관찰하는 것과 분석 프로그램 자체를 종료하는 것은 별개의
+동작이다. <code>-n</code>과 <code>-c</code>는 행 및 바이트 단위를
+선택한다. 대화형 follow 동작은 이번 테스트에서 제외한다. 공식 문서:
+https://www.gnu.org/software/coreutils/manual/</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="cat.html">cat</a> — 파일 내용 출력 및 연결</li><li><a href="less.html">less</a> — 대화형 파일 열람</li><li><a href="more.html">more</a> — 화면 단위 텍스트 조회</li><li><a href="head.html">head</a> — 파일 앞부분 확인</li><li><a href="tac.html">tac</a> — 레코드 순서를 반대로 출력</li><li><a href="bat.html">bat</a> — 구문 강조를 지원하는 파일 열람</li></ul><a href="../d0-d1.html#파일-내용-확인">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.gnu.org/software/coreutils/manual/html_node/tail-invocation.html" rel="noopener noreferrer" target="_blank">GNU
+Coreutils — tail</a> — GNU 구현의 사용 형식, 옵션 및 동작 규칙. (개별
+링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/tail.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — tail(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/tail.html" rel="noopener noreferrer" target="_blank">POSIX.1-2024
+— tail</a> — 표준이 정의하는 동작과 옵션. GNU 확장 기능과 구별한다.
+(개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man tail</code></p>
+</div>
+</main></html>

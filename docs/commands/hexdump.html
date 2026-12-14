@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>hexdump | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-hexdump">기능별 본문에서 보기</a></header><main><h3 id="cmd-hexdump"><span class="command-name">hexdump</span>  바이너리의 16진수 표현</h3>
+<p>파일의 바이트와 주소를 확인한다. <code>-C</code>는 16진수 및 ASCII
+표현을 함께 표시한다.</p>
+<p><strong>예제</strong></p>
+<div class="sourceCode" id="cb107"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb107-1"><a aria-hidden="true" href="#cb107-1" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'ABC\n'</span> <span class="kw">|</span> <span class="fu">hexdump</span> <span class="at">-C</span></span></code></pre></div>
+<p>41 42 43 0a가 포함된 덤프가 표시된다. 바이너리의 의미 자체를 해석하는
+도구는 아니다.</p>
+<p><strong>파일의 바이트 조사</strong></p>
+<p>-C는 주소, 16진수 바이트, 인쇄 가능한 문자 표현을 함께 보여준다. 파일
+형식을 추측할 때 앞부분만 제한하여 관찰할 수 있다.</p>
+<div class="sourceCode" id="cb108"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb108-1"><a aria-hidden="true" href="#cb108-1" tabindex="-1"></a><span class="bu">printf</span> <span class="st">"AB\n"</span> <span class="op">&gt;</span> demo.bin</span>
+<span id="cb108-2"><a aria-hidden="true" href="#cb108-2" tabindex="-1"></a><span class="fu">hexdump</span> <span class="at">-C</span> <span class="at">-n</span> 16 demo.bin</span></code></pre></div>
+<p>41 42 0a가 나타난다. 데이터의 자료형이나 숫자의 Endianness는 바이트
+관찰만으로 자동 확정되지 않는다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="od.html">od</a> — 바이트 및 수치 표현 검사</li><li><a href="xxd.html">xxd</a> — 16진수 덤프 생성 및 역변환</li><li><a href="file.html">file</a> — 파일 형식 조사</li><li><a href="strings.html">strings</a> — 바이너리에서 인쇄 가능한 문자열 조사</li></ul><a href="../d0-d1.html#파일-내용형식임시-작업-공간">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/hexdump.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — hexdump(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man hexdump</code></p>
+</div>
+</main></html>

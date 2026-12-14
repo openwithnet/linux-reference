@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>git | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-git">기능별 본문에서 보기</a></header><main><h3 id="cmd-git"><span class="command-name">git</span>  소스코드 변경 이력 관리</h3>
+<div class="sourceCode" id="cb386"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb386-1"><a aria-hidden="true" href="#cb386-1" tabindex="-1"></a><span class="fu">git</span> init demo-repo</span>
+<span id="cb386-2"><a aria-hidden="true" href="#cb386-2" tabindex="-1"></a><span class="bu">cd</span> demo-repo</span>
+<span id="cb386-3"><a aria-hidden="true" href="#cb386-3" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'OpenWith\n'</span> <span class="op">&gt;</span> README.txt</span>
+<span id="cb386-4"><a aria-hidden="true" href="#cb386-4" tabindex="-1"></a><span class="fu">git</span> add README.txt</span>
+<span id="cb386-5"><a aria-hidden="true" href="#cb386-5" tabindex="-1"></a><span class="fu">git</span> status <span class="at">--short</span></span></code></pre></div>
+<p>새 실습 저장소에서 파일을 Staging Area에 추가한다.
+<code>git add</code>는 Commit을 생성하지 않는다. <code>git diff</code>는
+일반적으로 작업 트리의 아직 Stage되지 않은 변경을,
+<code>git diff --cached</code>는 Stage된 변경을 보여준다. 민감한
+데이터나 비밀 키를 저장소에 등록하지 않는다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="diff.html">diff</a> — 텍스트 변경 사항 비교</li><li><a href="patch.html">patch</a> — 변경 기록을 파일에 적용</li></ul><a href="../d0-d1.html#버전-관리-및-python-실행-환경">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://git-scm.com/docs/git" rel="noopener noreferrer" target="_blank">Git Reference</a> — Git 명령
+체계 및 하위 명령의 공식 문서. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/git.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — git(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man git</code></p>
+</div>
+</main></html>

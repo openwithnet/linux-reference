@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>taskset | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-taskset">기능별 본문에서 보기</a></header><main><h3 id="cmd-taskset"><span class="command-name">taskset</span>  CPU affinity 조회 및 설정</h3>
+<div class="sourceCode" id="cb234"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb234-1"><a aria-hidden="true" href="#cb234-1" tabindex="-1"></a><span class="ex">taskset</span> <span class="at">-pc</span> <span class="va">$$</span></span></code></pre></div>
+<p>현재 Shell이 실행될 수 있는 CPU 번호의 목록을 확인한다.
+<code>taskset -c CPU_LIST COMMAND</code>는 지정된 CPU 집합에서 새 명령을
+시작한다. 허용된 CPU 번호는 시스템과 cgroup 설정에 따라 달라지므로
+무조건 CPU 0을 지정하지 않는다. affinity는 CPU 독점 예약을 의미하지
+않는다.</p>
+<p><strong>실행 예제:</strong> 현재 허용된 CPU 목록에서 첫 번째 번호를
+선택하여 새 프로세스를 실행한다.</p>
+<div class="sourceCode" id="cb235"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb235-1"><a aria-hidden="true" href="#cb235-1" tabindex="-1"></a><span class="va">allowed</span><span class="op">=</span><span class="va">$(</span><span class="ex">taskset</span> <span class="at">-pc</span> <span class="va">$$</span> <span class="kw">|</span> <span class="fu">sed</span> <span class="st">'s/.*: //'</span><span class="va">)</span></span>
+<span id="cb235-2"><a aria-hidden="true" href="#cb235-2" tabindex="-1"></a><span class="va">first</span><span class="op">=</span><span class="va">${allowed</span><span class="op">%%</span>[-,]<span class="pp">*</span><span class="va">}</span></span>
+<span id="cb235-3"><a aria-hidden="true" href="#cb235-3" tabindex="-1"></a><span class="ex">taskset</span> <span class="at">-c</span> <span class="st">"</span><span class="va">$first</span><span class="st">"</span> sh <span class="at">-c</span> <span class="st">'taskset -pc $$'</span></span></code></pre></div>
+<p>출력된 affinity 목록은 선택한 번호 하나이다. 스레드 수나 물리 코어
+수를 뜻하지 않으며 CPU 자원을 독점하지 않는다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="nice.html">nice</a> — CPU 우선순위를 조정하여 실행</li><li><a href="renice.html">renice</a> — 실행 중인 프로세스의 nice 값 변경</li><li><a href="ionice.html">ionice</a> — I/O 우선순위 조회 및 설정</li><li><a href="lscpu.html">lscpu</a> — CPU 구조 및 토폴로지 조회</li><li><a href="nproc.html">nproc</a> — 현재 프로세스에 가용한 처리 장치 수 조회</li></ul><a href="../d0-d1.html#실행-우선순위와-cpu-배치">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/taskset.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — taskset(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man taskset</code></p>
+</div>
+</main></html>

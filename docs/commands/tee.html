@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>tee | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-tee">기능별 본문에서 보기</a></header><main><h3 id="cmd-tee"><span class="command-name">tee</span>  출력의 복제 및 저장</h3>
+<p><code>tee</code>는 표준 입력을 표준 출력과 지정된 파일에 동시에
+전달한다. 분석 결과를 화면에서 보면서 기록하거나 Pipeline의 중간 결과를
+보존할 때 유용하다.</p>
+<div class="sourceCode" id="cb180"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb180-1"><a aria-hidden="true" href="#cb180-1" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'%s\n'</span> sample_01 sample_02 <span class="kw">|</span> <span class="fu">tee</span> samples.log <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span></span>
+<span id="cb180-2"><a aria-hidden="true" href="#cb180-2" tabindex="-1"></a><span class="fu">cat</span> samples.log</span></code></pre></div>
+<pre class="text"><code>2
+sample_01
+sample_02</code></pre>
+<p>기본적으로 파일을 덮어쓰며 <code>-a</code>는 이어 쓴다. stderr는
+기본적으로 입력에 포함되지 않는다. 오류 메시지까지 기록하려면
+<code>2&gt;&amp;1</code>을 적절한 위치에 둔다. Bash에서 Pipeline의 실패
+여부는 <code>pipefail</code>을 고려해야 한다.</p>
+<div class="sourceCode" id="cb182"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb182-1"><a aria-hidden="true" href="#cb182-1" tabindex="-1"></a><span class="bu">set</span> <span class="at">-o</span> pipefail</span>
+<span id="cb182-2"><a aria-hidden="true" href="#cb182-2" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'%s\n'</span> <span class="st">'analysis complete'</span> <span class="kw">|</span> <span class="fu">tee</span> <span class="at">-a</span> run.log</span></code></pre></div>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="split.html">split</a> — 파일 분할</li><li><a href="csplit.html">csplit</a> — 패턴에 따른 파일 분할</li><li><a href="xargs.html">xargs</a> — 입력 레코드로 명령 인수 구성</li><li><a href="parallel.html">parallel</a> — 여러 독립 작업의 병렬 실행</li></ul><a href="../d0-d1.html#파일-분할과-데이터-흐름">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.gnu.org/software/coreutils/manual/html_node/tee-invocation.html" rel="noopener noreferrer" target="_blank">GNU
+Coreutils — tee</a> — GNU 구현의 사용 형식, 옵션 및 동작 규칙.
+(확인)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/tee.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — tee(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/tee.html" rel="noopener noreferrer" target="_blank">POSIX.1-2024
+— tee</a> — 표준이 정의하는 동작과 옵션. GNU 확장 기능과 구별한다. (개별
+링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man tee</code></p>
+</div>
+</main></html>

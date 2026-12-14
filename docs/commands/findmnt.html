@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>findmnt | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-findmnt">기능별 본문에서 보기</a></header><main><h3 id="cmd-findmnt"><span class="command-name">findmnt</span>  마운트 관계 확인</h3>
+<p><code>findmnt</code>는 마운트된 파일시스템을 조회한다.
+<code>-T PATH</code>는 해당 경로가 속한 마운트를 조사하며
+<code>-o</code>는 출력 열을 지정한다. <code>-J</code>는 JSON
+출력이다.</p>
+<div class="sourceCode" id="cb75"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb75-1"><a aria-hidden="true" href="#cb75-1" tabindex="-1"></a><span class="ex">findmnt</span> <span class="at">-T</span> . <span class="at">-o</span> TARGET,SOURCE,FSTYPE</span></code></pre></div>
+<p>현재 작업 경로가 속한 파일시스템의 대상, 원본 및 유형을 보여준다.
+컨테이너에서 <code>SOURCE</code>가 overlay 등으로 나타날 수 있다. 공식
+자료: <code>man findmnt</code>.</p>
+<p><strong>실무 활용 — 저장 공간 부족 진단</strong></p>
+<p>먼저 <code>df -h .</code>로 공간 부족 여부를 확인하고
+<code>findmnt -T .</code>로 조사 대상 마운트를 식별한다. 해당 위치에서
+<code>du -h --max-depth=1 . | sort -h</code>로 사용량이 큰 하위 영역을
+좁힌다. 두 결과가 다르면 열린 삭제 파일, 다른 마운트, 접근 권한 등을
+조사한다. 삭제는 원인과 데이터 보존 요구를 확인한 다음 수행한다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="df.html">df</a> — 파일시스템 공간 조회</li><li><a href="du.html">du</a> — 파일 및 디렉터리 공간 사용량 조회</li><li><a href="lsblk.html">lsblk</a> — 블록 장치 구조 조회</li><li><a href="lsof.html">lsof</a> — 열린 파일 및 소켓 확인</li><li><a href="mount.html">mount</a> — 파일시스템 연결 및 조회</li><li><a href="umount.html">umount</a> — 파일시스템 연결 해제</li><li><a href="blkid.html">blkid</a> — 블록 장치의 식별 정보 조회</li><li><a href="fdisk.html">fdisk</a> — 파티션 테이블 조사</li></ul><a href="../d0-d1.html#저장-공간과-장치-조회">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/findmnt.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — findmnt(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man findmnt</code></p>
+</div>
+</main></html>

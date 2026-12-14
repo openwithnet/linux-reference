@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>unset | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-unset">기능별 본문에서 보기</a></header><main><h3 id="cmd-unset"><span class="command-name">unset</span>  변수 또는 함수 정의 제거</h3>
+<p>현재 Shell의 변수 또는 Function 정의를 없앤다. <code>-v</code>와
+<code>-f</code>로 대상을 명확히 구별할 수 있다.</p>
+<p><strong>예제</strong></p>
+<div class="sourceCode" id="cb30"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb30-1"><a aria-hidden="true" href="#cb30-1" tabindex="-1"></a><span class="va">sample</span><span class="op">=</span>RNA01</span>
+<span id="cb30-2"><a aria-hidden="true" href="#cb30-2" tabindex="-1"></a><span class="bu">unset</span> <span class="at">-v</span> <span class="va">sample</span></span>
+<span id="cb30-3"><a aria-hidden="true" href="#cb30-3" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'%s\n'</span> <span class="st">"</span><span class="va">${sample</span><span class="op">-</span>unset<span class="va">}</span><span class="st">"</span></span></code></pre></div>
+<p>unset이 출력된다. 읽기 전용 변수는 제거할 수 없다.</p>
+<p><strong>빈 값과 미정의 상태</strong></p>
+<p>변수의 값이 빈 문자열인 것과 변수가 존재하지 않는 것은 다르다. Bash의
+${name-word}와 ${name:-word}는 이 차이를 표현한다.</p>
+<div class="sourceCode" id="cb31"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb31-1"><a aria-hidden="true" href="#cb31-1" tabindex="-1"></a><span class="va">demo</span><span class="op">=</span></span>
+<span id="cb31-2"><a aria-hidden="true" href="#cb31-2" tabindex="-1"></a><span class="bu">printf</span> <span class="st">"[%s]\n"</span> <span class="st">"</span><span class="va">${demo</span><span class="op">-</span>unset<span class="va">}</span><span class="st">"</span></span>
+<span id="cb31-3"><a aria-hidden="true" href="#cb31-3" tabindex="-1"></a><span class="bu">unset</span> <span class="va">demo</span></span>
+<span id="cb31-4"><a aria-hidden="true" href="#cb31-4" tabindex="-1"></a><span class="bu">printf</span> <span class="st">"[%s]\n"</span> <span class="st">"</span><span class="va">${demo</span><span class="op">-</span>unset<span class="va">}</span><span class="st">"</span></span></code></pre></div>
+<p>첫 출력은 []이고 두 번째는 [unset]이다. 콜론이 없는 표현은 변수가
+미정의된 경우에만 기본값을 사용한다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="env.html">env</a> — 환경을 지정하여 명령 실행</li><li><a href="printenv.html">printenv</a> — 환경 변수 조회</li><li><a href="export.html">export</a> — Shell 변수를 환경에 포함</li><li><a href="set.html">set</a> — Shell 옵션 및 위치 인수 관리</li></ul><a href="../d0-d1.html#명령어의-발견과-실행-환경">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.gnu.org/software/bash/manual/html_node/Bash-Builtins.html" rel="noopener noreferrer" target="_blank">GNU
+Bash — 내장 명령</a> — Bash 내장 명령과 실행 환경을 확인한다. (개별 링크
+확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/bash.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — bash(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/unset.html" rel="noopener noreferrer" target="_blank">POSIX.1-2024
+— unset</a> — 표준이 정의하는 동작과 옵션. GNU 확장 기능과 구별한다.
+(개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>help unset</code></p>
+</div>
+</main></html>

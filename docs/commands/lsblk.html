@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>lsblk | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-lsblk">기능별 본문에서 보기</a></header><main><h3 id="cmd-lsblk"><span class="command-name">lsblk</span>  블록 장치 구조 조회</h3>
+<p>블록 장치와 파티션의 관계를 조사하는 util-linux 도구이다.
+<code>-f</code>는 파일시스템 정보, <code>-o</code>는 출력 열,
+<code>-J</code>는 JSON 출력이다. 기본 열은 버전에 따라 변경될 수 있어
+자동화에서는 명시적으로 열을 선택한다.</p>
+<div class="sourceCode" id="cb74"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb74-1"><a aria-hidden="true" href="#cb74-1" tabindex="-1"></a><span class="ex">lsblk</span> <span class="at">-o</span> NAME,TYPE,SIZE,MOUNTPOINTS</span></code></pre></div>
+<p>출력은 하드웨어 및 컨테이너 환경에 따라 다르다. 장치 목록을 확인하는
+것 자체는 포맷하거나 파티션을 변경하지 않는다. 공식 자료:
+<code>man lsblk</code>.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="df.html">df</a> — 파일시스템 공간 조회</li><li><a href="du.html">du</a> — 파일 및 디렉터리 공간 사용량 조회</li><li><a href="findmnt.html">findmnt</a> — 마운트 관계 확인</li><li><a href="lsof.html">lsof</a> — 열린 파일 및 소켓 확인</li><li><a href="mount.html">mount</a> — 파일시스템 연결 및 조회</li><li><a href="umount.html">umount</a> — 파일시스템 연결 해제</li><li><a href="blkid.html">blkid</a> — 블록 장치의 식별 정보 조회</li><li><a href="fdisk.html">fdisk</a> — 파티션 테이블 조사</li></ul><a href="../d0-d1.html#저장-공간과-장치-조회">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/lsblk.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — lsblk(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man lsblk</code></p>
+</div>
+</main></html>

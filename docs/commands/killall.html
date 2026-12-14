@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>killall | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-killall">기능별 본문에서 보기</a></header><main><h3 id="cmd-killall"><span class="command-name">killall</span>  이름으로 Signal 전달</h3>
+<div class="sourceCode" id="cb236"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb236-1"><a aria-hidden="true" href="#cb236-1" tabindex="-1"></a><span class="fu">killall</span> <span class="at">-l</span></span></code></pre></div>
+<p>Linux psmisc의 killall은 이름에 일치하는 프로세스에 Signal을
+전달한다. 여러 프로세스가 동시에 대상이 될 수 있으므로
+<code>pgrep -x NAME</code>으로 범위를 먼저 확인한다. 다른 Unix
+계열에서는 의미가 다를 수 있다. 실제 종료 예제 대신 지원하는 Signal
+목록을 조회한다. 특정 PID를 정확하게 알고 있다면 <code>kill PID</code>가
+더 분명하다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="kill.html">kill</a> — 프로세스에 Signal 전달</li><li><a href="pkill.html">pkill</a> — 조건을 이용한 Signal 전달</li><li><a href="pgrep.html">pgrep</a> — 조건에 맞는 프로세스 찾기</li></ul><a href="../d0-d1.html#실행-우선순위와-cpu-배치">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/killall.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — killall(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man killall</code></p>
+</div>
+</main></html>

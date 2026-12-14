@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>lscpu | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-lscpu">기능별 본문에서 보기</a></header><main><h3 id="cmd-lscpu"><span class="command-name">lscpu</span>  CPU 구조 및 토폴로지 조회</h3>
+<p>CPU 아키텍처, 논리 CPU, 코어, 소켓, NUMA 정보를 요약한다. 가상
+환경에서 노출되는 토폴로지는 물리 호스트와 다를 수 있다.</p>
+<p><strong>예제</strong></p>
+<div class="sourceCode" id="cb260"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb260-1"><a aria-hidden="true" href="#cb260-1" tabindex="-1"></a><span class="ex">lscpu</span></span></code></pre></div>
+<p>Architecture, CPU(s), Thread(s) per core 등의 정보가 표시된다.</p>
+<p><strong>출력 해석:</strong> CPU(s), Core(s) per socket, Thread(s) per
+core, Socket(s), NUMA node(s)는 서로 다른 정보를 나타낸다.
+<code>lscpu -e=CPU,CORE,SOCKET,NODE,ONLINE</code>으로 논리 CPU와 코어의
+관계를 확인한다. 가상 머신에서는 호스트의 물리 구조가 그대로 노출되지
+않을 수 있다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="nproc.html">nproc</a> — 현재 프로세스에 가용한 처리 장치 수 조회</li><li><a href="taskset.html">taskset</a> — CPU affinity 조회 및 설정</li></ul><a href="../d0-d1.html#시스템-및-계산-자원-조회">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/lscpu.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — lscpu(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man lscpu</code></p>
+</div>
+</main></html>

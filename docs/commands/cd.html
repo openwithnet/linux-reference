@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>cd | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-cd">기능별 본문에서 보기</a></header><main><h3 id="cmd-cd"><span class="command-name">cd</span>  작업 디렉터리 변경</h3>
+<p><code>cd</code> — change directory (Shell built-in).</p>
+<p>현재 Shell의 작업 디렉터리를 변경한다.</p>
+<p>CWD는 프로세스별로 존재한다. 자식 프로세스의 CWD 변경은 부모 Shell을
+변경하지 않는다. 스크립트 내부에서 <code>cd</code>한 결과도 호출한
+Shell의 CWD에 일반적으로 영향을 주지 않는다.</p>
+<p><strong>사용 형식</strong></p>
+<p><code>cd [-L|-P] [directory]</code></p>
+<p><strong>예제</strong></p>
+<p><code>cd data</code>는 현재 위치 아래 data 디렉터리로 이동한다.
+<code>cd ..</code>는 상위 위치로 이동한다.</p>
+<p><strong>주요 옵션 및 Expression</strong></p>
+<p><code>-L</code>: 논리 경로. <code>-P</code>: 물리 경로. 인수 없음:
+HOME 사용. <code>cd -</code>: 이전 작업 디렉터리(OLDPWD)로 이동.</p>
+<p><strong>실무 활용</strong></p>
+<p><code>cd "sample data"</code>처럼 공백이 있는 경로를 인용한다.</p>
+<p><strong>다른 명령어와의 조합</strong></p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a aria-hidden="true" href="#cb5-1" tabindex="-1"></a><span class="kw">(</span><span class="bu">cd</span> data <span class="kw">&amp;&amp;</span> <span class="bu">pwd</span><span class="kw">)</span></span>
+<span id="cb5-2"><a aria-hidden="true" href="#cb5-2" tabindex="-1"></a><span class="bu">pwd</span></span></code></pre></div>
+<p>괄호는 subshell을 만든다. 첫 출력은 data의 경로, 두 번째 출력은 부모
+Shell의 경로이다.</p>
+<p><strong>흔히 발생하는 오류</strong></p>
+<p><code>cd</code> 실패 이후 상대 경로로 파일을 처리하면 예상하지 못한
+위치에 접근할 수 있다. <code>cd data || exit 1</code>처럼 실패를
+처리한다(스크립트 문맥에서).</p>
+<p><strong>주의사항</strong></p>
+<p>파일 작업 전에 <code>pwd</code>를 확인한다. <code>CDPATH</code>
+설정에 따라 상대 경로 탐색이 달라질 수 있다.</p>
+<p><strong>구현 및 호환성</strong></p>
+<p>Bash 및 POSIX Shell의 공통 기능이지만 세부 옵션은 구현별로
+확인한다.</p>
+<p><strong>관련 명령어</strong></p>
+<p><code>pwd</code>, <code>pushd</code>, <code>popd</code>,
+<code>dirs</code>, <code>realpath</code>.</p>
+<p><strong>공식 참고자료</strong></p>
+<p>https://www.gnu.org/software/bash/manual/</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="pwd.html">pwd</a> — 현재 작업 디렉터리 확인</li><li><a href="realpath.html">realpath</a> — 경로 정규화 및 절대 경로 확인</li><li><a href="dirname.html">dirname</a> — 경로에서 디렉터리 부분 추출</li><li><a href="basename.html">basename</a> — 경로에서 마지막 요소 추출</li><li><a href="readlink.html">readlink</a> — Symbolic Link 대상 확인</li></ul><a href="../d0-d1.html#작업-디렉터리와-경로-이동">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.gnu.org/software/bash/manual/html_node/Bash-Builtins.html" rel="noopener noreferrer" target="_blank">GNU
+Bash — 내장 명령</a> — Bash 내장 명령과 실행 환경을 확인한다. (개별 링크
+확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/bash.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — bash(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/cd.html" rel="noopener noreferrer" target="_blank">POSIX.1-2024
+— cd</a> — 표준이 정의하는 동작과 옵션. GNU 확장 기능과 구별한다. (개별
+링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>help cd</code></p>
+</div>
+</main></html>

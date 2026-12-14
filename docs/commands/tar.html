@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>tar | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-tar">기능별 본문에서 보기</a></header><main><h3 id="cmd-tar"><span class="command-name">tar</span>  파일 및 디렉터리 묶기</h3>
+<p><code>tar</code>는 여러 파일을 하나의 Archive로 관리한다. Archive에는
+파일 데이터뿐 아니라 이름, 권한, 시간 정보 등도 포함될 수 있다. 다만
+모든 파일시스템 속성이 기본 설정에서 완전히 보존되는 것은 아니다.</p>
+<table>
+<thead>
+<tr class="header">
+<th>옵션</th>
+<th>설명</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>-c</code></td>
+<td>새 Archive 생성</td>
+</tr>
+<tr class="even">
+<td><code>-t</code></td>
+<td>Archive 내용 조회</td>
+</tr>
+<tr class="odd">
+<td><code>-x</code></td>
+<td>Archive 추출</td>
+</tr>
+<tr class="even">
+<td><code>-f FILE</code></td>
+<td>Archive 파일 지정</td>
+</tr>
+<tr class="odd">
+<td><code>-z</code></td>
+<td>gzip 사용</td>
+</tr>
+<tr class="even">
+<td><code>-j</code></td>
+<td>bzip2 사용</td>
+</tr>
+<tr class="odd">
+<td><code>-J</code></td>
+<td>xz 사용</td>
+</tr>
+<tr class="even">
+<td><code>-C DIR</code></td>
+<td>작업 디렉터리 변경</td>
+</tr>
+<tr class="odd">
+<td><code>-v</code></td>
+<td>처리하는 파일 표시</td>
+</tr>
+</tbody>
+</table>
+<p><strong>기본 예제</strong></p>
+<div class="sourceCode" id="cb183"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb183-1"><a aria-hidden="true" href="#cb183-1" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> experiment</span>
+<span id="cb183-2"><a aria-hidden="true" href="#cb183-2" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'%s\n'</span> <span class="st">'sample_01'</span> <span class="op">&gt;</span> experiment/ids.txt</span>
+<span id="cb183-3"><a aria-hidden="true" href="#cb183-3" tabindex="-1"></a><span class="fu">tar</span> <span class="at">-czf</span> experiment.tar.gz experiment/</span>
+<span id="cb183-4"><a aria-hidden="true" href="#cb183-4" tabindex="-1"></a><span class="fu">tar</span> <span class="at">-tzf</span> experiment.tar.gz</span></code></pre></div>
+<pre class="text"><code>experiment/
+experiment/ids.txt</code></pre>
+<p>추출하기 전에 목록을 확인하고 비어 있는 별도 디렉터리에서
+추출한다.</p>
+<div class="sourceCode" id="cb185"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb185-1"><a aria-hidden="true" href="#cb185-1" tabindex="-1"></a><span class="fu">mkdir</span> restored</span>
+<span id="cb185-2"><a aria-hidden="true" href="#cb185-2" tabindex="-1"></a><span class="fu">tar</span> <span class="at">-xzf</span> experiment.tar.gz <span class="at">-C</span> restored</span>
+<span id="cb185-3"><a aria-hidden="true" href="#cb185-3" tabindex="-1"></a><span class="fu">cmp</span> experiment/ids.txt restored/experiment/ids.txt</span></code></pre></div>
+<p><code>cmp</code>의 종료 상태가 0이면 두 파일의 내용이 동일하다.
+신뢰하지 않는 Archive에는 위험한 경로나 링크, 과도하게 큰 데이터가
+포함될 수 있다. 관리자 권한으로 무분별하게 추출하지 않는다. 공식 문서:
+https://www.gnu.org/software/tar/manual/</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="gzip.html">gzip</a> — gzip 형식의 압축 및 해제</li><li><a href="bzip2.html">bzip2</a> — bzip2 형식의 압축 및 해제</li><li><a href="xz.html">xz</a> — xz 형식의 압축 및 해제</li><li><a href="zstd.html">zstd</a> — Zstandard 압축</li><li><a href="zip.html">zip</a> — ZIP Archive 생성</li><li><a href="unzip.html">unzip</a> — ZIP Archive 열람과 해제</li></ul><a href="../d0-d1.html#archive와-압축-도구의-선택">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.gnu.org/software/tar/manual/" rel="noopener noreferrer" target="_blank">GNU Tar
+Manual</a> — Archive 생성, 조회 및 추출 옵션. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/tar.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — tar(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man tar</code></p>
+</div>
+</main></html>

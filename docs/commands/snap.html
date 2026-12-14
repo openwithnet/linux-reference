@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>snap | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-snap">기능별 본문에서 보기</a></header><main><h3 id="cmd-snap"><span class="command-name">snap</span>  Snap 패키지 관리</h3>
+<p>Snap 패키지의 설치와 갱신 및 조회에 이용한다.</p>
+<p><strong>예제</strong></p>
+<div class="sourceCode" id="cb354"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb354-1"><a aria-hidden="true" href="#cb354-1" tabindex="-1"></a><span class="ex">snap</span> list</span></code></pre></div>
+<p>설치된 Snap 목록을 표시한다. snapd가 동작해야 하며 일반 apt 패키지
+목록과는 다르다.</p>
+<p><strong>활용 및 해석</strong></p>
+<p><code>snap info NAME</code>은 특정 패키지 정보와 채널을 조회한다.
+<code>snap list</code>는 설치된 Snap을 보여준다. Snap의 격리 및 자동
+갱신 정책은 일반 deb 패키지 관리와 다르다. 연구 환경에서는 사용한
+패키지의 실제 revision과 버전을 기록한다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="apt.html">apt</a> — Ubuntu 패키지 관리</li><li><a href="apt-cache.html">apt-cache</a> — APT 패키지 정보 조회</li><li><a href="dpkg.html">dpkg</a> — Debian 패키지 데이터베이스 조회</li><li><a href="dnf.html">dnf</a> — RPM 계열 저장소 및 패키지 관리</li><li><a href="rpm.html">rpm</a> — RPM 패키지 정보 조회</li><li><a href="flatpak.html">flatpak</a> — Flatpak 응용프로그램 관리</li></ul><a href="../d0-d1.html#패키지-조회와-서비스-호환-도구">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://snapcraft.io/docs" rel="noopener noreferrer" target="_blank">Snap documentation</a> — Snap
+패키지 관리 및 실행 환경. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/snap.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — snap(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man snap</code></p>
+</div>
+</main></html>

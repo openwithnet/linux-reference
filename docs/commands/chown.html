@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>chown | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-chown">기능별 본문에서 보기</a></header><main><h3 id="cmd-chown"><span class="command-name">chown</span>  파일 소유권 변경</h3>
+<div class="sourceCode" id="cb284"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb284-1"><a aria-hidden="true" href="#cb284-1" tabindex="-1"></a><span class="fu">chown</span> <span class="at">--help</span></span></code></pre></div>
+<p>사용 형식은 <code>chown OWNER[:GROUP] FILE...</code>이다. 소유 사용자
+변경에는 일반적으로 관리자 권한이 필요하다. 예를 들어 관리자가 특정
+서비스의 파일을 그 서비스 계정의 소유로 지정할 때 사용한다. 실제 계정 및
+파일을 확인하지 않은 채 재귀적으로 소유권을 변경하지 않는다. 이 예제는
+도움말 조회만 수행한다.</p>
+<p>소유권과 접근 권한은 구별해야 한다. <code>chown</code>은 UID와 GID를
+변경하며 <code>chmod</code>는 권한 비트를 변경한다. 소유자 변경은
+일반적으로 CAP_CHOWN 권한을 요구한다. 소유 그룹만 바꾸려면
+<code>chgrp</code>가 더 명료하다.</p>
+<table>
+<thead>
+<tr class="header">
+<th>표현</th>
+<th>목적</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>OWNER:GROUP</code></td>
+<td>소유 사용자와 그룹 지정</td>
+</tr>
+<tr class="even">
+<td><code>:GROUP</code></td>
+<td>그룹만 지정</td>
+</tr>
+<tr class="odd">
+<td><code>--reference=FILE</code></td>
+<td>기준 파일의 소유권 적용 (GNU)</td>
+</tr>
+<tr class="even">
+<td><code>-R</code></td>
+<td>재귀 변경 (대상 범위 확인 필요)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>기본 예제 — 임시 파일에서 현재 소유권 유지</strong></p>
+<div class="sourceCode" id="cb285"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb285-1"><a aria-hidden="true" href="#cb285-1" tabindex="-1"></a><span class="va">work</span><span class="op">=</span><span class="va">$(</span><span class="fu">mktemp</span> <span class="at">-d</span><span class="va">)</span></span>
+<span id="cb285-2"><a aria-hidden="true" href="#cb285-2" tabindex="-1"></a><span class="fu">touch</span> <span class="st">"</span><span class="va">$work</span><span class="st">/sample.txt"</span></span>
+<span id="cb285-3"><a aria-hidden="true" href="#cb285-3" tabindex="-1"></a><span class="fu">chown</span> <span class="st">"</span><span class="va">$(</span><span class="fu">id</span> <span class="at">-u</span><span class="va">)</span><span class="st">:</span><span class="va">$(</span><span class="fu">id</span> <span class="at">-g</span><span class="va">)</span><span class="st">"</span> <span class="st">"</span><span class="va">$work</span><span class="st">/sample.txt"</span></span>
+<span id="cb285-4"><a aria-hidden="true" href="#cb285-4" tabindex="-1"></a><span class="fu">stat</span> <span class="at">-c</span> <span class="st">'%u:%g %n'</span> <span class="st">"</span><span class="va">$work</span><span class="st">/sample.txt"</span></span></code></pre></div>
+<p>현재 UID와 GID를 확인한 후 같은 값을 적용하는 비특권 실습이다. 다른
+사용자로 실제 변경하는 실습은 관리자 승인 환경에서만 수행한다. 소유권
+변경 시 setuid/setgid 비트가 제거될 수 있으며 심볼릭 링크 처리도 옵션에
+따라 다르다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="chgrp.html">chgrp</a> — 파일 소유 그룹 변경</li><li><a href="chmod.html">chmod</a> — 파일 접근 권한 변경</li><li><a href="ls.html">ls</a> — 파일 및 디렉터리 목록 확인</li><li><a href="stat.html">stat</a> — 파일 속성 조회</li><li><a href="id.html">id</a> — 사용자 및 그룹 식별</li><li><a href="umask.html">umask</a> — 새 파일의 기본 권한 제한</li><li><a href="getfacl.html">getfacl</a> — ACL 조회</li><li><a href="setfacl.html">setfacl</a> — ACL 설정</li></ul><a href="../d0-d1.html#파일-접근-권한의-이해">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.gnu.org/software/coreutils/manual/html_node/chown-invocation.html" rel="noopener noreferrer" target="_blank">GNU
+Coreutils — chown</a> — GNU 구현의 사용 형식, 옵션 및 동작 규칙. (개별
+링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/chown.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — chown(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/chown.html" rel="noopener noreferrer" target="_blank">POSIX.1-2024
+— chown</a> — 표준이 정의하는 동작과 옵션. GNU 확장 기능과 구별한다.
+(개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man chown</code></p>
+</div>
+</main></html>

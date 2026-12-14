@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>fd | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-fd">기능별 본문에서 보기</a></header><main><h3 id="cmd-fd"><span class="command-name">fd</span>  간결한 파일 탐색</h3>
+<p><code>fd</code>는 기본적으로 정규표현식 기반의 이름 검색을 제공하며
+확장자, 파일 유형 등의 필터를 쉽게 적용한다. Ubuntu의
+<code>fd-find</code> 패키지는 실행 파일 이름이 <code>fdfind</code>일 수
+있다.</p>
+<div class="sourceCode" id="cb65"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb65-1"><a aria-hidden="true" href="#cb65-1" tabindex="-1"></a><span class="ex">fdfind</span> <span class="at">-t</span> f <span class="at">-e</span> csv .</span>
+<span id="cb65-2"><a aria-hidden="true" href="#cb65-2" tabindex="-1"></a><span class="ex">fdfind</span> <span class="at">-H</span> <span class="at">-I</span> <span class="at">-t</span> f <span class="at">-e</span> csv .</span></code></pre></div>
+<p><code>-t f</code>는 일반 파일, <code>-e csv</code>는 확장자,
+<code>-H</code>는 숨김 항목 포함, <code>-I</code>는 무시 규칙
+비적용이다. 결과가 <code>find . -type f -name '*.csv'</code>와 정확히
+같다고 가정하지 않는다. 대소문자, 링크 처리 등의 차이가 있기 때문이다.
+공식 프로젝트: https://github.com/sharkdp/fd. 설치 환경 검증은 별도
+수행한다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="find.html">find</a> — 조건에 따른 파일 탐색</li><li><a href="locate.html">locate</a> — 색인을 이용한 파일 검색</li><li><a href="updatedb.html">updatedb</a> — 파일명 검색 색인 갱신</li><li><a href="tree.html">tree</a> — 디렉터리 계층 표시</li></ul><a href="../d0-d1.html#파일-탐색-색인과-직접-탐색">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://github.com/sharkdp/fd" rel="noopener noreferrer" target="_blank">fd 공식 프로젝트</a> — 파일
+탐색 옵션 및 Ubuntu의 fdfind 이름 차이. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/fdfind.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — fdfind(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (확인)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man fdfind</code></p>
+</div>
+</main></html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>conda | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-conda">기능별 본문에서 보기</a></header><main><h3 id="cmd-conda"><span class="command-name">conda</span>  과학 계산용 패키지 환경 관리</h3>
+<div class="sourceCode" id="cb431"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb431-1"><a aria-hidden="true" href="#cb431-1" tabindex="-1"></a><span class="ex">conda</span> env list</span>
+<span id="cb431-2"><a aria-hidden="true" href="#cb431-2" tabindex="-1"></a><span class="ex">conda</span> list</span></code></pre></div>
+<p>설치된 환경과 현재 환경의 패키지 정보를 확인한다. Python 가상환경과
+달리 Python 이외의 라이브러리 및 프로그램 의존성도 관리할 수 있다. 채널,
+플랫폼, 버전 및 라이선스 정책을 확인한다.</p>
+<p><strong>환경의 명시적 기록</strong></p>
+<p>환경 이름만으로 설치된 패키지와 빌드 버전을 복원하기는 어렵다. 현재
+환경의 기록을 남긴다.</p>
+<div class="sourceCode" id="cb432"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb432-1"><a aria-hidden="true" href="#cb432-1" tabindex="-1"></a><span class="ex">conda</span> list <span class="at">--explicit</span> <span class="op">&gt;</span> environment-explicit.txt</span>
+<span id="cb432-2"><a aria-hidden="true" href="#cb432-2" tabindex="-1"></a><span class="ex">conda</span> env export <span class="at">--from-history</span> <span class="op">&gt;</span> environment-history.yml</span></code></pre></div>
+<p>첫 파일은 플랫폼별 구체적인 패키지 기록에 유용하고 두 번째는 직접
+요청한 패키지를 중심으로 환경을 기술한다. 공개하기 전에 저장소 URL과
+민감한 경로를 점검한다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="python.html">python</a> — Python 실행 환경 확인</li><li><a href="python3.html">python3</a> — Python 3 인터프리터 실행</li><li><a href="venv.html">venv</a> — 독립적인 Python 패키지 환경</li><li><a href="pip.html">pip</a> — Python 패키지 조회 및 관리</li><li><a href="mamba.html">mamba</a> — Conda 계열 환경 및 패키지 관리</li><li><a href="module.html">module</a> — HPC 소프트웨어 환경 선택</li><li><a href="srun.html">srun</a> — Slurm 작업 또는 Job Step 실행</li></ul><a href="../d0-d1.html#실행-환경과-gpu-관찰">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://docs.conda.io/projects/conda/en/stable/commands/index.html" rel="noopener noreferrer" target="_blank">Conda
+CLI</a> — 환경 및 패키지 관리 명령. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>conda --help</code></p>
+</div>
+</main></html>

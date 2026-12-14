@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>readelf | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-readelf">기능별 본문에서 보기</a></header><main><h3 id="cmd-readelf"><span class="command-name">readelf</span>  ELF 구조 조사</h3>
+<div class="sourceCode" id="cb374"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb374-1"><a aria-hidden="true" href="#cb374-1" tabindex="-1"></a><span class="ex">readelf</span> <span class="at">-h</span> hello</span>
+<span id="cb374-2"><a aria-hidden="true" href="#cb374-2" tabindex="-1"></a><span class="ex">readelf</span> <span class="at">-S</span> hello</span></code></pre></div>
+<p>첫 줄은 ELF Header, 두 번째는 Section Header를 조회한다. 대상
+아키텍처와 파일 종류, Section 정보를 조사하는 데 유용하다. 프로그램을
+실행하지 않고 파일 구조를 분석한다.</p>
+<p><strong>실행 파일과 동적 의존성</strong></p>
+<p>ELF Header는 아키텍처와 파일 유형을, Program Header는 로더가 사용할
+Segment 정보를 보여준다. Section과 Segment는 같은 개념이 아니다.</p>
+<div class="sourceCode" id="cb375"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb375-1"><a aria-hidden="true" href="#cb375-1" tabindex="-1"></a><span class="ex">readelf</span> <span class="at">-l</span> hello</span>
+<span id="cb375-2"><a aria-hidden="true" href="#cb375-2" tabindex="-1"></a><span class="ex">readelf</span> <span class="at">-d</span> hello</span></code></pre></div>
+<p>동적 링크된 실행 파일에는 NEEDED 항목이 나타날 수 있다. 파일 자체의
+선언을 조사하는 것이므로 라이브러리의 실제 로딩 성공까지 보장하지
+않는다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="ld.html">ld</a> — Object File 링크</li><li><a href="ar.html">ar</a> — 정적 라이브러리 Archive 관리</li><li><a href="nm.html">nm</a> — 심볼 조사</li><li><a href="objdump.html">objdump</a> — 바이너리 및 기계어 조사</li><li><a href="ldd.html">ldd</a> — 공유 라이브러리 의존성 조사</li><li><a href="ldconfig.html">ldconfig</a> — 공유 라이브러리 캐시 관리</li><li><a href="pkg-config.html">pkg-config</a> — 라이브러리 빌드 설정 조회</li><li><a href="strings.html">strings</a> — 바이너리에서 인쇄 가능한 문자열 조사</li></ul><a href="../d0-d1.html#실행-파일과-라이브러리-관찰">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://sourceware.org/binutils/docs/binutils/" rel="noopener noreferrer" target="_blank">GNU
+Binutils Manual</a> — 바이너리와 오브젝트 파일 분석 도구. (개별 링크
+확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/readelf.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — readelf(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man readelf</code></p>
+</div>
+</main></html>

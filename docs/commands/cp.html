@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>cp | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-cp">기능별 본문에서 보기</a></header><main><h3 id="cmd-cp"><span class="command-name">cp</span>  파일 및 디렉터리 복사</h3>
+<p><code>cp</code> — copy files and directories (GNU Coreutils).</p>
+<p>파일 또는 디렉터리의 복사본을 생성한다.</p>
+<p>일반적인 복사에서는 대상이 별도 inode를 갖는다. 기존 대상 파일에
+덮어쓰는 경우에는 대상 inode가 유지될 수 있다. 데이터 복사와 권한,
+소유권, 타임스탬프, 링크 구조 등의 속성 보존은 별개의 문제이다. 디렉터리
+전체를 복제할 때는 재귀 복사가 필요하다. 심볼릭 링크의 역참조 여부는
+옵션과 호출 방식에 따라 달라진다.</p>
+<p><strong>사용 형식</strong></p>
+<p><code>cp [OPTION]... SOURCE DEST</code> 또는
+<code>cp [OPTION]... SOURCE... DIRECTORY</code>.</p>
+<p><strong>예제</strong></p>
+<div class="sourceCode" id="cb54"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb54-1"><a aria-hidden="true" href="#cb54-1" tabindex="-1"></a><span class="fu">cp</span> <span class="at">--</span> <span class="st">'sample A.tsv'</span> copy.tsv</span>
+<span id="cb54-2"><a aria-hidden="true" href="#cb54-2" tabindex="-1"></a><span class="fu">cmp</span> <span class="at">--</span> <span class="st">'sample A.tsv'</span> copy.tsv</span></code></pre></div>
+<p><code>--</code>는 옵션의 종료를 나타낸다. 공백을 포함한 이름은 하나의
+인수로 전달하도록 인용한다. cmp의 종료 상태 0은 내용이 일치함을
+나타낸다.</p>
+<p><strong>주요 옵션 및 Expression</strong></p>
+<p><code>-R</code>: 재귀 복사. <code>-a</code>: GNU archive 모드, 재귀
+및 가능한 속성 보존. <code>-p</code>: mode, ownership, timestamps 보존
+시도. <code>-i</code>: 덮어쓰기 전 확인. <code>-v</code>: 처리 내역
+출력. <code>-P</code>: 원본 심볼릭 링크를 역참조하지 않음.
+<code>-L</code>: 원본 심볼릭 링크 역참조. <code>--reflink=auto</code>:
+지원되는 파일시스템에서 copy-on-write 복사를 시도한다.</p>
+<p><strong>실무 활용</strong></p>
+<p><code>cp -a data backup</code>은 backup이 존재하지 않을 때 data의
+복사본을 backup이라는 이름으로 생성한다. backup이 이미 디렉터리라면 보통
+그 내부에 data를 복사한다. <code>cp -a data/. backup/</code>은 data
+자체가 아니라 내부 항목을 backup에 복사한다. 숨김 파일도 포함된다.</p>
+<p><strong>다른 명령어와의 조합</strong></p>
+<p>복사 전 <code>df -h .</code>로 대상 파일시스템 공간을 조사하고 복사
+후 <code>cmp</code> 또는 <code>sha256sum</code>으로 파일 내용을
+검증한다. 전체 디렉터리의 무결성은 상대 경로 기준 manifest를 비교하는
+방법으로 검사할 수 있다.</p>
+<p><strong>흔히 발생하는 오류</strong></p>
+<p>재귀 복사를 백업과 동일시하면 안 된다. 실행 중인 프로그램이 데이터를
+수정하면 일관되지 않은 시점의 복사본이 만들어질 수 있다.
+<code>-a</code>도 모든 환경에서 모든 속성을 완벽하게 보존한다고 가정하지
+않는다. 권한 및 파일시스템 지원을 확인한다.</p>
+<p><strong>주의사항</strong></p>
+<p>기존 대상 덮어쓰기에 주의한다. <code>-i</code>는 대화형 작업에
+유용하지만 무인 배치 작업에서는 입력 대기 문제가 생길 수 있다.
+자동화에서는 충돌 정책을 명시하고 별도 출력 디렉터리를 사용하는 것이
+좋다.</p>
+<p><strong>구현 및 호환성</strong></p>
+<p><code>-R</code>과 <code>-p</code>는 널리 지원되지만 GNU
+<code>-a</code>, <code>--reflink</code>의 의미와 지원은 구현별로
+확인한다.</p>
+<p><strong>관련 명령어</strong></p>
+<p><code>mv</code>, <code>rsync</code>, <code>install</code>,
+<code>cmp</code>, <code>stat</code>, <code>sha256sum</code>.</p>
+<p><strong>공식 참고자료</strong></p>
+<p>https://www.gnu.org/software/coreutils/manual/</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="touch.html">touch</a> — 파일 생성 및 시간 정보 변경</li><li><a href="mv.html">mv</a> — 파일 이동 및 이름 변경</li><li><a href="rm.html">rm</a> — 파일 및 디렉터리 삭제</li><li><a href="mkdir.html">mkdir</a> — 디렉터리 생성</li><li><a href="rmdir.html">rmdir</a> — 빈 디렉터리 삭제</li><li><a href="ln.html">ln</a> — 링크 생성</li><li><a href="stat.html">stat</a> — 파일 속성 조회</li><li><a href="readlink.html">readlink</a> — Symbolic Link 대상 확인</li></ul><a href="../d0-d1.html#파일-생성-복사-이동-및-삭제">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.gnu.org/software/coreutils/manual/html_node/cp-invocation.html" rel="noopener noreferrer" target="_blank">GNU
+Coreutils — cp</a> — GNU 구현의 사용 형식, 옵션 및 동작 규칙. (개별 링크
+확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/cp.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — cp(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/cp.html" rel="noopener noreferrer" target="_blank">POSIX.1-2024
+— cp</a> — 표준이 정의하는 동작과 옵션. GNU 확장 기능과 구별한다. (개별
+링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man cp</code></p>
+</div>
+</main></html>

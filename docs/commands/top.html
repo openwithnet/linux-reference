@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>top | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-top">기능별 본문에서 보기</a></header><main><h3 id="cmd-top"><span class="command-name">top</span>  자원 사용 상태의 반복 관찰</h3>
+<p><code>top</code>은 프로세스와 시스템 자원 사용 상태를 주기적으로
+갱신한다. 장시간 실행되는 작업의 CPU 및 메모리 변화 관찰에 적합하다.</p>
+<div class="sourceCode" id="cb216"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb216-1"><a aria-hidden="true" href="#cb216-1" tabindex="-1"></a><span class="ex">top</span> <span class="at">-b</span> <span class="at">-n</span> 1 <span class="at">-p</span> <span class="va">$$</span></span></code></pre></div>
+<p><code>-b</code>는 비대화형 출력, <code>-n 1</code>은 한 번 갱신 후
+종료, <code>-p</code>는 PID 제한이다. 대화형 화면에서는 <code>P</code>로
+CPU, <code>M</code>으로 메모리 사용 기준 정렬을 선택하고
+<code>q</code>로 종료할 수 있다. CPU 비율의 의미는 스레드 및 표시 모드에
+따라 달라진다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="ps.html">ps</a> — 프로세스 상태 조회</li><li><a href="pstree.html">pstree</a> — 프로세스 계층 조회</li><li><a href="pgrep.html">pgrep</a> — 조건에 맞는 프로세스 찾기</li><li><a href="pidof.html">pidof</a> — 프로그램 이름으로 PID 조회</li><li><a href="htop.html">htop</a> — 대화형 프로세스 관찰</li><li><a href="free.html">free</a> — 메모리 사용량 조회</li><li><a href="vmstat.html">vmstat</a> — 프로세스와 메모리 및 CPU 통계</li><li><a href="iostat.html">iostat</a> — CPU 및 저장장치 통계</li></ul><a href="../d0-d1.html#프로세스-관찰">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/top.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — top(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man top</code></p>
+</div>
+</main></html>

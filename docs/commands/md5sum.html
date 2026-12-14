@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>md5sum | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-md5sum">기능별 본문에서 보기</a></header><main><h3 id="cmd-md5sum"><span class="command-name">md5sum</span>  MD5 Hash 계산</h3>
+<p>MD5는 기존 데이터 제공자가 배포한 Hash를 확인하는 데 유용하지만 충돌
+공격에 취약하므로 새로운 보안 목적에는 사용하지 않는다.</p>
+<div class="sourceCode" id="cb198"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb198-1"><a aria-hidden="true" href="#cb198-1" tabindex="-1"></a><span class="fu">md5sum</span> sample.txt</span></code></pre></div>
+<pre class="text"><code>900150983cd24fb0d6963f7d28e17f72  sample.txt</code></pre>
+<p><strong>체크섬 목록으로 검사</strong></p>
+<p>MD5는 우발적인 데이터 변경 확인에 사용할 수 있지만 충돌 내성이 필요한
+보안 목적에는 부적절하다.</p>
+<div class="sourceCode" id="cb200"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb200-1"><a aria-hidden="true" href="#cb200-1" tabindex="-1"></a><span class="bu">printf</span> <span class="st">"sample\n"</span> <span class="op">&gt;</span> demo.txt</span>
+<span id="cb200-2"><a aria-hidden="true" href="#cb200-2" tabindex="-1"></a><span class="fu">md5sum</span> demo.txt <span class="op">&gt;</span> demo.md5</span>
+<span id="cb200-3"><a aria-hidden="true" href="#cb200-3" tabindex="-1"></a><span class="fu">md5sum</span> <span class="at">-c</span> demo.md5</span></code></pre></div>
+<p>demo.txt: OK가 출력된다. 공격자가 변경할 수 있는 환경에서는 신뢰
+가능한 SHA-256 목록이나 디지털 서명이 필요하다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="cksum.html">cksum</a> — Checksum 계산</li><li><a href="sha256sum.html">sha256sum</a> — SHA-256 Hash 계산 및 검사</li><li><a href="cmp.html">cmp</a> — 바이트 단위 비교</li></ul><a href="../d0-d1.html#데이터-무결성-검사">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.gnu.org/software/coreutils/manual/html_node/md5sum-invocation.html" rel="noopener noreferrer" target="_blank">GNU
+Coreutils — md5sum</a> — GNU 구현의 사용 형식, 옵션 및 동작 규칙. (개별
+링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/md5sum.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — md5sum(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man md5sum</code></p>
+</div>
+</main></html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>file | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-file">기능별 본문에서 보기</a></header><main><h3 id="cmd-file"><span class="command-name">file</span>  파일 형식 조사</h3>
+<p><code>file</code>은 파일시스템의 속성과 파일 내부의 특징(magic number
+등)을 조사하여 형식을 추정한다. 확장자만으로 판단하지 않으며, 형식이
+유효하거나 파일 전체가 손상되지 않았음을 보증하지는 않는다.</p>
+<p><strong>사용 형식</strong></p>
+<p><code>file [OPTIONS] FILE...</code></p>
+<table>
+<thead>
+<tr class="header">
+<th>옵션</th>
+<th>설명</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>-b</code></td>
+<td>출력에서 파일명 생략</td>
+</tr>
+<tr class="even">
+<td><code>--mime-type</code></td>
+<td>MIME 형식 표시</td>
+</tr>
+<tr class="odd">
+<td><code>-L</code></td>
+<td>Symbolic Link의 대상 조사</td>
+</tr>
+</tbody>
+</table>
+<p><strong>예제</strong></p>
+<div class="sourceCode" id="cb59"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb59-1"><a aria-hidden="true" href="#cb59-1" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'sample\tvalue\nA\t12\n'</span> <span class="op">&gt;</span> data.tsv</span>
+<span id="cb59-2"><a aria-hidden="true" href="#cb59-2" tabindex="-1"></a><span class="fu">file</span> data.tsv</span>
+<span id="cb59-3"><a aria-hidden="true" href="#cb59-3" tabindex="-1"></a><span class="fu">file</span> <span class="at">--mime-type</span> <span class="at">-b</span> data.tsv</span></code></pre></div>
+<p>두 번째 조회는 일반적으로 <code>text/plain</code>을 반환한다. TSV의
+열 구조까지 검사하는 것은 아니므로 별도의 parser로 검증해야 한다. 관련
+명령어는 <code>stat</code>, <code>od</code>, <code>head</code>이다. 공식
+매뉴얼은 <code>man file</code>로 확인한다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="ls.html">ls</a> — 파일 및 디렉터리 목록 확인</li><li><a href="stat.html">stat</a> — 파일 속성 조회</li><li><a href="od.html">od</a> — 바이트 및 수치 표현 검사</li><li><a href="xxd.html">xxd</a> — 16진수 덤프 생성 및 역변환</li><li><a href="hexdump.html">hexdump</a> — 바이너리의 16진수 표현</li><li><a href="strings.html">strings</a> — 바이너리에서 인쇄 가능한 문자열 조사</li><li><a href="iconv.html">iconv</a> — 문자 인코딩 변환</li><li><a href="locale.html">locale</a> — 언어 및 지역 설정 조회</li></ul><a href="../d0-d1.html#파일-식별-및-경로-처리">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/file.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — file(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man file</code></p>
+</div>
+</main></html>

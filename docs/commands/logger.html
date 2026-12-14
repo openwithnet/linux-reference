@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>logger | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-logger">기능별 본문에서 보기</a></header><main><h3 id="cmd-logger"><span class="command-name">logger</span>  시스템 로그에 메시지 기록</h3>
+<div class="sourceCode" id="cb345"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb345-1"><a aria-hidden="true" href="#cb345-1" tabindex="-1"></a><span class="ex">logger</span> <span class="at">-t</span> openwith-demo <span class="st">'analysis finished'</span></span></code></pre></div>
+<p>지정한 태그와 메시지를 로컬 로그 시스템에 전달한다. 수집 방식 및 저장
+위치는 시스템 설정에 의존한다. 로그에 인증 정보나 민감한 연구 데이터를
+남기지 않는다.</p>
+<p><strong>로그에 식별 가능한 메시지 남기기</strong></p>
+<p>프로그램의 상태를 시스템 로그에 전달할 때 Tag를 지정하면 다른
+메시지와 구별하기 쉽다. 자신의 실습 메시지만 기록한다.</p>
+<div class="sourceCode" id="cb346"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb346-1"><a aria-hidden="true" href="#cb346-1" tabindex="-1"></a><span class="ex">logger</span> <span class="at">-t</span> openwith-demo <span class="st">"sample processing completed"</span></span>
+<span id="cb346-2"><a aria-hidden="true" href="#cb346-2" tabindex="-1"></a><span class="ex">journalctl</span> <span class="at">-t</span> openwith-demo <span class="at">-n</span> 5 <span class="at">--no-pager</span></span></code></pre></div>
+<p>systemd journal이 구성되고 읽기 권한이 있는 경우 기록을 확인한다.
+비밀 토큰이나 환자 식별정보 등은 로그에 남기지 않는다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="systemctl.html">systemctl</a> — systemd 서비스 관리</li><li><a href="service.html">service</a> — 서비스 관리 호환 인터페이스</li><li><a href="journalctl.html">journalctl</a> — 서비스 및 시스템 로그 조회</li><li><a href="dmesg.html">dmesg</a> — Kernel 메시지 조회</li></ul><a href="../d0-d1.html#서비스-로그-및-kernel-메시지">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/logger.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — logger(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man logger</code></p>
+</div>
+</main></html>

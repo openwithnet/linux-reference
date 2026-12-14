@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>sbatch | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-sbatch">기능별 본문에서 보기</a></header><main><h3 id="cmd-sbatch"><span class="command-name">sbatch</span>  Batch 작업 제출</h3>
+<div class="sourceCode" id="cb415"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb415-1"><a aria-hidden="true" href="#cb415-1" tabindex="-1"></a><span class="co">#!/bin/bash</span></span>
+<span id="cb415-2"><a aria-hidden="true" href="#cb415-2" tabindex="-1"></a><span class="co">#SBATCH --job-name=demo</span></span>
+<span id="cb415-3"><a aria-hidden="true" href="#cb415-3" tabindex="-1"></a><span class="co">#SBATCH --time=00:01:00</span></span>
+<span id="cb415-4"><a aria-hidden="true" href="#cb415-4" tabindex="-1"></a><span class="co">#SBATCH --cpus-per-task=1</span></span>
+<span id="cb415-5"><a aria-hidden="true" href="#cb415-5" tabindex="-1"></a><span class="co">#SBATCH --mem=256M</span></span>
+<span id="cb415-6"><a aria-hidden="true" href="#cb415-6" tabindex="-1"></a><span class="co">#SBATCH --output=demo-%j.log</span></span>
+<span id="cb415-7"><a aria-hidden="true" href="#cb415-7" tabindex="-1"></a><span class="bu">set</span> <span class="at">-e</span></span>
+<span id="cb415-8"><a aria-hidden="true" href="#cb415-8" tabindex="-1"></a><span class="fu">hostname</span></span></code></pre></div>
+<p>위 내용을 demo.sh로 저장한다.</p>
+<div class="sourceCode" id="cb416"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb416-1"><a aria-hidden="true" href="#cb416-1" tabindex="-1"></a><span class="ex">sbatch</span> demo.sh</span></code></pre></div>
+<p>스크립트를 Scheduler에 제출한다. 출력된 Job ID는 제출이 접수되었다는
+의미이며 계산이 완료되었다는 뜻은 아니다. <code>%j</code>는 Job ID를
+로그 파일명에 반영한다. 실제 실행 가능 여부는 Cluster 정책과 자원 상태에
+의존한다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="srun.html">srun</a> — Slurm 작업 또는 Job Step 실행</li><li><a href="salloc.html">salloc</a> — 대화형 자원 할당</li><li><a href="squeue.html">squeue</a> — 대기 및 실행 중인 작업 조회</li><li><a href="sinfo.html">sinfo</a> — Cluster 자원 및 Partition 상태 조회</li><li><a href="sacct.html">sacct</a> — 실행 이력 및 자원 사용 기록</li><li><a href="scancel.html">scancel</a> — 작업 취소</li><li><a href="parallel.html">parallel</a> — 여러 독립 작업의 병렬 실행</li><li><a href="snakemake.html">snakemake</a> — 파일 의존성 기반 Workflow 실행</li></ul><a href="../d0-d1.html#hpc-자원-요청-및-상태-확인">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://slurm.schedmd.com/sbatch.html" rel="noopener noreferrer" target="_blank">Slurm — sbatch</a> —
+스케줄러 명령의 인수와 상태, 자원 관련 옵션. (확인)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/sbatch.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — sbatch(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man sbatch</code></p>
+</div>
+</main></html>

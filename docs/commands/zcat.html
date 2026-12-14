@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>zcat | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-zcat">기능별 본문에서 보기</a></header><main><h3 id="cmd-zcat"><span class="command-name">zcat</span>  gzip 압축 내용을 표준 출력으로 전달</h3>
+<p>파일을 디스크에 풀지 않고 내용을 다음 명령으로 전달한다. gzip -dc와
+유사하다.</p>
+<p><strong>예제</strong></p>
+<div class="sourceCode" id="cb208"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb208-1"><a aria-hidden="true" href="#cb208-1" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'A\nB\n'</span> <span class="kw">|</span> <span class="fu">gzip</span> <span class="op">&gt;</span> demo.gz<span class="kw">;</span> <span class="fu">zcat</span> demo.gz <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span></span></code></pre></div>
+<p>2가 출력된다. 원본 압축 파일은 변경되지 않는다.</p>
+<p><strong>동작 원리와 활용</strong></p>
+<p>gzip 압축 파일을 해제된 스트림으로 읽는다. 중간 파일을 생성하지 않고
+grep이나 wc에 전달할 수 있다.</p>
+<div class="sourceCode" id="cb209"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb209-1"><a aria-hidden="true" href="#cb209-1" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'A\nB\n'</span> <span class="kw">|</span> <span class="fu">gzip</span> <span class="kw">|</span> <span class="fu">zcat</span> <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span></span></code></pre></div>
+<p>2가 출력된다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="gunzip.html">gunzip</a> — gzip 압축 해제</li><li><a href="gzip.html">gzip</a> — gzip 형식의 압축 및 해제</li><li><a href="zgrep.html">zgrep</a> — gzip 압축 텍스트 검색</li><li><a href="unzip.html">unzip</a> — ZIP Archive 열람과 해제</li></ul><a href="../d0-d1.html#압축-파일의-열람과-교환">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.gnu.org/software/gzip/manual/" rel="noopener noreferrer" target="_blank">GNU Gzip
+Manual</a> — gzip 계열 압축 및 관련 유틸리티의 문서. (개별 링크 확인
+예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/zcat.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — zcat(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man zcat</code></p>
+</div>
+</main></html>

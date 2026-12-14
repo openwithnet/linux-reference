@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>at | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-at">기능별 본문에서 보기</a></header><main><h3 id="cmd-at"><span class="command-name">at</span>  일회성 작업 예약</h3>
+<div class="sourceCode" id="cb350"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb350-1"><a aria-hidden="true" href="#cb350-1" tabindex="-1"></a><span class="ex">atq</span></span></code></pre></div>
+<p>대기 중인 일회성 작업을 조회한다. <code>at 17:00</code>을 실행하면
+대화형으로 실행할 명령을 입력할 수 있고 Ctrl-D로 등록을 마친다.
+<code>atd</code> 서비스와 권한이 필요하다. 실제 예약은 실습 환경에서만
+수행한다.</p>
+<p><strong>한 번만 실행할 작업</strong></p>
+<p>cron이 반복 예약에 적합하다면 at은 특정 시각에 한 번 실행할 작업에
+적합하다. atd가 실행되어야 한다.</p>
+<div class="sourceCode" id="cb351"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb351-1"><a aria-hidden="true" href="#cb351-1" tabindex="-1"></a><span class="ex">atq</span></span></code></pre></div>
+<p>현재 사용자의 대기 작업을 조회한다. 실제 예약은 시스템에 상태를
+남기므로 실습 환경에서만 등록하고 필요 없으면 atrm으로 취소한다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="cron.html">cron</a> — 예약 작업 실행 데몬</li><li><a href="crontab.html">crontab</a> — 사용자별 반복 작업 관리</li></ul><a href="../d0-d1.html#작업-예약">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/at.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — at(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man at</code></p>
+</div>
+</main></html>

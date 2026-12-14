@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>ip | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-ip">기능별 본문에서 보기</a></header><main><h3 id="cmd-ip"><span class="command-name">ip</span>  인터페이스, 주소 및 경로 조회</h3>
+<p><code>ip</code>는 iproute2의 핵심 도구로 Kernel의 네트워크 설정을
+관찰하고 변경한다. 주소, 링크, 경로는 서로 다른 객체이다. 일반 사용자는
+조회부터 익히는 것이 좋다.</p>
+<div class="sourceCode" id="cb299"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb299-1"><a aria-hidden="true" href="#cb299-1" tabindex="-1"></a><span class="ex">ip</span> <span class="at">-br</span> addr</span>
+<span id="cb299-2"><a aria-hidden="true" href="#cb299-2" tabindex="-1"></a><span class="ex">ip</span> link show</span>
+<span id="cb299-3"><a aria-hidden="true" href="#cb299-3" tabindex="-1"></a><span class="ex">ip</span> route show</span>
+<span id="cb299-4"><a aria-hidden="true" href="#cb299-4" tabindex="-1"></a><span class="ex">ip</span> route get 192.0.2.1</span></code></pre></div>
+<p><code>-br</code>은 간결한 표시 형식이다. 마지막 명령은 문서용 IP
+주소에 대해 Kernel이 어떤 경로를 선택하는지 조회하며 패킷을 직접
+전송하는 명령이 아니다. 기본 경로가 없으면 실패할 수 있다. 주소 추가나
+삭제, 링크 상태 변경은 관리자 권한과 네트워크 중단 가능성을 수반한다.
+원격 서버에서는 특히 주의한다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="ss.html">ss</a> — Socket 및 포트 상태 조사</li><li><a href="hostname.html">hostname</a> — 호스트 이름 확인</li><li><a href="nmcli.html">nmcli</a> — NetworkManager 연결 상태 조회</li><li><a href="ping.html">ping</a> — ICMP 응답으로 도달 가능성 조사</li><li><a href="traceroute.html">traceroute</a> — 중간 경로 조사</li><li><a href="mtr.html">mtr</a> — 경로와 지연을 반복 관찰</li></ul><a href="../d0-d1.html#주소-인터페이스-및-연결-상태">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man8/ip.8.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — ip(8)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (확인)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man ip</code></p>
+</div>
+</main></html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>nslookup | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-nslookup">기능별 본문에서 보기</a></header><main><h3 id="cmd-nslookup"><span class="command-name">nslookup</span>  DNS 이름과 주소 조회</h3>
+<div class="sourceCode" id="cb312"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb312-1"><a aria-hidden="true" href="#cb312-1" tabindex="-1"></a><span class="ex">nslookup</span> example.org</span></code></pre></div>
+<p>이름에 대한 DNS 응답을 확인한다. 인수 없이 실행하면 대화형 모드로
+들어갈 수 있다. DNS 응답의 세부 분석에는 <code>dig</code>가 더 편리한
+경우가 많다.</p>
+<p><strong>대화형 및 단일 조회</strong></p>
+<p>nslookup은 DNS 서버에 직접 질의하는 도구이다. /etc/hosts 등을
+포함하는 시스템의 NSS 결과와 다를 수 있다.</p>
+<div class="sourceCode" id="cb313"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb313-1"><a aria-hidden="true" href="#cb313-1" tabindex="-1"></a><span class="ex">nslookup</span> <span class="at">-type</span><span class="op">=</span>AAAA example.org</span></code></pre></div>
+<p>IPv6 주소 레코드를 조회한다. 레코드가 없는 것과 DNS 서버 오류를
+구별해야 한다. 네트워크가 필요하므로 고정 출력을 가정하지 않는다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="getent.html">getent</a> — 시스템 데이터베이스 조회</li><li><a href="dig.html">dig</a> — DNS 응답 상세 조회</li><li><a href="host.html">host</a> — 간편한 DNS 조회</li></ul><a href="../d0-d1.html#이름-해석과-dns">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/nslookup.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — nslookup(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와
+구현을 확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man nslookup</code></p>
+</div>
+</main></html>

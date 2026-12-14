@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>comm | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-comm">기능별 본문에서 보기</a></header><main><h3 id="cmd-comm"><span class="command-name">comm</span>  정렬된 두 목록의 공통 및 차이 확인</h3>
+<p><code>comm</code>은 같은 정렬 규칙으로 정렬된 두 파일을 비교한다.
+기본 출력은 첫 파일에만 존재하는 행, 두 번째에만 존재하는 행, 공통 행의
+세 열이다. <code>-1</code>, <code>-2</code>, <code>-3</code>은 각각 해당
+열을 숨긴다.</p>
+<div class="sourceCode" id="cb70"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb70-1"><a aria-hidden="true" href="#cb70-1" tabindex="-1"></a><span class="va">LC_ALL</span><span class="op">=</span>C <span class="fu">sort</span> <span class="at">-u</span> old.txt <span class="op">&gt;</span> old.sorted</span>
+<span id="cb70-2"><a aria-hidden="true" href="#cb70-2" tabindex="-1"></a><span class="va">LC_ALL</span><span class="op">=</span>C <span class="fu">sort</span> <span class="at">-u</span> new.txt <span class="op">&gt;</span> new.sorted</span>
+<span id="cb70-3"><a aria-hidden="true" href="#cb70-3" tabindex="-1"></a><span class="va">LC_ALL</span><span class="op">=</span>C <span class="fu">comm</span> <span class="at">-12</span> old.sorted new.sorted</span>
+<span id="cb70-4"><a aria-hidden="true" href="#cb70-4" tabindex="-1"></a><span class="va">LC_ALL</span><span class="op">=</span>C <span class="fu">comm</span> <span class="at">-23</span> old.sorted new.sorted</span></code></pre></div>
+<p>첫 번째 <code>comm</code>은 A와 B, 두 번째는 C를 출력한다. 유전자 ID
+집합을 비교할 때 적합하다. 중복의 의미를 유지해야 하는 데이터에는
+<code>sort -u</code>를 무조건 적용하지 않는다. 공식 자료: GNU Coreutils
+manual.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="cmp.html">cmp</a> — 바이트 단위 비교</li><li><a href="diff.html">diff</a> — 텍스트 변경 사항 비교</li><li><a href="patch.html">patch</a> — 변경 기록을 파일에 적용</li><li><a href="diff3.html">diff3</a> — 세 파일의 차이 비교</li><li><a href="sort.html">sort</a> — 텍스트 레코드 정렬</li><li><a href="uniq.html">uniq</a> — 연속된 동일 레코드 처리</li><li><a href="wc.html">wc</a> — 줄바꿈, 단어, 바이트 및 문자 수 계산</li></ul><a href="../d0-d1.html#파일-비교-및-변경-사항-적용">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.gnu.org/software/coreutils/manual/html_node/comm-invocation.html" rel="noopener noreferrer" target="_blank">GNU
+Coreutils — comm</a> — GNU 구현의 옵션 및 사용 방법. (개별 링크 확인
+예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/comm.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — comm(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/comm.html" rel="noopener noreferrer" target="_blank">POSIX.1-2024
+— comm</a> — 표준이 정의하는 동작과 옵션. GNU 확장 기능과 구별한다.
+(개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man comm</code></p>
+</div>
+</main></html>

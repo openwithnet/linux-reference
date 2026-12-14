@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>readlink | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-readlink">기능별 본문에서 보기</a></header><main><h3 id="cmd-readlink"><span class="command-name">readlink</span>  Symbolic Link 대상 확인</h3>
+<p>기본 사용법은 Symbolic Link에 저장된 대상 경로 문자열을 출력한다.
+대상이 상대 경로라면 그대로 출력한다. <code>-f</code>를 지정하면 경로
+정규화를 수행하는 GNU 기능을 이용한다.</p>
+<p><code>readlink [OPTIONS] FILE...</code></p>
+<div class="sourceCode" id="cb63"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb63-1"><a aria-hidden="true" href="#cb63-1" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'result\n'</span> <span class="op">&gt;</span> result.txt</span>
+<span id="cb63-2"><a aria-hidden="true" href="#cb63-2" tabindex="-1"></a><span class="fu">ln</span> <span class="at">-s</span> result.txt latest.txt</span>
+<span id="cb63-3"><a aria-hidden="true" href="#cb63-3" tabindex="-1"></a><span class="fu">readlink</span> latest.txt</span>
+<span id="cb63-4"><a aria-hidden="true" href="#cb63-4" tabindex="-1"></a><span class="fu">readlink</span> <span class="at">-f</span> latest.txt</span></code></pre></div>
+<p>첫 번째 결과는 <code>result.txt</code>이며 두 번째는 실제 절대
+경로이다. 일반 파일에 기본 <code>readlink</code>를 실행하면 성공하지
+않는다. 링크의 존재와 링크 대상의 존재는 별개이다.
+<code>realpath -e</code>로 모든 구성 요소의 존재를 확인할 수 있다. 공식
+자료: GNU Coreutils manual.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="pwd.html">pwd</a> — 현재 작업 디렉터리 확인</li><li><a href="cd.html">cd</a> — 작업 디렉터리 변경</li><li><a href="realpath.html">realpath</a> — 경로 정규화 및 절대 경로 확인</li><li><a href="dirname.html">dirname</a> — 경로에서 디렉터리 부분 추출</li><li><a href="basename.html">basename</a> — 경로에서 마지막 요소 추출</li><li><a href="ln.html">ln</a> — 링크 생성</li><li><a href="cp.html">cp</a> — 파일 및 디렉터리 복사</li><li><a href="stat.html">stat</a> — 파일 속성 조회</li></ul><a href="../d0-d1.html#파일-식별-및-경로-처리">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.gnu.org/software/coreutils/manual/html_node/readlink-invocation.html" rel="noopener noreferrer" target="_blank">GNU
+Coreutils — readlink</a> — GNU 구현의 사용 형식, 옵션 및 동작 규칙.
+(개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/readlink.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — readlink(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와
+구현을 확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man readlink</code></p>
+</div>
+</main></html>

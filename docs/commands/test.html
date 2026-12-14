@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>test | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-test">기능별 본문에서 보기</a></header><main><h3 id="cmd-test"><span class="command-name">test</span>  조건의 참·거짓 판정</h3>
+<p>조건을 평가하고 종료 상태 0(참) 또는 1(거짓)을 반환한다. 잘못된
+표현은 별도의 오류 상태가 될 수 있다.</p>
+<p><strong>예제</strong></p>
+<div class="sourceCode" id="cb44"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb44-1"><a aria-hidden="true" href="#cb44-1" tabindex="-1"></a><span class="bu">test</span> <span class="at">-d</span> . <span class="kw">&amp;&amp;</span> <span class="bu">printf</span> <span class="st">'%s\n'</span> directory</span></code></pre></div>
+<p>현재 경로가 디렉터리이면 directory를 출력한다.
+<code>[ -d . ]</code>의 대괄호도 별도 인수이다.</p>
+<p><strong>활용 및 해석</strong></p>
+<p><code>test</code>는 화면에 참·거짓을 출력하는 대신 종료 상태를
+반환한다. 따라서 <code>if</code> 또는 <code>&amp;&amp;</code>와 함께
+사용한다. <code>-f</code>는 일반 파일, <code>-r</code>은 읽기 가능 여부,
+<code>-n</code>은 비어 있지 않은 문자열을 검사한다. 변수는 따옴표로 묶어
+인수 경계를 유지한다.</p>
+<div class="sourceCode" id="cb45"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb45-1"><a aria-hidden="true" href="#cb45-1" tabindex="-1"></a><span class="cf">if</span> <span class="bu">test</span> <span class="at">-r</span> /etc/os-release<span class="kw">;</span> <span class="cf">then</span></span>
+<span id="cb45-2"><a aria-hidden="true" href="#cb45-2" tabindex="-1"></a>    <span class="bu">printf</span> <span class="st">'%s\n'</span> <span class="st">'readable'</span></span>
+<span id="cb45-3"><a aria-hidden="true" href="#cb45-3" tabindex="-1"></a><span class="cf">fi</span></span></code></pre></div>
+<p><code>[ -r /etc/os-release ]</code>도 같은 목적에 사용한다.
+<code>[</code>와 <code>]</code>는 각각 별도 인수이므로 공백이
+필요하다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="printf.html">printf</a> — 형식을 지정한 출력</li><li><a href="echo.html">echo</a> — 간단한 문자열 출력</li><li><a href="read.html">read</a> — 입력을 Shell 변수에 저장</li><li><a href="true.html">true</a> — 성공 상태 반환</li><li><a href="false.html">false</a> — 실패 상태 반환</li><li><a href="trap.html">trap</a> — Signal 및 종료 시 처리 지정</li><li><a href="wait.html">wait</a> — 자식 작업의 종료 대기</li></ul><a href="../d0-d1.html#shell-실행-및-입력출력">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.gnu.org/software/coreutils/manual/html_node/test-invocation.html" rel="noopener noreferrer" target="_blank">GNU
+Coreutils — test</a> — GNU 구현의 사용 형식, 옵션 및 동작 규칙. (개별
+링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/test.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — test(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/test.html" rel="noopener noreferrer" target="_blank">POSIX.1-2024
+— test</a> — 표준이 정의하는 동작과 옵션. GNU 확장 기능과 구별한다.
+(개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man test</code></p>
+</div>
+</main></html>

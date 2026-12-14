@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>ldd | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-ldd">기능별 본문에서 보기</a></header><main><h3 id="cmd-ldd"><span class="command-name">ldd</span>  공유 라이브러리 의존성 조사</h3>
+<div class="sourceCode" id="cb380"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb380-1"><a aria-hidden="true" href="#cb380-1" tabindex="-1"></a><span class="fu">ldd</span> ./hello</span></code></pre></div>
+<p>직접 빌드한 신뢰할 수 있는 실행 파일이 로딩하는 공유 라이브러리를
+조사한다. 신뢰할 수 없는 파일에 ldd를 사용하지 않는다. 정적 조사에는
+<code>readelf -d FILE</code>을 활용할 수 있다.</p>
+<p><strong>라이브러리 문제의 해석</strong></p>
+<p>동적 링크된 프로그램에서 필요한 라이브러리가 발견되지 않으면 실행
+자체가 실패할 수 있다. 직접 빌드한 신뢰할 수 있는 hello만 대상으로
+한다.</p>
+<div class="sourceCode" id="cb381"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb381-1"><a aria-hidden="true" href="#cb381-1" tabindex="-1"></a><span class="fu">ldd</span> ./hello</span>
+<span id="cb381-2"><a aria-hidden="true" href="#cb381-2" tabindex="-1"></a><span class="ex">readelf</span> <span class="at">-d</span> ./hello <span class="kw">|</span> <span class="fu">grep</span> NEEDED</span></code></pre></div>
+<p>ldd의 경로는 현재 환경의 해석 결과이고 NEEDED는 ELF에 기록된
+의존성이다. 둘을 비교하면 선언과 실행 환경의 차이를 이해할 수 있다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="ld.html">ld</a> — Object File 링크</li><li><a href="ar.html">ar</a> — 정적 라이브러리 Archive 관리</li><li><a href="nm.html">nm</a> — 심볼 조사</li><li><a href="objdump.html">objdump</a> — 바이너리 및 기계어 조사</li><li><a href="readelf.html">readelf</a> — ELF 구조 조사</li><li><a href="ldconfig.html">ldconfig</a> — 공유 라이브러리 캐시 관리</li><li><a href="pkg-config.html">pkg-config</a> — 라이브러리 빌드 설정 조회</li><li><a href="strings.html">strings</a> — 바이너리에서 인쇄 가능한 문자열 조사</li></ul><a href="../d0-d1.html#실행-파일과-라이브러리-관찰">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/ldd.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — ldd(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man ldd</code></p>
+</div>
+</main></html>

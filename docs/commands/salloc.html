@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>salloc | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-salloc">기능별 본문에서 보기</a></header><main><h3 id="cmd-salloc"><span class="command-name">salloc</span>  대화형 자원 할당</h3>
+<div class="sourceCode" id="cb419"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb419-1"><a aria-hidden="true" href="#cb419-1" tabindex="-1"></a><span class="ex">salloc</span> <span class="at">--time</span><span class="op">=</span>00:05:00 <span class="at">--ntasks</span><span class="op">=</span>1</span></code></pre></div>
+<p>대화형 작업을 위한 자원을 요청한다. 할당된 자원 위에서
+<code>srun</code>을 이용하여 작업을 실행할 수 있다. 작업을 마친 후
+할당을 종료해야 한다.</p>
+<p><strong>할당과 실행의 차이</strong></p>
+<p>salloc은 자원을 확보하는 작업이며 계산 프로그램의 실행 자체와
+구별된다. 할당된 자원에서 srun으로 프로그램을 실행할 수 있다.</p>
+<div class="sourceCode" id="cb420"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb420-1"><a aria-hidden="true" href="#cb420-1" tabindex="-1"></a><span class="ex">salloc</span> <span class="at">--ntasks</span><span class="op">=</span>1 <span class="at">--cpus-per-task</span><span class="op">=</span>1 <span class="at">--time</span><span class="op">=</span>00:02:00</span>
+<span id="cb420-2"><a aria-hidden="true" href="#cb420-2" tabindex="-1"></a><span class="co"># 할당이 완료된 Shell에서 실행</span></span>
+<span id="cb420-3"><a aria-hidden="true" href="#cb420-3" tabindex="-1"></a><span class="ex">srun</span> hostname</span>
+<span id="cb420-4"><a aria-hidden="true" href="#cb420-4" tabindex="-1"></a><span class="bu">exit</span></span></code></pre></div>
+<p>클러스터 정책에 따라 대기하거나 실패할 수 있다. 실습이 끝나면 할당을
+종료하여 자원을 반환한다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="sbatch.html">sbatch</a> — Batch 작업 제출</li><li><a href="srun.html">srun</a> — Slurm 작업 또는 Job Step 실행</li><li><a href="squeue.html">squeue</a> — 대기 및 실행 중인 작업 조회</li><li><a href="sinfo.html">sinfo</a> — Cluster 자원 및 Partition 상태 조회</li><li><a href="sacct.html">sacct</a> — 실행 이력 및 자원 사용 기록</li><li><a href="scancel.html">scancel</a> — 작업 취소</li></ul><a href="../d0-d1.html#hpc-자원-요청-및-상태-확인">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://slurm.schedmd.com/salloc.html" rel="noopener noreferrer" target="_blank">Slurm — salloc</a> —
+스케줄러 명령의 인수와 상태, 자원 관련 옵션. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/salloc.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — salloc(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man salloc</code></p>
+</div>
+</main></html>

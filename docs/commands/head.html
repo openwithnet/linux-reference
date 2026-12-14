@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>head | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-head">기능별 본문에서 보기</a></header><main><h3 id="cmd-head"><span class="command-name">head</span>  파일 앞부분 확인</h3>
+<p><code>head</code>와 <code>tail</code>은 각각 파일의 앞부분과 뒷부분을
+확인하는 상호 보완적인 GNU Coreutils 명령어이다. 기본적으로 10개 행을
+출력한다.</p>
+<figure>
+<img alt="Figure II-5. Beginning and end of a text file" src="../assets/head-tail.png" style="width:95.0%"/>
+<figcaption aria-hidden="true">Figure II-5. Beginning and end of a text
+file</figcaption>
+</figure>
+<p><strong>사용 형식:</strong> <code>head [OPTIONS] [FILE...]</code></p>
+<div class="sourceCode" id="cb94"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb94-1"><a aria-hidden="true" href="#cb94-1" tabindex="-1"></a><span class="fu">seq</span> 1 12 <span class="op">&gt;</span> records.txt</span>
+<span id="cb94-2"><a aria-hidden="true" href="#cb94-2" tabindex="-1"></a><span class="fu">head</span> <span class="at">-n</span> 3 records.txt</span></code></pre></div>
+<pre class="text"><code>1
+2
+3</code></pre>
+<p><code>-n N</code>은 행 수를, <code>-c N</code>은 바이트 수를
+지정한다(GNU). 연구 데이터의 앞부분 5개 행은
+<code>head -n 5 expression.tsv</code>로 확인한다. 행 수가 생물학적
+레코드 수와 같다고 가정하지 않는다. 예를 들어 FASTQ 한 레코드는 여러
+행으로 구성된다. 관련 도구는 <code>tail</code>, <code>cat</code>,
+<code>less</code>이다. 공식 문서:
+https://www.gnu.org/software/coreutils/manual/</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="cat.html">cat</a> — 파일 내용 출력 및 연결</li><li><a href="less.html">less</a> — 대화형 파일 열람</li><li><a href="more.html">more</a> — 화면 단위 텍스트 조회</li><li><a href="tail.html">tail</a> — 파일 뒷부분 확인</li><li><a href="tac.html">tac</a> — 레코드 순서를 반대로 출력</li><li><a href="bat.html">bat</a> — 구문 강조를 지원하는 파일 열람</li></ul><a href="../d0-d1.html#파일-내용-확인">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.gnu.org/software/coreutils/manual/html_node/head-invocation.html" rel="noopener noreferrer" target="_blank">GNU
+Coreutils — head</a> — GNU 구현의 사용 형식, 옵션 및 동작 규칙. (개별
+링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/head.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — head(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/head.html" rel="noopener noreferrer" target="_blank">POSIX.1-2024
+— head</a> — 표준이 정의하는 동작과 옵션. GNU 확장 기능과 구별한다.
+(개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man head</code></p>
+</div>
+</main></html>

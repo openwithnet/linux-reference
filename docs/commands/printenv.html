@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>printenv | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-printenv">기능별 본문에서 보기</a></header><main><h3 id="cmd-printenv"><span class="command-name">printenv</span>  환경 변수 조회</h3>
+<p>자식 프로그램에 전달되는 환경 변수를 출력한다. Shell 내부 변수와 환경
+변수는 구별된다.</p>
+<p><strong>예제</strong></p>
+<div class="sourceCode" id="cb26"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb26-1"><a aria-hidden="true" href="#cb26-1" tabindex="-1"></a><span class="fu">printenv</span> HOME</span></code></pre></div>
+<p>HOME 값이 표시된다. 전체 환경 출력에는 비밀 정보가 포함될 수
+있다.</p>
+<p><strong>특정 환경 변수만 확인</strong></p>
+<p>전체 환경에는 API 키나 접근 토큰이 들어 있을 수 있다. 필요한 변수만
+지정한다.</p>
+<div class="sourceCode" id="cb27"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb27-1"><a aria-hidden="true" href="#cb27-1" tabindex="-1"></a><span class="fu">env</span> OPENWITH_DEMO=RNA01 printenv OPENWITH_DEMO</span></code></pre></div>
+<p>RNA01이 출력된다. env가 설정한 값은 해당 명령의 환경에만 적용된다.
+부모 Shell의 변수는 변경되지 않는다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="env.html">env</a> — 환경을 지정하여 명령 실행</li><li><a href="export.html">export</a> — Shell 변수를 환경에 포함</li><li><a href="unset.html">unset</a> — 변수 또는 함수 정의 제거</li><li><a href="set.html">set</a> — Shell 옵션 및 위치 인수 관리</li></ul><a href="../d0-d1.html#명령어의-발견과-실행-환경">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.gnu.org/software/coreutils/manual/html_node/printenv-invocation.html" rel="noopener noreferrer" target="_blank">GNU
+Coreutils — printenv</a> — GNU 구현의 사용 형식, 옵션 및 동작 규칙.
+(개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/printenv.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — printenv(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와
+구현을 확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man printenv</code></p>
+</div>
+</main></html>

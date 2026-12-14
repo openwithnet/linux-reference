@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>paste | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-paste">기능별 본문에서 보기</a></header><main><h3 id="cmd-paste"><span class="command-name">paste</span>  행 위치에 따른 파일 결합</h3>
+<div class="sourceCode" id="cb147"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb147-1"><a aria-hidden="true" href="#cb147-1" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'%s\n'</span> S01 S02 <span class="op">&gt;</span> ids.txt</span>
+<span id="cb147-2"><a aria-hidden="true" href="#cb147-2" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'%s\n'</span> 12 18 <span class="op">&gt;</span> values.txt</span>
+<span id="cb147-3"><a aria-hidden="true" href="#cb147-3" tabindex="-1"></a><span class="fu">paste</span> ids.txt values.txt</span></code></pre></div>
+<pre class="text"><code>S01 12
+S02 18</code></pre>
+<p>기본 구분자는 Tab이며 <code>-d ','</code>로 변경할 수 있다.
+<code>-s</code>는 파일의 행들을 순차적으로 한 행에 이어 붙인다. 입력 행
+수가 다른 경우 빈 필드가 생길 수 있으며 샘플 식별자 일치 여부를 검사하지
+않는다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="cut.html">cut</a> — 지정된 필드 또는 위치 추출</li><li><a href="join.html">join</a> — 공통 키를 기준으로 레코드 결합</li><li><a href="column.html">column</a> — 텍스트를 보기 좋은 열로 표시</li><li><a href="awk.html">awk</a> — 레코드와 필드 기반 데이터 처리</li></ul><a href="../d0-d1.html#필드-선택과-데이터-결합">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.gnu.org/software/coreutils/manual/html_node/paste-invocation.html" rel="noopener noreferrer" target="_blank">GNU
+Coreutils — paste</a> — GNU 구현의 사용 형식, 옵션 및 동작 규칙. (개별
+링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/paste.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — paste(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/paste.html" rel="noopener noreferrer" target="_blank">POSIX.1-2024
+— paste</a> — 표준이 정의하는 동작과 옵션. GNU 확장 기능과 구별한다.
+(개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man paste</code></p>
+</div>
+</main></html>

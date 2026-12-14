@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>kill | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-kill">기능별 본문에서 보기</a></header><main><h3 id="cmd-kill"><span class="command-name">kill</span>  프로세스에 Signal 전달</h3>
+<p><code>kill</code>이라는 이름과 달리 모든 Signal이 종료를 일으키는
+것은 아니다. 기본 Signal은 SIGTERM이다. 정리 작업이 필요한 연구
+프로그램에는 우선 정상 종료 기회를 주는 것이 적절하다.</p>
+<div class="sourceCode" id="cb217"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb217-1"><a aria-hidden="true" href="#cb217-1" tabindex="-1"></a><span class="fu">sleep</span> 30 <span class="kw">&amp;</span></span>
+<span id="cb217-2"><a aria-hidden="true" href="#cb217-2" tabindex="-1"></a><span class="va">worker</span><span class="op">=</span><span class="va">$!</span></span>
+<span id="cb217-3"><a aria-hidden="true" href="#cb217-3" tabindex="-1"></a><span class="bu">kill</span> <span class="at">-STOP</span> <span class="st">"</span><span class="va">$worker</span><span class="st">"</span></span>
+<span id="cb217-4"><a aria-hidden="true" href="#cb217-4" tabindex="-1"></a><span class="bu">kill</span> <span class="at">-CONT</span> <span class="st">"</span><span class="va">$worker</span><span class="st">"</span></span>
+<span id="cb217-5"><a aria-hidden="true" href="#cb217-5" tabindex="-1"></a><span class="bu">kill</span> <span class="at">-TERM</span> <span class="st">"</span><span class="va">$worker</span><span class="st">"</span></span>
+<span id="cb217-6"><a aria-hidden="true" href="#cb217-6" tabindex="-1"></a><span class="bu">wait</span> <span class="st">"</span><span class="va">$worker</span><span class="st">"</span> <span class="dv">2</span><span class="op">&gt;</span>/dev/null <span class="kw">||</span> <span class="bu">:</span></span></code></pre></div>
+<p><code>$!</code>은 가장 최근에 시작한 비동기 작업의 PID이다.
+<code>kill -l</code>은 Signal 목록을 표시하고 <code>kill -0 PID</code>는
+Signal을 실제 전달하지 않고 대상 및 권한을 검사한다. 성공이 프로세스의
+정상 상태를 보장하지는 않는다. 다른 사용자의 작업에는 권한이
+필요하다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="pkill.html">pkill</a> — 조건을 이용한 Signal 전달</li><li><a href="killall.html">killall</a> — 이름으로 Signal 전달</li><li><a href="pgrep.html">pgrep</a> — 조건에 맞는 프로세스 찾기</li></ul><a href="../d0-d1.html#signal과-프로세스-제어">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/kill.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — kill(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/kill.html" rel="noopener noreferrer" target="_blank">POSIX.1-2024
+— kill</a> — 표준이 정의하는 동작과 옵션. GNU 확장 기능과 구별한다.
+(개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man kill</code></p>
+</div>
+</main></html>

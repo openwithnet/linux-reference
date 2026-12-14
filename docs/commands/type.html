@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>type | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-type">기능별 본문에서 보기</a></header><main><h3 id="cmd-type"><span class="command-name">type</span>  명령어 해석 유형 확인</h3>
+<p><code>type</code> (Bash built-in)</p>
+<p>현재 Shell의 명령 이름 해석 결과를 조사한다.</p>
+<p>Shell은 명령 위치의 별칭을 구문 분석 과정에서 확장할 수 있고, 함수와
+built-in 및 PATH상의 실행 파일을 구분한다. 해시된 경로도 영향을 줄 수
+있다. <code>type</code>은 현재 Shell 문맥을 관찰한다.</p>
+<p><strong>사용 형식</strong></p>
+<p><code>type [-afptP] name ...</code></p>
+<p><strong>예제</strong></p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a aria-hidden="true" href="#cb4-1" tabindex="-1"></a><span class="bu">type</span> <span class="at">-t</span> cd</span>
+<span id="cb4-2"><a aria-hidden="true" href="#cb4-2" tabindex="-1"></a><span class="bu">type</span> <span class="at">-t</span> ls</span></code></pre></div>
+<p>깨끗한 Bash에서 <code>builtin</code>, <code>file</code>이 각각
+출력된다. 사용자 설정에서 ls가 alias라면 결과가 다를 수 있다.</p>
+<p><strong>주요 옵션 및 Expression</strong></p>
+<p><code>-a</code>: 발견되는 모든 위치와 유형. <code>-t</code>: alias,
+keyword, function, builtin, file 중 해당 유형. <code>-P</code>: PATH에서
+실행 파일 탐색을 강제.</p>
+<p><strong>실무 활용</strong></p>
+<p><code>type -a python python3</code>으로 환경별 실행 파일을 조사한다.
+Python 가상 환경 활성화 전후 PATH가 달라질 수 있다.</p>
+<p><strong>다른 명령어와의 조합</strong></p>
+<p><code>command -v python3</code>으로 찾은 경로와
+<code>python3 --version</code>의 결과를 함께 기록한다.</p>
+<p><strong>흔히 발생하는 오류</strong></p>
+<p>다른 Shell에서 실행된 <code>type</code> 결과는 현재 대화형 Shell의
+alias 및 function을 반영하지 않을 수 있다.</p>
+<p><strong>주의사항</strong></p>
+<p>조회 전용이다. 출력된 경로의 프로그램이 신뢰할 만한지는 별도
+확인한다.</p>
+<p><strong>구현 및 호환성</strong></p>
+<p>Bash 옵션 기준. POSIX 및 다른 Shell의 옵션은 차이가 있다.</p>
+<p><strong>관련 명령어</strong></p>
+<p><code>command</code>, <code>which</code>, <code>whereis</code>,
+<code>hash</code>, <code>alias</code>.</p>
+<p><strong>공식 참고자료</strong></p>
+<p>https://www.gnu.org/software/bash/manual/</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="command.html">command</a> — 명령의 실행 및 해석 확인</li><li><a href="which.html">which</a> — PATH에서 실행 파일 찾기</li><li><a href="whereis.html">whereis</a> — 실행 파일 및 매뉴얼 위치 조사</li><li><a href="alias.html">alias</a> — 명령어 별칭 정의</li><li><a href="unalias.html">unalias</a> — 별칭 제거</li></ul><a href="../d0-d1.html#명령어-해석과-실행-환경">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.gnu.org/software/bash/manual/html_node/Bash-Builtins.html" rel="noopener noreferrer" target="_blank">GNU
+Bash — 내장 명령</a> — Bash 내장 명령과 실행 환경을 확인한다. (개별 링크
+확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/bash.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — bash(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>help type</code></p>
+</div>
+</main></html>

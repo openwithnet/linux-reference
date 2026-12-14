@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>pidstat | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-pidstat">기능별 본문에서 보기</a></header><main><h3 id="cmd-pidstat"><span class="command-name">pidstat</span>  프로세스별 자원 통계</h3>
+<div class="sourceCode" id="cb244"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb244-1"><a aria-hidden="true" href="#cb244-1" tabindex="-1"></a><span class="ex">pidstat</span> <span class="at">-u</span> <span class="at">-r</span> <span class="at">-d</span> <span class="at">-p</span> <span class="va">$$</span> 1 3</span></code></pre></div>
+<p>현재 Shell의 CPU, 메모리, I/O 관련 통계를 1초 간격으로 관찰한다. 실제
+분석 프로그램의 PID를 지정하면 시간에 따른 부하 변화를 파악할 수 있다.
+권한이나 커널 기능에 따라 일부 통계는 제공되지 않을 수 있다.</p>
+<p><strong>결과 읽기:</strong> <code>-u</code>는 CPU, <code>-r</code>은
+메모리 및 페이지 오류, <code>-d</code>는 I/O 통계이다. CPU 사용률이
+낮으면서 I/O가 높다면 데이터 공급을 조사할 단서가 된다. major fault는
+디스크 접근을 수반하는 페이지 오류의 지표이지만 모든 디스크 I/O를
+의미하지 않는다. <code>-t</code>로 스레드별 통계를 조사할 수 있다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="free.html">free</a> — 메모리 사용량 조회</li><li><a href="vmstat.html">vmstat</a> — 프로세스와 메모리 및 CPU 통계</li><li><a href="iostat.html">iostat</a> — CPU 및 저장장치 통계</li><li><a href="mpstat.html">mpstat</a> — CPU별 사용률 관찰</li><li><a href="top.html">top</a> — 자원 사용 상태의 반복 관찰</li><li><a href="htop.html">htop</a> — 대화형 프로세스 관찰</li></ul><a href="../d0-d1.html#시스템-자원의-관찰">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/pidstat.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — pidstat(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man pidstat</code></p>
+</div>
+</main></html>

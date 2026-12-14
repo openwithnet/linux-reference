@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>pmap | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-pmap">기능별 본문에서 보기</a></header><main><h3 id="cmd-pmap"><span class="command-name">pmap</span>  프로세스의 메모리 매핑</h3>
+<div class="sourceCode" id="cb246"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb246-1"><a aria-hidden="true" href="#cb246-1" tabindex="-1"></a><span class="ex">pmap</span> <span class="at">-x</span> <span class="va">$$</span></span></code></pre></div>
+<p>주소 공간의 매핑과 크기, RSS 등을 확인한다. 가상 매핑 크기와 실제
+물리 메모리 소비량은 같은 의미가 아니다. 공유 메모리까지 고려한 분석에는
+<code>/proc/PID/smaps</code>의 PSS 등의 지표가 도움이 된다. 다른
+프로세스의 접근은 제한될 수 있다.</p>
+<p><strong>실무 활용:</strong> <code>pmap -x PID</code>의 Kbytes, RSS,
+Dirty 열은 각각 매핑 크기, 상주 메모리, 변경된 페이지에 관한 정보를
+제공한다. 출력 형식은 구현에 따라 다르다. Python 프로세스에서 큰 가상
+매핑이 발견되어도 그 전체가 RAM을 점유한다고 결론 내리지 않는다.
+<code>ps</code>, <code>free</code>,
+<code>/proc/PID/smaps_rollup</code>과 함께 조사한다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="ps.html">ps</a> — 프로세스 상태 조회</li><li><a href="lsof.html">lsof</a> — 열린 파일 및 소켓 확인</li><li><a href="free.html">free</a> — 메모리 사용량 조회</li></ul><a href="../d0-d1.html#시스템-자원의-관찰">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/pmap.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — pmap(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man pmap</code></p>
+</div>
+</main></html>

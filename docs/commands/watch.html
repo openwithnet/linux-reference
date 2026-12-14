@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>watch | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-watch">기능별 본문에서 보기</a></header><main><h3 id="cmd-watch"><span class="command-name">watch</span>  명령을 반복 실행하여 관찰</h3>
+<p>같은 명령을 일정 간격으로 다시 실행하고 화면을 갱신한다. 상태를
+변경하는 명령을 반복하지 않도록 한다.</p>
+<p><strong>예제</strong></p>
+<div class="sourceCode" id="cb272"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb272-1"><a aria-hidden="true" href="#cb272-1" tabindex="-1"></a><span class="ex">watch</span> <span class="at">-n</span> 2 free <span class="at">-h</span></span></code></pre></div>
+<p>2초마다 메모리 상태를 관찰한다. Ctrl-C로 종료한다.</p>
+<p><strong>반복 관찰과 로그의 차이</strong></p>
+<p>watch는 명령의 결과를 주기적으로 새 화면에 표시한다. 실행 기록을
+파일에 누적하는 도구는 아니다.</p>
+<div class="sourceCode" id="cb273"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb273-1"><a aria-hidden="true" href="#cb273-1" tabindex="-1"></a><span class="ex">watch</span> <span class="at">-n</span> 2 free <span class="at">-h</span></span></code></pre></div>
+<p>2초 간격으로 메모리 상태를 갱신하며 Ctrl+C로 종료한다. 반복 실행하는
+명령은 조회 전용으로 선택하는 것이 안전하다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="sleep.html">sleep</a> — 일정 시간 대기</li><li><a href="timeout.html">timeout</a> — 명령 실행 시간 제한</li></ul><a href="../d0-d1.html#시스템-및-계산-자원-조회">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/watch.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — watch(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man watch</code></p>
+</div>
+</main></html>

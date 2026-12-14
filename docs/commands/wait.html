@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>wait | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-wait">기능별 본문에서 보기</a></header><main><h3 id="cmd-wait"><span class="command-name">wait</span>  자식 작업의 종료 대기</h3>
+<p>여러 분석을 Background에서 시작한 후 완료를 확인하고 다음 단계로
+넘어갈 때 활용한다. Bash의 <code>wait PID</code>는 지정한 자식 작업의
+종료 상태를 반환한다.</p>
+<div class="sourceCode" id="cb225"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb225-1"><a aria-hidden="true" href="#cb225-1" tabindex="-1"></a><span class="kw">(</span> <span class="bu">exit</span> 7 <span class="kw">)</span> <span class="kw">&amp;</span></span>
+<span id="cb225-2"><a aria-hidden="true" href="#cb225-2" tabindex="-1"></a><span class="va">worker</span><span class="op">=</span><span class="va">$!</span></span>
+<span id="cb225-3"><a aria-hidden="true" href="#cb225-3" tabindex="-1"></a><span class="bu">wait</span> <span class="st">"</span><span class="va">$worker</span><span class="st">"</span></span>
+<span id="cb225-4"><a aria-hidden="true" href="#cb225-4" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'%s\n'</span> <span class="st">"</span><span class="va">$?</span><span class="st">"</span></span></code></pre></div>
+<pre class="text"><code>7</code></pre>
+<p><code>wait</code>는 임의의 다른 사용자 프로세스를 기다리는 도구가
+아니다. 여러 작업의 실패 상태를 각각 기록하는 것이 재현 가능한
+Pipeline에 중요하다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="trap.html">trap</a> — Signal 및 종료 시 처리 지정</li><li><a href="test.html">test</a> — 조건의 참·거짓 판정</li><li><a href="true.html">true</a> — 성공 상태 반환</li><li><a href="false.html">false</a> — 실패 상태 반환</li><li><a href="jobs.html">jobs</a> — 현재 Shell의 Job 조회</li><li><a href="bg.html">bg</a> — 정지된 Job을 Background에서 재개</li><li><a href="fg.html">fg</a> — Job을 Foreground로 이동</li><li><a href="disown.html">disown</a> — Bash Job 목록에서 분리</li></ul><a href="../d0-d1.html#shell-job과-장시간-실행">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.gnu.org/software/bash/manual/html_node/Bash-Builtins.html" rel="noopener noreferrer" target="_blank">GNU
+Bash — 내장 명령</a> — Bash 내장 명령과 실행 환경을 확인한다. (개별 링크
+확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/bash.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — bash(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/wait.html" rel="noopener noreferrer" target="_blank">POSIX.1-2024
+— wait</a> — 표준이 정의하는 동작과 옵션. GNU 확장 기능과 구별한다.
+(개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>help wait</code></p>
+</div>
+</main></html>

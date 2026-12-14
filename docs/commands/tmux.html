@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>tmux | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-tmux">기능별 본문에서 보기</a></header><main><h3 id="cmd-tmux"><span class="command-name">tmux</span>  터미널 세션 관리</h3>
+<div class="sourceCode" id="cb239"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb239-1"><a aria-hidden="true" href="#cb239-1" tabindex="-1"></a><span class="ex">tmux</span> new-session <span class="at">-s</span> analysis</span></code></pre></div>
+<p>대화형 세션에서 분석을 실행하고 Ctrl-b 다음 d로 분리한다. 이후
+<code>tmux attach -t analysis</code>로 다시 연결한다.
+<code>tmux ls</code>는 세션 목록을 보여준다. Ubuntu에서는 tmux 패키지가
+필요할 수 있다. 세션 안에서 프로그램을 정상 종료한 뒤 필요 없는 세션을
+정리한다.</p>
+<p><strong>활용 및 해석</strong></p>
+<p>세션은 여러 창(Window)을 포함할 수 있고 창은 여러 Pane으로 나눌 수
+있다. 기본 Prefix는 Ctrl-b이다. Ctrl-b 다음 c는 새 창, %는 좌우 분할,
+큰따옴표 키는 상하 분할이다. 분리(Detach)는 작업을 종료하지 않는다. 서버
+재부팅이나 강제 종료까지 견디는 것은 아니므로 계산 결과는 파일에
+저장한다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="nohup.html">nohup</a> — 연결 종료에 따른 SIGHUP 무시</li><li><a href="disown.html">disown</a> — Bash Job 목록에서 분리</li><li><a href="screen.html">screen</a> — 터미널 세션 유지</li></ul><a href="../d0-d1.html#장시간-실행과-터미널-세션">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://github.com/tmux/tmux/wiki" rel="noopener noreferrer" target="_blank">tmux wiki</a> — 세션, 창
+및 Pane 관리. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/tmux.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — tmux(1)</a> — Ubuntu 24.04 공식 매뉴얼. 사용 형식과 옵션 및
+주의사항을 확인한다. (확인)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man tmux</code></p>
+</div>
+</main></html>

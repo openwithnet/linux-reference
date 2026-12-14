@@ -1,0 +1,13 @@
+name: Reference correction
+description: Report a command, explanation or reference error
+body:
+  - type: textarea
+    id: details
+    attributes:
+      label: Command, URL, problem, expected behavior and official source
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Distribution and version

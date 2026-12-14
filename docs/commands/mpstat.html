@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>mpstat | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-mpstat">기능별 본문에서 보기</a></header><main><h3 id="cmd-mpstat"><span class="command-name">mpstat</span>  CPU별 사용률 관찰</h3>
+<p>sysstat 도구로 CPU별 시간 사용량을 표본 간격에 따라 표시한다.</p>
+<p><strong>예제</strong></p>
+<div class="sourceCode" id="cb262"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb262-1"><a aria-hidden="true" href="#cb262-1" tabindex="-1"></a><span class="ex">mpstat</span> <span class="at">-P</span> ALL 1 2</span></code></pre></div>
+<p>CPU별 통계를 1초 간격으로 두 번 조사한다. %iowait는 개별 프로그램의
+디스크 지연 시간과 같지 않다.</p>
+<p><strong>CPU별 부하 분포</strong></p>
+<p>시스템 평균 사용률이 낮더라도 특정 CPU에 작업이 집중될 수 있다. -P
+ALL은 CPU별 통계를 표시한다.</p>
+<div class="sourceCode" id="cb263"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb263-1"><a aria-hidden="true" href="#cb263-1" tabindex="-1"></a><span class="ex">mpstat</span> <span class="at">-P</span> ALL 1 2</span></code></pre></div>
+<p>1초 간격의 두 표본을 확인한다. %idle과 %iowait는 서로 다른 상태이며
+단일 표본만으로 병목을 단정하지 않는다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="free.html">free</a> — 메모리 사용량 조회</li><li><a href="vmstat.html">vmstat</a> — 프로세스와 메모리 및 CPU 통계</li><li><a href="iostat.html">iostat</a> — CPU 및 저장장치 통계</li><li><a href="pidstat.html">pidstat</a> — 프로세스별 자원 통계</li><li><a href="top.html">top</a> — 자원 사용 상태의 반복 관찰</li><li><a href="htop.html">htop</a> — 대화형 프로세스 관찰</li><li><a href="stress-ng.html">stress-ng</a> — 제한된 시스템 부하 실험</li><li><a href="perf.html">perf</a> — Kernel 성능 이벤트 관찰</li></ul><a href="../d0-d1.html#시스템-및-계산-자원-조회">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/mpstat.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — mpstat(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man mpstat</code></p>
+</div>
+</main></html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>gzip | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-gzip">기능별 본문에서 보기</a></header><main><h3 id="cmd-gzip"><span class="command-name">gzip</span>  gzip 형식의 압축 및 해제</h3>
+<p><code>gzip</code>은 파일의 데이터를 gzip 형식으로 압축한다. 기본 파일
+처리에서는 성공 시 원본이 압축 파일로 대체될 수 있으므로 연구 원본을
+보존할 때 <code>-c</code> 또는 <code>-k</code>를 활용한다.</p>
+<table>
+<thead>
+<tr class="header">
+<th>옵션</th>
+<th>설명</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>-c</code></td>
+<td>결과를 표준 출력으로 전달</td>
+</tr>
+<tr class="even">
+<td><code>-d</code></td>
+<td>압축 해제</td>
+</tr>
+<tr class="odd">
+<td><code>-k</code></td>
+<td>입력 파일 보존</td>
+</tr>
+<tr class="even">
+<td><code>-t</code></td>
+<td>압축 데이터의 무결성 검사</td>
+</tr>
+<tr class="odd">
+<td><code>-1</code>, <code>-9</code></td>
+<td>빠른 압축, 높은 압축 수준</td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb186"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb186-1"><a aria-hidden="true" href="#cb186-1" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'%s\n'</span> <span class="st">'sample_01'</span> <span class="op">&gt;</span> ids.txt</span>
+<span id="cb186-2"><a aria-hidden="true" href="#cb186-2" tabindex="-1"></a><span class="fu">gzip</span> <span class="at">-c</span> ids.txt <span class="op">&gt;</span> ids.txt.gz</span>
+<span id="cb186-3"><a aria-hidden="true" href="#cb186-3" tabindex="-1"></a><span class="fu">gzip</span> <span class="at">-t</span> ids.txt.gz</span>
+<span id="cb186-4"><a aria-hidden="true" href="#cb186-4" tabindex="-1"></a><span class="fu">gzip</span> <span class="at">-dc</span> ids.txt.gz</span></code></pre></div>
+<pre class="text"><code>sample_01</code></pre>
+<p><code>gzip -t</code>는 압축 스트림의 내부 오류를 검사하지만 원본의
+출처나 진위를 검증하지 않는다. <code>zgrep</code>과 함께 압축 로그를
+검색할 수 있다. 공식 문서: https://www.gnu.org/software/gzip/manual/</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="tar.html">tar</a> — 파일 및 디렉터리 묶기</li><li><a href="bzip2.html">bzip2</a> — bzip2 형식의 압축 및 해제</li><li><a href="xz.html">xz</a> — xz 형식의 압축 및 해제</li><li><a href="zstd.html">zstd</a> — Zstandard 압축</li><li><a href="zip.html">zip</a> — ZIP Archive 생성</li><li><a href="unzip.html">unzip</a> — ZIP Archive 열람과 해제</li><li><a href="gunzip.html">gunzip</a> — gzip 압축 해제</li><li><a href="zcat.html">zcat</a> — gzip 압축 내용을 표준 출력으로 전달</li></ul><a href="../d0-d1.html#archive와-압축-도구의-선택">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.gnu.org/software/gzip/manual/" rel="noopener noreferrer" target="_blank">GNU Gzip
+Manual</a> — gzip 계열 압축 및 관련 유틸리티의 문서. (개별 링크 확인
+예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/gzip.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — gzip(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man gzip</code></p>
+</div>
+</main></html>

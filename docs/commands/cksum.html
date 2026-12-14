@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>cksum | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-cksum">기능별 본문에서 보기</a></header><main><h3 id="cmd-cksum"><span class="command-name">cksum</span>  Checksum 계산</h3>
+<p>기본 <code>cksum</code>은 POSIX CRC 값과 바이트 수를 출력한다.
+암호학적인 위변조 방지 수단으로 사용하지 않는다.</p>
+<div class="sourceCode" id="cb195"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb195-1"><a aria-hidden="true" href="#cb195-1" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'abc'</span> <span class="op">&gt;</span> sample.txt</span>
+<span id="cb195-2"><a aria-hidden="true" href="#cb195-2" tabindex="-1"></a><span class="fu">cksum</span> sample.txt</span></code></pre></div>
+<pre class="text"><code>1219131554 3 sample.txt</code></pre>
+<p><strong>동작 원리와 활용</strong></p>
+<p>기본 CRC는 전송 중 우발적 오류를 찾는 데 유용하지만 암호학적
+무결성이나 인증을 보장하지 않는다. 보안 관련 비교에는 SHA-256 등 적합한
+알고리즘을 선택한다.</p>
+<div class="sourceCode" id="cb197"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb197-1"><a aria-hidden="true" href="#cb197-1" tabindex="-1"></a><span class="bu">printf</span> abc <span class="kw">|</span> <span class="fu">cksum</span></span></code></pre></div>
+<p>CRC 값과 바이트 수 3이 출력된다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="md5sum.html">md5sum</a> — MD5 Hash 계산</li><li><a href="sha256sum.html">sha256sum</a> — SHA-256 Hash 계산 및 검사</li><li><a href="cmp.html">cmp</a> — 바이트 단위 비교</li></ul><a href="../d0-d1.html#데이터-무결성-검사">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.gnu.org/software/coreutils/manual/html_node/cksum-invocation.html" rel="noopener noreferrer" target="_blank">GNU
+Coreutils — cksum</a> — GNU 구현의 사용 형식, 옵션 및 동작 규칙. (개별
+링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/cksum.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — cksum(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/cksum.html" rel="noopener noreferrer" target="_blank">POSIX.1-2024
+— cksum</a> — 표준이 정의하는 동작과 옵션. GNU 확장 기능과 구별한다.
+(개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man cksum</code></p>
+</div>
+</main></html>

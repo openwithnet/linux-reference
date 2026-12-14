@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>nmcli | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-nmcli">기능별 본문에서 보기</a></header><main><h3 id="cmd-nmcli"><span class="command-name">nmcli</span>  NetworkManager 연결 상태 조회</h3>
+<p>장치와 연결 프로파일을 조회하거나 관리한다. device status는 장치
+상태를 표시한다.</p>
+<p><strong>예제</strong></p>
+<div class="sourceCode" id="cb326"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb326-1"><a aria-hidden="true" href="#cb326-1" tabindex="-1"></a><span class="ex">nmcli</span> device status</span></code></pre></div>
+<p>NetworkManager 실행 환경에서 장치와 연결 상태를 표시한다. 서비스가
+없는 컨테이너나 서버에서는 동작하지 않을 수 있다.</p>
+<p><strong>장치와 연결 프로파일</strong></p>
+<p>NetworkManager에서 장치는 실제 인터페이스이고 연결 프로파일은 IP 및
+연결 설정의 집합이다. 활성 연결과 저장된 프로파일은 다를 수 있다.</p>
+<div class="sourceCode" id="cb327"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb327-1"><a aria-hidden="true" href="#cb327-1" tabindex="-1"></a><span class="ex">nmcli</span> device status</span>
+<span id="cb327-2"><a aria-hidden="true" href="#cb327-2" tabindex="-1"></a><span class="ex">nmcli</span> connection show <span class="at">--active</span></span></code></pre></div>
+<p>현재 장치와 활성 연결을 비교한다. 원격 연결 중 네트워크 설정을
+변경하면 접속이 끊길 수 있으므로 조회와 변경을 구별한다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="ip.html">ip</a> — 인터페이스, 주소 및 경로 조회</li><li><a href="ss.html">ss</a> — Socket 및 포트 상태 조사</li><li><a href="hostname.html">hostname</a> — 호스트 이름 확인</li></ul><a href="../d0-d1.html#연결-구성과-패킷-관찰">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://networkmanager.dev/docs/api/latest/nmcli.html" rel="noopener noreferrer" target="_blank">NetworkManager
+— nmcli</a> — 연결과 장치 관리 옵션. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/nmcli.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — nmcli(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man nmcli</code></p>
+</div>
+</main></html>

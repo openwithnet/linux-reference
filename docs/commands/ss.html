@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>ss | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-ss">기능별 본문에서 보기</a></header><main><h3 id="cmd-ss"><span class="command-name">ss</span>  Socket 및 포트 상태 조사</h3>
+<p><code>ss</code>는 프로세스가 사용하는 Socket을 관찰하는 도구이다.
+<code>ip</code>가 네트워크 자체의 설정을 보여주는 데 비해
+<code>ss</code>는 통신 종단점의 상태를 보여준다.</p>
+<div class="sourceCode" id="cb300"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb300-1"><a aria-hidden="true" href="#cb300-1" tabindex="-1"></a><span class="ex">ss</span> <span class="at">-ltn</span></span>
+<span id="cb300-2"><a aria-hidden="true" href="#cb300-2" tabindex="-1"></a><span class="ex">ss</span> <span class="at">-tan</span></span>
+<span id="cb300-3"><a aria-hidden="true" href="#cb300-3" tabindex="-1"></a><span class="ex">ss</span> <span class="at">-lun</span></span></code></pre></div>
+<table>
+<thead>
+<tr class="header">
+<th>옵션</th>
+<th>의미</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>-l</code></td>
+<td>대기 중인 Socket</td>
+</tr>
+<tr class="even">
+<td><code>-t</code>, <code>-u</code></td>
+<td>TCP, UDP</td>
+</tr>
+<tr class="odd">
+<td><code>-n</code></td>
+<td>이름 변환 없이 숫자로 표시</td>
+</tr>
+<tr class="even">
+<td><code>-p</code></td>
+<td>관련 프로세스 표시(권한에 따라 제한)</td>
+</tr>
+<tr class="odd">
+<td><code>-a</code></td>
+<td>모든 해당 Socket</td>
+</tr>
+</tbody>
+</table>
+<p><code>LISTEN</code>은 연결을 기다리는 TCP Socket을 뜻한다.
+<code>ESTAB</code>는 연결된 상태이다. <code>127.0.0.1</code>에만
+바인딩한 서버는 다른 컴퓨터에서 직접 접속할 수 없다. 포트가 대기 중이라
+해도 방화벽이나 인증 문제까지 해결된 것은 아니다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="ip.html">ip</a> — 인터페이스, 주소 및 경로 조회</li><li><a href="hostname.html">hostname</a> — 호스트 이름 확인</li><li><a href="nmcli.html">nmcli</a> — NetworkManager 연결 상태 조회</li><li><a href="ping.html">ping</a> — ICMP 응답으로 도달 가능성 조사</li><li><a href="traceroute.html">traceroute</a> — 중간 경로 조사</li><li><a href="mtr.html">mtr</a> — 경로와 지연을 반복 관찰</li><li><a href="tcpdump.html">tcpdump</a> — 패킷 헤더 및 트래픽 관찰</li><li><a href="tshark.html">tshark</a> — 터미널 기반 패킷 분석</li></ul><a href="../d0-d1.html#주소-인터페이스-및-연결-상태">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man8/ss.8.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — ss(8)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (확인)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man ss</code></p>
+</div>
+</main></html>

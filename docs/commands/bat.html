@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>bat | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-bat">기능별 본문에서 보기</a></header><main><h3 id="cmd-bat"><span class="command-name">bat</span>  구문 강조를 지원하는 파일 열람</h3>
+<p>소스코드를 읽을 때 구문 강조와 행 번호를 제공한다. Ubuntu
+패키지에서는 batcat 이름으로 설치되는 경우가 있다.</p>
+<p><strong>예제</strong></p>
+<div class="sourceCode" id="cb99"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb99-1"><a aria-hidden="true" href="#cb99-1" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'print(1)\n'</span> <span class="op">&gt;</span> demo.py<span class="kw">;</span> <span class="ex">batcat</span> <span class="at">--plain</span> <span class="at">--paging</span><span class="op">=</span>never demo.py</span></code></pre></div>
+<p>파일 내용을 확인한다. bat 또는 batcat 중 실제 설치된 이름을 사용한다.
+색상 제어 문자가 기계 처리에 섞이지 않도록 주의한다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="cat.html">cat</a> — 파일 내용 출력 및 연결</li><li><a href="less.html">less</a> — 대화형 파일 열람</li><li><a href="more.html">more</a> — 화면 단위 텍스트 조회</li><li><a href="head.html">head</a> — 파일 앞부분 확인</li><li><a href="tail.html">tail</a> — 파일 뒷부분 확인</li><li><a href="tac.html">tac</a> — 레코드 순서를 반대로 출력</li></ul><a href="../d0-d1.html#현대적인-파일-열람">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://github.com/sharkdp/bat" rel="noopener noreferrer" target="_blank">bat 공식 프로젝트</a> —
+파일 열람 옵션 및 Ubuntu의 batcat 이름 차이. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/batcat.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — batcat(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man batcat</code></p>
+</div>
+</main></html>

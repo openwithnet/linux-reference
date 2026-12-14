@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>disown | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-disown">기능별 본문에서 보기</a></header><main><h3 id="cmd-disown"><span class="command-name">disown</span>  Bash Job 목록에서 분리</h3>
+<div class="sourceCode" id="cb237"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb237-1"><a aria-hidden="true" href="#cb237-1" tabindex="-1"></a><span class="fu">sleep</span> 30 <span class="kw">&amp;</span></span>
+<span id="cb237-2"><a aria-hidden="true" href="#cb237-2" tabindex="-1"></a><span class="va">p</span><span class="op">=</span><span class="va">$!</span></span>
+<span id="cb237-3"><a aria-hidden="true" href="#cb237-3" tabindex="-1"></a><span class="bu">disown</span> %+</span>
+<span id="cb237-4"><a aria-hidden="true" href="#cb237-4" tabindex="-1"></a><span class="bu">jobs</span></span>
+<span id="cb237-5"><a aria-hidden="true" href="#cb237-5" tabindex="-1"></a><span class="bu">kill</span> <span class="st">"</span><span class="va">$p</span><span class="st">"</span></span></code></pre></div>
+<p>최근 Job을 Bash의 관리 목록에서 제거한다. <code>disown -h</code>는
+목록에서 제거하지 않고 Shell이 SIGHUP을 전달하지 않도록 표시한다. 표준
+입출력의 연결을 자동으로 변경하지는 않는다. 별도의 로그 파일이 필요하면
+실행 시 Redirection을 지정한다.</p>
+<p><strong>Shell Job 관리에서 분리</strong></p>
+<p>disown은 실행 중인 프로세스를 종료하는 명령이 아니다. Bash의 작업
+목록과 SIGHUP 처리에 영향을 준다.</p>
+<div class="sourceCode" id="cb238"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb238-1"><a aria-hidden="true" href="#cb238-1" tabindex="-1"></a><span class="fu">sleep</span> 5 <span class="kw">&amp;</span></span>
+<span id="cb238-2"><a aria-hidden="true" href="#cb238-2" tabindex="-1"></a><span class="bu">jobs</span> <span class="at">-l</span></span>
+<span id="cb238-3"><a aria-hidden="true" href="#cb238-3" tabindex="-1"></a><span class="bu">disown</span> %1</span></code></pre></div>
+<p>별도의 깨끗한 대화형 Bash에서 첫 Job이 %1인 경우를 가정한다. 기존
+Job이 있다면 번호를 먼저 확인한다. 장시간 작업에서는 로그 및 입력 스트림
+처리도 고려한다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="jobs.html">jobs</a> — 현재 Shell의 Job 조회</li><li><a href="bg.html">bg</a> — 정지된 Job을 Background에서 재개</li><li><a href="fg.html">fg</a> — Job을 Foreground로 이동</li><li><a href="wait.html">wait</a> — 자식 작업의 종료 대기</li><li><a href="nohup.html">nohup</a> — 연결 종료에 따른 SIGHUP 무시</li><li><a href="tmux.html">tmux</a> — 터미널 세션 관리</li><li><a href="screen.html">screen</a> — 터미널 세션 유지</li></ul><a href="../d0-d1.html#장시간-실행과-터미널-세션">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.gnu.org/software/bash/manual/html_node/Bash-Builtins.html" rel="noopener noreferrer" target="_blank">GNU
+Bash — 내장 명령</a> — Bash 내장 명령과 실행 환경을 확인한다. (개별 링크
+확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/bash.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — bash(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>help disown</code></p>
+</div>
+</main></html>

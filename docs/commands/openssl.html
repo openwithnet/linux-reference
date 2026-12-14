@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>openssl | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-openssl">기능별 본문에서 보기</a></header><main><h3 id="cmd-openssl"><span class="command-name">openssl</span>  암호 및 TLS 관련 도구</h3>
+<p>TLS 및 암호화 라이브러리의 명령행 도구이다. dgst는 해시 및 서명 관련
+작업을 제공한다.</p>
+<p><strong>예제</strong></p>
+<div class="sourceCode" id="cb359"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb359-1"><a aria-hidden="true" href="#cb359-1" tabindex="-1"></a><span class="bu">printf</span> ABC <span class="kw">|</span> <span class="ex">openssl</span> dgst <span class="at">-sha256</span></span></code></pre></div>
+<p>ABC의 SHA-256 해시를 표시한다. 해시 계산은 암호화나 발신자 인증과
+동일하지 않다.</p>
+<p><strong>파일의 해시와 인증서 조회</strong></p>
+<div class="sourceCode" id="cb360"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb360-1"><a aria-hidden="true" href="#cb360-1" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'sample\n'</span> <span class="op">&gt;</span> sample.txt</span>
+<span id="cb360-2"><a aria-hidden="true" href="#cb360-2" tabindex="-1"></a><span class="ex">openssl</span> dgst <span class="at">-sha256</span> sample.txt</span>
+<span id="cb360-3"><a aria-hidden="true" href="#cb360-3" tabindex="-1"></a><span class="fu">sha256sum</span> sample.txt</span></code></pre></div>
+<p>두 도구의 SHA-256 값은 동일하지만 출력 형식은 다르다. 인증서 파일이
+있다면
+<code>openssl x509 -in cert.pem -noout -subject -issuer -dates</code>로
+주요 정보를 조회할 수 있다. 정보 조회만으로 인증서 체인의 신뢰성을
+검증한 것은 아니다. 개인키를 로그에 출력하지 않는다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="gpg.html">gpg</a> — 파일 서명 및 암호화 도구</li><li><a href="sha256sum.html">sha256sum</a> — SHA-256 Hash 계산 및 검사</li></ul><a href="../d0-d1.html#암호화-및-데이터-인증">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://docs.openssl.org/master/man1/openssl/" rel="noopener noreferrer" target="_blank">OpenSSL
+CLI</a> — 암호화 명령 및 하위 명령. 버전별 차이 확인. (개별 링크 확인
+예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/openssl.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — openssl(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man openssl</code></p>
+</div>
+</main></html>

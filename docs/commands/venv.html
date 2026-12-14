@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>venv | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-venv">기능별 본문에서 보기</a></header><main><h3 id="cmd-venv"><span class="command-name">venv</span>  독립적인 Python 패키지 환경</h3>
+<div class="sourceCode" id="cb389"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb389-1"><a aria-hidden="true" href="#cb389-1" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-m</span> venv .venv</span>
+<span id="cb389-2"><a aria-hidden="true" href="#cb389-2" tabindex="-1"></a><span class="bu">.</span> .venv/bin/activate</span>
+<span id="cb389-3"><a aria-hidden="true" href="#cb389-3" tabindex="-1"></a><span class="ex">python</span> <span class="at">-c</span> <span class="st">'import sys; print(sys.prefix)'</span></span>
+<span id="cb389-4"><a aria-hidden="true" href="#cb389-4" tabindex="-1"></a><span class="ex">deactivate</span></span></code></pre></div>
+<p>venv는 독립 실행 명령이 아니라 Python 표준 라이브러리 모듈이다.
+Ubuntu에서 python3-venv 패키지가 필요할 수 있다. 활성화는 PATH 등을
+조정하는 편의 기능이며 <code>.venv/bin/python</code>을 직접 실행할 수도
+있다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="python.html">python</a> — Python 실행 환경 확인</li><li><a href="python3.html">python3</a> — Python 3 인터프리터 실행</li><li><a href="pip.html">pip</a> — Python 패키지 조회 및 관리</li><li><a href="conda.html">conda</a> — 과학 계산용 패키지 환경 관리</li><li><a href="mamba.html">mamba</a> — Conda 계열 환경 및 패키지 관리</li></ul><a href="../d0-d1.html#버전-관리-및-python-실행-환경">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://docs.python.org/3/library/venv.html" rel="noopener noreferrer" target="_blank">Python
+venv</a> — 가상 환경 생성과 활성화. 독립 명령이 아닌 모듈이다. (개별
+링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>python3 -m venv --help</code></p>
+</div>
+</main></html>

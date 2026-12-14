@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>locale | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-locale">기능별 본문에서 보기</a></header><main><h3 id="cmd-locale"><span class="command-name">locale</span>  언어 및 지역 설정 조회</h3>
+<p>문자 분류, 정렬, 숫자 표기 등에 영향을 주는 Locale을 조회한다.</p>
+<p><strong>예제</strong></p>
+<div class="sourceCode" id="cb171"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb171-1"><a aria-hidden="true" href="#cb171-1" tabindex="-1"></a><span class="ex">locale</span></span></code></pre></div>
+<p>LANG 및 LC_* 설정이 출력된다. <code>LC_ALL=C sort ...</code>는 ASCII
+중심의 재현 가능한 바이트 정렬에 유용하다.</p>
+<p><strong>정렬 및 문자 처리 환경</strong></p>
+<p>Locale은 정렬 순서와 문자 클래스 해석에 영향을 준다. 실행 결과의
+재현성을 위해 필요한 경우에만 C Locale을 명시한다.</p>
+<div class="sourceCode" id="cb172"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb172-1"><a aria-hidden="true" href="#cb172-1" tabindex="-1"></a><span class="ex">locale</span></span>
+<span id="cb172-2"><a aria-hidden="true" href="#cb172-2" tabindex="-1"></a><span class="bu">printf</span> <span class="st">"b\nA\na\n"</span> <span class="kw">|</span> <span class="va">LC_ALL</span><span class="op">=</span>C <span class="fu">sort</span></span></code></pre></div>
+<p>C Locale에서는 A, a, b 순서로 정렬된다. 자연어에 적합한 정렬과 바이트
+기준의 재현 가능한 정렬은 목적이 다르다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="iconv.html">iconv</a> — 문자 인코딩 변환</li><li><a href="file.html">file</a> — 파일 형식 조사</li></ul><a href="../d0-d1.html#구조화된-데이터와-변환">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/locale.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — locale(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man locale</code></p>
+</div>
+</main></html>

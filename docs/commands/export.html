@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>export | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-export">기능별 본문에서 보기</a></header><main><h3 id="cmd-export"><span class="command-name">export</span>  Shell 변수를 환경에 포함</h3>
+<p>이후 실행되는 자식 프로그램이 변수 값을 상속하도록 설정한다.</p>
+<p><strong>예제</strong></p>
+<div class="sourceCode" id="cb28"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb28-1"><a aria-hidden="true" href="#cb28-1" tabindex="-1"></a><span class="bu">export</span> <span class="va">SAMPLE</span><span class="op">=</span>RNA01</span>
+<span id="cb28-2"><a aria-hidden="true" href="#cb28-2" tabindex="-1"></a><span class="fu">bash</span> <span class="at">-c</span> <span class="st">'printf "%s\n" "$SAMPLE"'</span></span></code></pre></div>
+<p>RNA01이 출력된다. 이미 실행 중인 다른 프로세스의 환경을 변경하지
+않는다.</p>
+<p><strong>동작 원리와 활용</strong></p>
+<p>Shell 내부 변수와 자식 프로세스의 환경 변수는 다르다. export는 이후
+실행되는 자식에게 값을 전달한다. 이미 실행 중인 프로세스에는 소급
+적용되지 않는다.</p>
+<div class="sourceCode" id="cb29"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb29-1"><a aria-hidden="true" href="#cb29-1" tabindex="-1"></a><span class="fu">bash</span> <span class="at">-c</span> <span class="st">'DEMO=RNA; export DEMO; sh -c "printenv DEMO"'</span></span></code></pre></div>
+<p>RNA가 출력된다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="env.html">env</a> — 환경을 지정하여 명령 실행</li><li><a href="printenv.html">printenv</a> — 환경 변수 조회</li><li><a href="unset.html">unset</a> — 변수 또는 함수 정의 제거</li><li><a href="set.html">set</a> — Shell 옵션 및 위치 인수 관리</li></ul><a href="../d0-d1.html#명령어의-발견과-실행-환경">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.gnu.org/software/bash/manual/html_node/Bash-Builtins.html" rel="noopener noreferrer" target="_blank">GNU
+Bash — 내장 명령</a> — Bash 내장 명령과 실행 환경을 확인한다. (개별 링크
+확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/bash.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — bash(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/export.html" rel="noopener noreferrer" target="_blank">POSIX.1-2024
+— export</a> — 표준이 정의하는 동작과 옵션. GNU 확장 기능과 구별한다.
+(개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>help export</code></p>
+</div>
+</main></html>

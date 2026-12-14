@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>grep | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-grep">기능별 본문에서 보기</a></header><main><h3 id="cmd-grep"><span class="command-name">grep</span>  패턴에 일치하는 행 검색</h3>
+<p><code>grep</code>은 입력을 행 단위로 조사하여 패턴에 일치하는 행을
+표준 출력으로 전달한다. 원본 파일을 수정하지 않으므로 데이터 탐색 및
+Pipeline의 첫 단계로 활용하기에 적합하다. 검색 결과 전체 행이 필요한지,
+일치하는 부분만 필요한지, 결과 존재 여부만 필요한지에 따라 옵션을
+선택한다.</p>
+<p><strong>사용 형식</strong></p>
+<div class="sourceCode" id="cb112"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb112-1"><a aria-hidden="true" href="#cb112-1" tabindex="-1"></a><span class="fu">grep</span> <span class="pp">[</span><span class="ss">OPTIONS</span><span class="pp">]</span> PATTERN <span class="pp">[</span><span class="ss">FILE...</span><span class="pp">]</span></span></code></pre></div>
+<p><strong>기본 예제</strong></p>
+<p>다음 파일을 준비한다. 이후 예제도 동일한 합성 로그를 사용한다.</p>
+<div class="sourceCode" id="cb113"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb113-1"><a aria-hidden="true" href="#cb113-1" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'%s\n'</span> <span class="st">'INFO sample_01 started'</span> <span class="st">'ERROR sample_02 timeout'</span> <span class="st">'WARN sample_03 slow'</span> <span class="st">'ERROR sample_04 timeout'</span> <span class="op">&gt;</span> run.log</span>
+<span id="cb113-2"><a aria-hidden="true" href="#cb113-2" tabindex="-1"></a><span class="fu">grep</span> <span class="st">'ERROR'</span> run.log</span></code></pre></div>
+<pre class="text"><code>ERROR sample_02 timeout
+ERROR sample_04 timeout</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th>목적</th>
+<th>옵션</th>
+<th>설명</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>패턴 방식</td>
+<td><code>-F</code></td>
+<td>고정 문자열 검색</td>
+</tr>
+<tr class="even">
+<td>패턴 방식</td>
+<td><code>-E</code></td>
+<td>확장 정규표현식(ERE)</td>
+</tr>
+<tr class="odd">
+<td>패턴 방식</td>
+<td><code>-P</code></td>
+<td>PCRE 지원 빌드에서 Perl 호환 패턴</td>
+</tr>
+<tr class="even">
+<td>대소문자</td>
+<td><code>-i</code></td>
+<td>대소문자 차이를 무시</td>
+</tr>
+<tr class="odd">
+<td>반전</td>
+<td><code>-v</code></td>
+<td>일치하지 않는 행 선택</td>
+</tr>
+<tr class="even">
+<td>출력</td>
+<td><code>-n</code></td>
+<td>행 번호 표시</td>
+</tr>
+<tr class="odd">
+<td>출력</td>
+<td><code>-o</code></td>
+<td>일치하는 비어 있지 않은 부분만 출력</td>
+</tr>
+<tr class="even">
+<td>출력</td>
+<td><code>-c</code></td>
+<td>일치하는 행의 수</td>
+</tr>
+<tr class="odd">
+<td>출력</td>
+<td><code>-l</code></td>
+<td>일치하는 파일 이름만 출력</td>
+</tr>
+<tr class="even">
+<td>문맥</td>
+<td><code>-A 2</code>, <code>-B 2</code>, <code>-C 2</code></td>
+<td>뒤, 앞, 양쪽의 문맥 2행</td>
+</tr>
+<tr class="odd">
+<td>재귀</td>
+<td><code>-r</code></td>
+<td>디렉터리 아래의 파일 검색</td>
+</tr>
+<tr class="even">
+<td>조건 검사</td>
+<td><code>-q</code></td>
+<td>출력 없이 종료 상태로 검사</td>
+</tr>
+</tbody>
+</table>
+<p><code>grep -c</code>는 일치 횟수가 아니라 일치하는 행의 수를 세는
+점에 주의한다. 한 행에 같은 문자열이 여러 번 나타나더라도 한 행으로
+계산한다.</p>
+<div class="sourceCode" id="cb115"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb115-1"><a aria-hidden="true" href="#cb115-1" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'%s\n'</span> <span class="st">'AA AA'</span> <span class="st">'BB'</span> <span class="kw">|</span> <span class="fu">grep</span> <span class="at">-c</span> AA</span>
+<span id="cb115-2"><a aria-hidden="true" href="#cb115-2" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'%s\n'</span> <span class="st">'AA AA'</span> <span class="st">'BB'</span> <span class="kw">|</span> <span class="fu">grep</span> <span class="at">-o</span> AA <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span></span></code></pre></div>
+<pre class="text"><code>1
+2</code></pre>
+<p><strong>정규표현식 활용</strong></p>
+<div class="sourceCode" id="cb117"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb117-1"><a aria-hidden="true" href="#cb117-1" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-oE</span> <span class="st">'sample_[0-9]+'</span> run.log</span></code></pre></div>
+<pre class="text"><code>sample_01
+sample_02
+sample_03
+sample_04</code></pre>
+<p><code>-o</code>는 전체 로그 행 대신 식별자 부분만 출력한다. 패턴의
+작은따옴표는 Shell의 해석을 막는다. 고정 문자열에 마침표 또는 대괄호가
+포함되면 <code>-F</code>를 선택하는 것이 편리하다.</p>
+<div class="sourceCode" id="cb119"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb119-1"><a aria-hidden="true" href="#cb119-1" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'%s\n'</span> <span class="st">'v1.2'</span> <span class="st">'v1x2'</span> <span class="kw">|</span> <span class="fu">grep</span> <span class="at">-F</span> <span class="st">'v1.2'</span></span></code></pre></div>
+<pre class="text"><code>v1.2</code></pre>
+<p><strong>다른 명령어와의 조합</strong></p>
+<div class="sourceCode" id="cb121"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb121-1"><a aria-hidden="true" href="#cb121-1" tabindex="-1"></a><span class="fu">grep</span> <span class="st">'^ERROR '</span> run.log <span class="kw">|</span> <span class="fu">awk</span> <span class="st">'{print $3}'</span> <span class="kw">|</span> <span class="fu">sort</span> <span class="kw">|</span> <span class="fu">uniq</span> <span class="at">-c</span></span></code></pre></div>
+<pre class="text"><code>      2 timeout</code></pre>
+<p><code>grep</code>이 오류 레코드를 선택하고 <code>awk</code>가 원인
+필드를 추출한다. <code>sort</code>는 동일 값이 연속되도록 정렬하며
+<code>uniq -c</code>는 연속된 레코드의 수를 센다. 실제 로그 형식이
+변경되면 세 번째 필드가 오류 원인이라는 가정도 확인해야 한다.</p>
+<p><strong>주의사항</strong></p>
+<p>일반적인 GNU grep 종료 상태는 일치 0, 불일치 1, 오류 2이다.
+<code>-q</code>는 일치가 발견되면 오류가 있더라도 성공할 수 있으므로
+입력 전체의 무결성 확인에는 적합하지 않다. 패턴이 <code>-</code>로
+시작하면 <code>grep -e "$pattern" file</code> 또는
+<code>grep -- "$pattern" file</code>처럼 옵션과 구별한다. 바이너리
+파일과 Locale에 따른 동작 차이에도 유의한다.</p>
+<p>공식 참고자료: https://www.gnu.org/software/grep/manual/</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="rg.html">rg</a> — 여러 파일의 빠른 내용 검색</li><li><a href="zgrep.html">zgrep</a> — gzip 압축 텍스트 검색</li></ul><a href="../d0-d1.html#문자열-검색과-필터링">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.gnu.org/software/grep/manual/" rel="noopener noreferrer" target="_blank">GNU Grep
+Manual</a> — 검색 옵션과 정규표현식의 구현 차이를 설명한다. (개별 링크
+확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/grep.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — grep(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/grep.html" rel="noopener noreferrer" target="_blank">POSIX.1-2024
+— grep</a> — 표준이 정의하는 동작과 옵션. GNU 확장 기능과 구별한다.
+(개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man grep</code></p>
+</div>
+</main></html>

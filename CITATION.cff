@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "If you cite this reference, cite the specific published version."
+title: "OpenWith Linux Reference"
+authors:
+  - family-names: Yoon
+    given-names: HK
+version: "1.0-rc"

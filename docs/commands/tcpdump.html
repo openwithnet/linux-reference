@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>tcpdump | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-tcpdump">기능별 본문에서 보기</a></header><main><h3 id="cmd-tcpdump"><span class="command-name">tcpdump</span>  패킷 헤더 및 트래픽 관찰</h3>
+<p>네트워크 인터페이스에서 패킷을 캡처하거나 저장된 캡처를 분석한다.
+-r은 저장된 파일 읽기, -c는 패킷 수 제한이다.</p>
+<p><strong>예제</strong></p>
+<div class="sourceCode" id="cb330"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb330-1"><a aria-hidden="true" href="#cb330-1" tabindex="-1"></a><span class="ex">tcpdump</span> <span class="at">--version</span></span></code></pre></div>
+<p>설치 상태를 확인한다. 실제 캡처는 권한이 필요하고 민감한 데이터가
+포함될 수 있다.</p>
+<p><strong>저장된 패킷의 제한된 분석</strong></p>
+<p>실시간 캡처 대신 자신의 실습에서 생성한 PCAP을 분석하면 관리자 권한과
+실제 네트워크 트래픽에 대한 의존성을 줄일 수 있다.</p>
+<div class="sourceCode" id="cb331"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb331-1"><a aria-hidden="true" href="#cb331-1" tabindex="-1"></a><span class="ex">tcpdump</span> <span class="at">-nn</span> <span class="at">-r</span> demo.pcap <span class="at">-c</span> 5</span></code></pre></div>
+<p>처음 최대 다섯 패킷을 읽는다. -nn은 이름 및 서비스명 해석을 억제한다.
+demo.pcap이 준비되어 있어야 하며 타인의 트래픽을 무단으로 수집하지
+않는다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="tshark.html">tshark</a> — 터미널 기반 패킷 분석</li><li><a href="ss.html">ss</a> — Socket 및 포트 상태 조사</li><li><a href="nc.html">nc</a> — TCP 및 UDP 연결 실험</li></ul><a href="../d0-d1.html#연결-구성과-패킷-관찰">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.tcpdump.org/manpages/tcpdump.1.html" rel="noopener noreferrer" target="_blank">tcpdump
+manual</a> — 패킷 캡처와 필터 표현식. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man8/tcpdump.8.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — tcpdump(8)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man tcpdump</code></p>
+</div>
+</main></html>

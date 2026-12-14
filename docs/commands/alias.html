@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>alias | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-alias">기능별 본문에서 보기</a></header><main><h3 id="cmd-alias"><span class="command-name">alias</span>  명령어 별칭 정의</h3>
+<p>대화형 Shell에서 자주 사용하는 명령의 앞부분을 짧은 이름으로
+대체한다. 인수를 다루는 복잡한 작업은 Function이 더 적합하다.</p>
+<p><strong>예제</strong></p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a aria-hidden="true" href="#cb9-1" tabindex="-1"></a><span class="bu">alias</span> ll=<span class="st">'ls -l'</span></span>
+<span id="cb9-2"><a aria-hidden="true" href="#cb9-2" tabindex="-1"></a><span class="bu">alias</span> ll</span></code></pre></div>
+<p>정의된 별칭을 표시한다. 비대화형 Bash에서는 기본적으로 Alias 확장이
+비활성화된다.</p>
+<p><strong>Alias와 함수의 차이</strong></p>
+<p>Alias는 주로 명령 이름의 치환에 적합하고 인수를 여러 위치에서
+활용하는 작업은 함수가 적절하다. 대화형 Bash에서 실행한다.</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a aria-hidden="true" href="#cb10-1" tabindex="-1"></a><span class="bu">alias</span> ll=<span class="st">"ls -l"</span></span>
+<span id="cb10-2"><a aria-hidden="true" href="#cb10-2" tabindex="-1"></a><span class="bu">type</span> ll</span>
+<span id="cb10-3"><a aria-hidden="true" href="#cb10-3" tabindex="-1"></a><span class="bu">unalias</span> ll</span></code></pre></div>
+<p>type은 Alias 정의를 표시한다. 정의가 필요한 Shell에서 실행해야 한다.
+스크립트에는 Alias 대신 명령 또는 함수를 직접 쓰는 것이 명료하다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="unalias.html">unalias</a> — 별칭 제거</li><li><a href="type.html">type</a> — 명령어 해석 유형 확인</li></ul><a href="../d0-d1.html#명령어의-발견과-실행-환경">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.gnu.org/software/bash/manual/html_node/Aliases.html" rel="noopener noreferrer" target="_blank">GNU
+Bash — Aliases</a> — 명령어 별칭의 해석과 제약. (확인)</li>
+<li><a href="https://www.gnu.org/software/bash/manual/html_node/Bash-Builtins.html" rel="noopener noreferrer" target="_blank">GNU
+Bash — 내장 명령</a> — Bash 내장 명령과 실행 환경을 확인한다. (개별 링크
+확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/bash.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — bash(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/alias.html" rel="noopener noreferrer" target="_blank">POSIX.1-2024
+— alias</a> — 표준이 정의하는 동작과 옵션. GNU 확장 기능과 구별한다.
+(개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>help alias</code></p>
+</div>
+</main></html>

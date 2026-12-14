@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>pstree | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-pstree">기능별 본문에서 보기</a></header><main><h3 id="cmd-pstree"><span class="command-name">pstree</span>  프로세스 계층 조회</h3>
+<p>프로세스가 다른 프로세스를 시작하면 부모와 자식 관계가 생긴다.
+<code>pstree</code>는 이러한 관계를 트리로 보여준다. 프로그램 실행이
+예상보다 많은 하위 프로세스를 생성할 때 유용하다.</p>
+<div class="sourceCode" id="cb214"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb214-1"><a aria-hidden="true" href="#cb214-1" tabindex="-1"></a><span class="fu">pstree</span> <span class="at">-p</span> <span class="va">$$</span></span></code></pre></div>
+<p>현재 Shell을 루트로 하여 하위 프로세스 및 PID를 확인한다.
+<code>-a</code>는 인수 표시, <code>-s</code>는 부모 계층 표시이다.
+시스템에 따라 psmisc 패키지가 필요하다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="ps.html">ps</a> — 프로세스 상태 조회</li><li><a href="pgrep.html">pgrep</a> — 조건에 맞는 프로세스 찾기</li><li><a href="pidof.html">pidof</a> — 프로그램 이름으로 PID 조회</li><li><a href="top.html">top</a> — 자원 사용 상태의 반복 관찰</li><li><a href="htop.html">htop</a> — 대화형 프로세스 관찰</li></ul><a href="../d0-d1.html#프로세스-관찰">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/pstree.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — pstree(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man pstree</code></p>
+</div>
+</main></html>

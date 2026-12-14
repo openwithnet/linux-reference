@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>column | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-column">기능별 본문에서 보기</a></header><main><h3 id="cmd-column"><span class="command-name">column</span>  텍스트를 보기 좋은 열로 표시</h3>
+<div class="sourceCode" id="cb151"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb151-1"><a aria-hidden="true" href="#cb151-1" tabindex="-1"></a><span class="ex">column</span> <span class="at">-t</span> <span class="at">-s</span> <span class="st">$'</span><span class="dt">\t</span><span class="st">'</span> expression.tsv</span></code></pre></div>
+<p>Tab으로 구분된 입력을 사람이 읽기 쉬운 정렬된 표로 표시한다. 결과는
+원본 TSV와 동일한 기계 판독용 형식이 아니므로 후속 데이터 처리의
+입력으로 무조건 사용하지 않는다. <code>column</code>의 옵션은 구현별
+차이가 있으며 Ubuntu에서는 <code>bsdextrautils</code> 등의 패키지 설치가
+필요할 수 있다. 이 예제는 현재 환경에 실행 파일이 없어 실행 검증하지
+못했다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="cut.html">cut</a> — 지정된 필드 또는 위치 추출</li><li><a href="paste.html">paste</a> — 행 위치에 따른 파일 결합</li><li><a href="join.html">join</a> — 공통 키를 기준으로 레코드 결합</li><li><a href="awk.html">awk</a> — 레코드와 필드 기반 데이터 처리</li></ul><a href="../d0-d1.html#필드-선택과-데이터-결합">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/column.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — column(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man column</code></p>
+</div>
+</main></html>

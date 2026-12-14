@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>getent | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-getent">기능별 본문에서 보기</a></header><main><h3 id="cmd-getent"><span class="command-name">getent</span>  시스템 데이터베이스 조회</h3>
+<div class="sourceCode" id="cb306"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb306-1"><a aria-hidden="true" href="#cb306-1" tabindex="-1"></a><span class="fu">getent</span> hosts localhost</span>
+<span id="cb306-2"><a aria-hidden="true" href="#cb306-2" tabindex="-1"></a><span class="fu">getent</span> ahosts localhost</span></code></pre></div>
+<p>첫 번째 명령은 hosts 데이터베이스를, 두 번째 명령은 주소 해석 결과를
+조회한다. 시스템에 따라 IPv4 또는 IPv6 주소가 출력된다.
+<code>getent passwd USER</code>와 같이 계정 정보도 조회할 수 있다.
+<code>dig</code>와 달리 일반적인 시스템 이름 해석 경로를 조사할 때
+유용하다.</p>
+<p><code>getent</code>는 NSS(Name Service Switch)의 설정을 따른다.
+따라서 DNS뿐 아니라 <code>/etc/hosts</code> 등 시스템이 구성한 이름 해석
+방법을 반영할 수 있다. <code>dig</code>는 DNS 자체를 조사할 때
+선택한다.</p>
+<div class="sourceCode" id="cb307"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb307-1"><a aria-hidden="true" href="#cb307-1" tabindex="-1"></a><span class="fu">getent</span> hosts localhost</span>
+<span id="cb307-2"><a aria-hidden="true" href="#cb307-2" tabindex="-1"></a><span class="fu">getent</span> passwd <span class="st">"</span><span class="va">$(</span><span class="fu">id</span> <span class="at">-un</span><span class="va">)</span><span class="st">"</span></span></code></pre></div>
+<p>첫 명령은 로컬 이름 해석 결과, 두 번째는 현재 사용자의 등록 정보를
+보여준다. 등록 정보와 실행 중인 프로세스의 자격 정보는 구분한다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="dig.html">dig</a> — DNS 응답 상세 조회</li><li><a href="host.html">host</a> — 간편한 DNS 조회</li><li><a href="nslookup.html">nslookup</a> — DNS 이름과 주소 조회</li></ul><a href="../d0-d1.html#이름-해석과-dns">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/getent.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — getent(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man getent</code></p>
+</div>
+</main></html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>groupmod | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-groupmod">기능별 본문에서 보기</a></header><main><h3 id="cmd-groupmod"><span class="command-name">groupmod</span>  그룹 속성 변경</h3>
+<p>그룹 이름이나 GID 등을 변경한다. -n은 새 이름 지정, -g는 GID
+지정이다.</p>
+<p><strong>예제</strong></p>
+<div class="sourceCode" id="cb298"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb298-1"><a aria-hidden="true" href="#cb298-1" tabindex="-1"></a><span class="ex">groupmod</span> <span class="at">--help</span></span></code></pre></div>
+<p>지원되는 옵션을 확인한다. GID 변경 후 기존 파일의 숫자 소유권도
+별도로 점검해야 한다.</p>
+<p><strong>활용 및 해석</strong></p>
+<p>격리 VM의 실습 그룹 이름을 바꾸려면
+<code>sudo groupmod -n labarchive labgroup</code>을 사용한다. 기존
+이름과 새 이름을 먼저 확인하고 <code>getent group labarchive</code>로
+결과를 조사한다. 이름 변경과 숫자 GID 변경은 다르다. GID 변경 시 기존
+파일의 숫자 그룹 소유권은 자동으로 모두 갱신되지 않는다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="passwd.html">passwd</a> — 계정 암호 변경</li><li><a href="useradd.html">useradd</a> — 사용자 계정 생성</li><li><a href="usermod.html">usermod</a> — 기존 사용자 계정 속성 변경</li><li><a href="groupadd.html">groupadd</a> — 그룹 생성</li></ul><a href="../d0-d1.html#계정과-그룹의-관리">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man8/groupmod.8.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — groupmod(8)</a> — Ubuntu 24.04 공식 매뉴얼. 사용 형식과 옵션 및
+주의사항을 확인한다. (확인)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man groupmod</code></p>
+</div>
+</main></html>

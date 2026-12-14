@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>locate | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-locate">기능별 본문에서 보기</a></header><main><h3 id="cmd-locate"><span class="command-name">locate</span>  색인을 이용한 파일 검색</h3>
+<p>Ubuntu에서 <code>plocate</code> 패키지로 제공되는 구현을 사용할 수
+있다. 실행 파일 및 옵션은 설치 환경에 따라 확인한다. 데이터베이스 갱신은
+<code>updatedb</code> 또는 배포판의 예약 작업이 담당한다. 전체 시스템의
+색인을 검색할 수 있으므로 현재 디렉터리만 검색하는 <code>find .</code>과
+범위가 같지 않다.</p>
+<div class="sourceCode" id="cb64"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb64-1"><a aria-hidden="true" href="#cb64-1" tabindex="-1"></a><span class="fu">locate</span> <span class="st">'*.csv'</span></span></code></pre></div>
+<p>색인에 기록된 CSV 경로를 출력한다. <code>-i</code>는 대소문자 무시,
+<code>-e</code>는 존재하는 항목만 출력하는 옵션이다(plocate 기준). 접근
+권한과 제외 경로 설정도 결과에 영향을 준다. 설치되지 않은 환경에서는
+<code>man locate</code> 대신 패키지 문서를 확인한다. 이 예제는 색인 환경
+확보 후 검증할 예정이다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="find.html">find</a> — 조건에 따른 파일 탐색</li><li><a href="fd.html">fd</a> — 간결한 파일 탐색</li><li><a href="updatedb.html">updatedb</a> — 파일명 검색 색인 갱신</li><li><a href="tree.html">tree</a> — 디렉터리 계층 표시</li></ul><a href="../d0-d1.html#파일-탐색-색인과-직접-탐색">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/plocate.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — plocate(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man locate</code></p>
+</div>
+</main></html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>mkdir | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-mkdir">기능별 본문에서 보기</a></header><main><h3 id="cmd-mkdir"><span class="command-name">mkdir</span>  디렉터리 생성</h3>
+<p><code>mkdir</code> — make directories.</p>
+<p>디렉터리를 생성한다.</p>
+<p>디렉터리는 이름과 파일 객체를 연결하는 파일시스템 구조이다.
+디렉터리의 execute 권한은 경로 탐색, read 권한은 이름 목록 조회, write
+권한은 항목 변경과 관련된다. 실제 권한은 umask와 ACL의 영향을 받을 수
+있다.</p>
+<p><strong>사용 형식</strong></p>
+<p><code>mkdir [OPTION]... DIRECTORY...</code></p>
+<p><strong>예제</strong></p>
+<p><code>mkdir -p project/data project/results project/logs</code>로
+작업 구조를 준비한다.</p>
+<p><strong>주요 옵션 및 Expression</strong></p>
+<p><code>-p</code>: 필요한 부모 디렉터리 생성, 이미 존재하는 디렉터리
+허용. <code>-m MODE</code>: 지정 권한으로 생성. <code>-v</code>: 생성
+경로 출력.</p>
+<p><strong>실무 활용</strong></p>
+<p><code>mkdir -p "runs/$run_id/logs"</code>로 각 실험의 결과와 로그를
+구분한다. run_id가 안전한 단일 경로 구성요소인지 검증한다.</p>
+<p><strong>다른 명령어와의 조합</strong></p>
+<p><code>mkdir -p results &amp;&amp; printf '%s\n' ready &gt; results/status.txt</code>는
+생성 성공 이후 파일을 기록한다.</p>
+<p><strong>흔히 발생하는 오류</strong></p>
+<p><code>-p</code>가 기존 디렉터리의 권한을 수정하는 것은 아니다. 부모
+경로에 일반 파일이 존재하면 실패한다.</p>
+<p><strong>주의사항</strong></p>
+<p>공유 연구 서버에서 쓰기 권한을 불필요하게 넓히지 않는다.</p>
+<p><strong>구현 및 호환성</strong></p>
+<p><code>-p</code>, <code>-m</code>은 POSIX에 포함되며 GNU
+<code>-v</code>는 이식성을 확인한다.</p>
+<p><strong>관련 명령어</strong></p>
+<p><code>rmdir</code>, <code>umask</code>, <code>chmod</code>,
+<code>mktemp</code>.</p>
+<p><strong>공식 참고자료</strong></p>
+<p>https://www.gnu.org/software/coreutils/manual/</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="touch.html">touch</a> — 파일 생성 및 시간 정보 변경</li><li><a href="cp.html">cp</a> — 파일 및 디렉터리 복사</li><li><a href="mv.html">mv</a> — 파일 이동 및 이름 변경</li><li><a href="rm.html">rm</a> — 파일 및 디렉터리 삭제</li><li><a href="rmdir.html">rmdir</a> — 빈 디렉터리 삭제</li><li><a href="mktemp.html">mktemp</a> — 충돌을 방지하는 임시 파일 생성</li></ul><a href="../d0-d1.html#디렉터리-관리">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.gnu.org/software/coreutils/manual/html_node/mkdir-invocation.html" rel="noopener noreferrer" target="_blank">GNU
+Coreutils — mkdir</a> — GNU 구현의 사용 형식, 옵션 및 동작 규칙. (개별
+링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/mkdir.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — mkdir(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/mkdir.html" rel="noopener noreferrer" target="_blank">POSIX.1-2024
+— mkdir</a> — 표준이 정의하는 동작과 옵션. GNU 확장 기능과 구별한다.
+(개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man mkdir</code></p>
+</div>
+</main></html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>sort | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-sort">기능별 본문에서 보기</a></header><main><h3 id="cmd-sort"><span class="command-name">sort</span>  텍스트 레코드 정렬</h3>
+<p><code>sort</code>는 텍스트 파일의 각 행을 지정된 기준에 따라 정렬하는
+GNU Coreutils 명령어이다.</p>
+<p><strong>사용 형식:</strong> <code>sort [OPTIONS] [FILE...]</code></p>
+<div class="sourceCode" id="cb152"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb152-1"><a aria-hidden="true" href="#cb152-1" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'10\n2\n30\n1\n'</span> <span class="op">&gt;</span> scores.txt</span>
+<span id="cb152-2"><a aria-hidden="true" href="#cb152-2" tabindex="-1"></a><span class="va">LC_ALL</span><span class="op">=</span>C <span class="fu">sort</span> scores.txt</span></code></pre></div>
+<pre class="text"><code>1
+10
+2
+30</code></pre>
+<p>기본적으로 문자열의 정렬 순서를 사용한다. 정확한 규칙은 Locale의
+영향을 받으므로 예제에서는 C locale을 명시한다.</p>
+<div class="sourceCode" id="cb154"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb154-1"><a aria-hidden="true" href="#cb154-1" tabindex="-1"></a><span class="va">LC_ALL</span><span class="op">=</span>C <span class="fu">sort</span> <span class="at">-n</span> scores.txt</span></code></pre></div>
+<pre class="text"><code>1
+2
+10
+30</code></pre>
+<figure>
+<img alt="Figure III-1. Text sorting versus numerical sorting" src="../assets/sort-comparison.png" style="width:95.0%"/>
+<figcaption aria-hidden="true">Figure III-1. Text sorting versus
+numerical sorting</figcaption>
+</figure>
+<table>
+<thead>
+<tr class="header">
+<th>Purpose</th>
+<th>Option</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>숫자 정렬</td>
+<td><code>-n</code></td>
+<td>수치 기준</td>
+</tr>
+<tr class="even">
+<td>역순</td>
+<td><code>-r</code></td>
+<td>정렬 순서 반전</td>
+</tr>
+<tr class="odd">
+<td>중복 제거</td>
+<td><code>-u</code></td>
+<td>정렬 기준상 동일한 레코드 제거</td>
+</tr>
+<tr class="even">
+<td>필드 정렬</td>
+<td><code>-k</code></td>
+<td>정렬 키 지정</td>
+</tr>
+<tr class="odd">
+<td>구분자</td>
+<td><code>-t</code></td>
+<td>필드 구분 문자 지정</td>
+</tr>
+<tr class="even">
+<td>검사</td>
+<td><code>-c</code></td>
+<td>정렬 여부 검사</td>
+</tr>
+</tbody>
+</table>
+<p><strong>과학 데이터 예제.</strong> 다음은 합성 유전자 발현량
+데이터이다.</p>
+<div class="sourceCode" id="cb156"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb156-1"><a aria-hidden="true" href="#cb156-1" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'TP53\t12.5\nBRCA1\t8.2\nEGFR\t25.7\nMYC\t19.3\n'</span> <span class="op">&gt;</span> expression.tsv</span>
+<span id="cb156-2"><a aria-hidden="true" href="#cb156-2" tabindex="-1"></a><span class="va">LC_ALL</span><span class="op">=</span>C <span class="fu">sort</span> <span class="at">-t</span> <span class="st">$'</span><span class="dt">\t</span><span class="st">'</span> <span class="at">-k2,2nr</span> expression.tsv</span></code></pre></div>
+<pre class="text"><code>EGFR    25.7
+MYC     19.3
+TP53    12.5
+BRCA1   8.2</code></pre>
+<p><code>-k2,2nr</code>은 두 번째 필드만 정렬 키로 지정하고 숫자 기준
+내림차순으로 정렬한다. Bash의 <code>$'\t'</code>는 Tab 문자를 전달한다.
+실제 데이터의 header는 별도 처리해야 하며 CSV의 인용 필드를 단순
+구분자로 올바르게 파싱할 수 있다고 가정하지 않는다.
+<code>sort -u</code>는 지정된 키를 기준으로 중복을 제거할 수 있으므로
+서로 다른 원본 레코드가 사라질 수 있다. 원본과 다른 출력 파일을
+사용한다. 대용량 입력에서는 임시 저장공간을 고려한다. 관련 명령은
+<code>uniq</code>, <code>cut</code>, <code>awk</code>,
+<code>join</code>이다. 공식 문서:
+https://www.gnu.org/software/coreutils/manual/</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="uniq.html">uniq</a> — 연속된 동일 레코드 처리</li><li><a href="wc.html">wc</a> — 줄바꿈, 단어, 바이트 및 문자 수 계산</li><li><a href="comm.html">comm</a> — 정렬된 두 목록의 공통 및 차이 확인</li></ul><a href="../d0-d1.html#정렬과-중복-제거-및-계수의-보완">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.gnu.org/software/coreutils/manual/html_node/sort-invocation.html" rel="noopener noreferrer" target="_blank">GNU
+Coreutils — sort</a> — GNU 구현의 사용 형식, 옵션 및 동작 규칙. (개별
+링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/sort.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — sort(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/sort.html" rel="noopener noreferrer" target="_blank">POSIX.1-2024
+— sort</a> — 표준이 정의하는 동작과 옵션. GNU 확장 기능과 구별한다.
+(개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man sort</code></p>
+</div>
+</main></html>

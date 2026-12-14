@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>exec | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-exec">기능별 본문에서 보기</a></header><main><h3 id="cmd-exec"><span class="command-name">exec</span>  현재 프로세스를 다른 프로그램으로 대체</h3>
+<p>외부 프로그램을 실행하면서 현재 Shell 프로세스를 대체한다. 명령 없이
+리다이렉션만 지정하면 현재 Shell의 파일 디스크립터 연결을 변경할 수
+있다.</p>
+<p><strong>예제</strong></p>
+<div class="sourceCode" id="cb38"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb38-1"><a aria-hidden="true" href="#cb38-1" tabindex="-1"></a><span class="fu">bash</span> <span class="at">-c</span> <span class="st">'exec printf "%s\n" replaced'</span></span></code></pre></div>
+<p>자식 Bash가 printf 프로그램으로 대체되고 replaced를 출력한다. 대화형
+Shell에서 직접 실행하면 그 Shell이 종료될 수 있다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="bash.html">bash</a> — Bash 실행 및 스크립트 해석</li><li><a href="sh.html">sh</a> — POSIX 계열 Shell 실행</li><li><a href="source.html">source</a> — 현재 Shell에서 파일 실행</li><li><a href="eval.html">eval</a> — 문자열을 Shell 코드로 재해석</li><li><a href="shellcheck.html">shellcheck</a> — Shell Script 정적 분석</li></ul><a href="../d0-d1.html#shell-실행-및-입력출력">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.gnu.org/software/bash/manual/html_node/Bash-Builtins.html" rel="noopener noreferrer" target="_blank">GNU
+Bash — 내장 명령</a> — Bash 내장 명령과 실행 환경을 확인한다. (개별 링크
+확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/bash.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — bash(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>help exec</code></p>
+</div>
+</main></html>

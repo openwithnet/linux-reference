@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>samtools | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-samtools">기능별 본문에서 보기</a></header><main><h3 id="cmd-samtools"><span class="command-name">samtools</span>  정렬된 Sequencing 데이터 조사</h3>
+<p>SAM/BAM/CRAM 형식의 처리 도구이다. view는 레코드, flagstat은 FLAG별
+통계, quickcheck는 빠른 구조 검사를 제공한다.</p>
+<p><strong>예제</strong></p>
+<div class="sourceCode" id="cb435"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb435-1"><a aria-hidden="true" href="#cb435-1" tabindex="-1"></a><span class="ex">samtools</span> flagstat sample.bam</span></code></pre></div>
+<p>실제 BAM 파일이 필요한 예제이다. 출력은 FLAG에 따른 매핑 및 기타
+분류별 개수를 포함하며 quickcheck만으로 내부 전체 무결성이 증명되지는
+않는다.</p>
+<p><strong>합성 SAM 데이터로 실습</strong></p>
+<div class="sourceCode" id="cb436"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb436-1"><a aria-hidden="true" href="#cb436-1" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'@HD\tVN:1.6\tSO:unsorted\n@SQ\tSN:chr1\tLN:100\nr1\t0\tchr1\t1\t60\t4M\t*\t0\t0\tACGT\tIIII\n'</span> <span class="op">&gt;</span> demo.sam</span>
+<span id="cb436-2"><a aria-hidden="true" href="#cb436-2" tabindex="-1"></a><span class="ex">samtools</span> view <span class="at">-b</span> <span class="at">-o</span> demo.bam demo.sam</span>
+<span id="cb436-3"><a aria-hidden="true" href="#cb436-3" tabindex="-1"></a><span class="ex">samtools</span> sort <span class="at">-o</span> demo.sorted.bam demo.bam</span>
+<span id="cb436-4"><a aria-hidden="true" href="#cb436-4" tabindex="-1"></a><span class="ex">samtools</span> index demo.sorted.bam</span>
+<span id="cb436-5"><a aria-hidden="true" href="#cb436-5" tabindex="-1"></a><span class="ex">samtools</span> view demo.sorted.bam chr1:1-4</span></code></pre></div>
+<p>마지막 명령은 r1 레코드를 출력하는 예이다. SAM은 텍스트, BAM은 압축
+바이너리이며 좌표 기반 지역 조회에는 적절하게 정렬된 BAM과 색인이
+필요하다. <code>flagstat</code>은 FLAG별 통계를 제공하며 정렬 순서
+자체를 검증하는 도구는 아니다. SAM 지역 표현의 좌표는 BED와 다르다. 전용
+도구 설치 환경에서 검증할 예제이다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="seqkit.html">seqkit</a> — FASTA 및 FASTQ 서열 처리</li><li><a href="bedtools.html">bedtools</a> — 유전체 구간 연산</li></ul><a href="../d0-d1.html#과학-파일과-workflow의-확장-도구">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.htslib.org/doc/samtools.html" rel="noopener noreferrer" target="_blank">SAMtools
+manual</a> — SAM/BAM/CRAM 처리 명령 및 하위 명령. (확인)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/samtools.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — samtools(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와
+구현을 확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man samtools</code></p>
+</div>
+</main></html>

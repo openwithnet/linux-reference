@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>pgrep | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-pgrep">기능별 본문에서 보기</a></header><main><h3 id="cmd-pgrep"><span class="command-name">pgrep</span>  조건에 맞는 프로세스 찾기</h3>
+<p>프로세스 이름 또는 사용자 등의 조건에 맞는 PID를 출력한다.
+<code>ps | grep</code>보다 검색 목적이 분명하고 검색 명령 자체가 결과에
+포함되는 문제를 피하기 쉽다.</p>
+<div class="sourceCode" id="cb215"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb215-1"><a aria-hidden="true" href="#cb215-1" tabindex="-1"></a><span class="fu">sleep</span> 30 <span class="kw">&amp;</span></span>
+<span id="cb215-2"><a aria-hidden="true" href="#cb215-2" tabindex="-1"></a><span class="va">worker</span><span class="op">=</span><span class="va">$!</span></span>
+<span id="cb215-3"><a aria-hidden="true" href="#cb215-3" tabindex="-1"></a><span class="ex">pgrep</span> <span class="at">-P</span> <span class="st">"</span><span class="va">$$</span><span class="st">"</span> <span class="at">-x</span> sleep</span>
+<span id="cb215-4"><a aria-hidden="true" href="#cb215-4" tabindex="-1"></a><span class="bu">kill</span> <span class="st">"</span><span class="va">$worker</span><span class="st">"</span></span>
+<span id="cb215-5"><a aria-hidden="true" href="#cb215-5" tabindex="-1"></a><span class="bu">wait</span> <span class="st">"</span><span class="va">$worker</span><span class="st">"</span> <span class="dv">2</span><span class="op">&gt;</span>/dev/null <span class="kw">||</span> <span class="bu">:</span></span></code></pre></div>
+<p>이 예제는 자신의 Shell에서 시작한 테스트 프로세스만 종료한다.
+<code>-x</code>는 이름 전체 일치, <code>-f</code>는 전체 명령행 패턴,
+<code>-P</code>는 부모 PID, <code>-u</code>는 유효 사용자 기준이다. 검색
+결과는 여러 개일 수 있으며, PID가 재사용될 가능성도 고려한다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="ps.html">ps</a> — 프로세스 상태 조회</li><li><a href="pstree.html">pstree</a> — 프로세스 계층 조회</li><li><a href="pidof.html">pidof</a> — 프로그램 이름으로 PID 조회</li><li><a href="top.html">top</a> — 자원 사용 상태의 반복 관찰</li><li><a href="htop.html">htop</a> — 대화형 프로세스 관찰</li><li><a href="kill.html">kill</a> — 프로세스에 Signal 전달</li><li><a href="pkill.html">pkill</a> — 조건을 이용한 Signal 전달</li><li><a href="killall.html">killall</a> — 이름으로 Signal 전달</li></ul><a href="../d0-d1.html#프로세스-관찰">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/pgrep.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — pgrep(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man pgrep</code></p>
+</div>
+</main></html>

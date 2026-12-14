@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>gcc | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-gcc">기능별 본문에서 보기</a></header><main><h3 id="cmd-gcc"><span class="command-name">gcc</span>  C 프로그램 빌드</h3>
+<div class="sourceCode" id="cb362"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb362-1"><a aria-hidden="true" href="#cb362-1" tabindex="-1"></a><span class="fu">gcc</span> <span class="at">-Wall</span> <span class="at">-Wextra</span> <span class="at">-g</span> hello.c <span class="at">-o</span> hello</span>
+<span id="cb362-2"><a aria-hidden="true" href="#cb362-2" tabindex="-1"></a><span class="ex">./hello</span></span></code></pre></div>
+<p><code>-Wall</code>, <code>-Wextra</code>는 여러 경고를 활성화하며
+<code>-g</code>는 디버깅 정보를 포함한다. <code>-o</code>는 출력 파일
+이름이다. <code>-c</code>를 추가하면 링크 없이 Object File을 생성한다.
+컴파일 성공은 프로그램이 과학적으로 올바른 계산을 한다는 보장이
+아니다.</p>
+<p><strong>컴파일과 링크 분리</strong></p>
+<p>-c는 Object File을 생성하며 실행 파일을 만들지 않는다. 여러 소스
+파일을 개별 컴파일한 뒤 링크하면 변경된 부분만 다시 빌드할 수 있다.</p>
+<div class="sourceCode" id="cb363"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb363-1"><a aria-hidden="true" href="#cb363-1" tabindex="-1"></a><span class="fu">gcc</span> <span class="at">-Wall</span> <span class="at">-g</span> <span class="at">-c</span> hello.c <span class="at">-o</span> hello.o</span>
+<span id="cb363-2"><a aria-hidden="true" href="#cb363-2" tabindex="-1"></a><span class="fu">gcc</span> hello.o <span class="at">-o</span> hello</span>
+<span id="cb363-3"><a aria-hidden="true" href="#cb363-3" tabindex="-1"></a><span class="ex">./hello</span></span></code></pre></div>
+<p>OpenWith가 출력된다. 헤더를 찾지 못하는 오류와 undefined reference
+같은 링크 오류는 서로 다른 단계에서 발생한다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="g-plus-plus.html">g++</a> — C++ 프로그램 빌드</li><li><a href="clang.html">clang</a> — LLVM 기반 C 컴파일러 Driver</li><li><a href="make.html">make</a> — 의존성에 기반한 빌드 실행</li><li><a href="cmake.html">cmake</a> — 빌드 구성 생성</li><li><a href="ninja.html">ninja</a> — 빌드 규칙 실행</li><li><a href="pkg-config.html">pkg-config</a> — 라이브러리 빌드 설정 조회</li></ul><a href="../d0-d1.html#소스코드에서-실행-파일까지">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://gcc.gnu.org/onlinedocs/gcc/" rel="noopener noreferrer" target="_blank">GCC Manual</a> —
+컴파일 및 링크 옵션, 언어별 설정. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/gcc.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — gcc(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man gcc</code></p>
+</div>
+</main></html>

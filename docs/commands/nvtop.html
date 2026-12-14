@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>nvtop | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-nvtop">기능별 본문에서 보기</a></header><main><h3 id="cmd-nvtop"><span class="command-name">nvtop</span>  GPU 자원의 대화형 관찰</h3>
+<p>지원되는 GPU의 사용률과 메모리 및 프로세스를 표시하는 대화형
+모니터이다. nvidia-smi의 순간 조회와 상호 보완적이다.</p>
+<p><strong>예제</strong></p>
+<div class="sourceCode" id="cb258"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb258-1"><a aria-hidden="true" href="#cb258-1" tabindex="-1"></a><span class="ex">nvtop</span> <span class="at">--help</span></span></code></pre></div>
+<p>지원 옵션을 확인한다. GPU 드라이버 및 지원 Backend에 따라 실제 지표가
+다르다.</p>
+<p><strong>동작 원리와 활용</strong></p>
+<p>GPU와 프로세스 상태를 대화형으로 관찰한다. 지원 GPU와 드라이버에 따라
+표시 항목이 다르다. 메모리 점유량과 연산 사용률을 구분한다.</p>
+<div class="sourceCode" id="cb259"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb259-1"><a aria-hidden="true" href="#cb259-1" tabindex="-1"></a><span class="ex">nvtop</span></span></code></pre></div>
+<p>지원 GPU 환경에서 화면을 열어 장치별 사용률을 관찰한다. 현재
+환경에서는 검증 보류이다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="nvidia-smi.html">nvidia-smi</a> — NVIDIA GPU 상태 관찰</li></ul><a href="../d0-d1.html#실행-비용과-자원-제한">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/nvtop.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — nvtop(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man nvtop</code></p>
+</div>
+</main></html>

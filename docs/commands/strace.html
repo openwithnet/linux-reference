@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>strace | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-strace">기능별 본문에서 보기</a></header><main><h3 id="cmd-strace"><span class="command-name">strace</span>  System Call 관찰</h3>
+<div class="sourceCode" id="cb384"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb384-1"><a aria-hidden="true" href="#cb384-1" tabindex="-1"></a><span class="ex">strace</span> <span class="at">-e</span> trace=write ./hello</span></code></pre></div>
+<p>프로그램이 Kernel에 요청하는 write System Call을 관찰한다. GDB가
+프로그램 내부 상태를 살펴보는 데 유용하다면 strace는 운영체제와의
+상호작용을 관찰한다. 권한과 ptrace 정책에 따라 제한되며 로그에 민감한
+정보가 포함될 수 있다.</p>
+<p><strong>파일 열기 실패 조사</strong></p>
+<p>프로그램이 파일을 읽지 못할 때 소스코드의 추측보다 실제 System Call의
+반환값이 유용하다. 아래는 존재하지 않는 임시 경로를 조회하는
+예제이다.</p>
+<div class="sourceCode" id="cb385"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb385-1"><a aria-hidden="true" href="#cb385-1" tabindex="-1"></a><span class="va">d</span><span class="op">=</span><span class="va">$(</span><span class="fu">mktemp</span> <span class="at">-d</span><span class="va">)</span></span>
+<span id="cb385-2"><a aria-hidden="true" href="#cb385-2" tabindex="-1"></a><span class="ex">strace</span> <span class="at">-e</span> trace=openat cat <span class="st">"</span><span class="va">$d</span><span class="st">/missing.txt"</span></span>
+<span id="cb385-3"><a aria-hidden="true" href="#cb385-3" tabindex="-1"></a><span class="fu">rmdir</span> <span class="st">"</span><span class="va">$d</span><span class="st">"</span></span></code></pre></div>
+<p>openat 호출의 ENOENT는 해당 경로가 없음을 뜻한다. EACCES는 접근
+거부를 의미한다. 라이브러리 로딩 호출도 함께 나타날 수 있다. ptrace 제한
+환경에서는 실행이 실패할 수 있다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="gdb.html">gdb</a> — 프로그램 내부 상태 디버깅</li><li><a href="ltrace.html">ltrace</a> — 동적 라이브러리 함수 호출 관찰</li><li><a href="perf.html">perf</a> — Kernel 성능 이벤트 관찰</li></ul><a href="../d0-d1.html#실행-오류-분석">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/strace.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — strace(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man strace</code></p>
+</div>
+</main></html>

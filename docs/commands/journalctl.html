@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>journalctl | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-journalctl">기능별 본문에서 보기</a></header><main><h3 id="cmd-journalctl"><span class="command-name">journalctl</span>  서비스 및 시스템 로그 조회</h3>
+<div class="sourceCode" id="cb341"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb341-1"><a aria-hidden="true" href="#cb341-1" tabindex="-1"></a><span class="ex">journalctl</span> <span class="at">-b</span> <span class="at">-n</span> 20</span>
+<span id="cb341-2"><a aria-hidden="true" href="#cb341-2" tabindex="-1"></a><span class="ex">journalctl</span> <span class="at">-u</span> ssh.service <span class="at">--since</span> today</span></code></pre></div>
+<p>현재 부팅의 최근 메시지 20개와 오늘의 SSH 서비스 로그를 조회한다.
+<code>-f</code>는 추가되는 로그를 관찰한다. 로그 접근 권한과 보존 정책에
+따라 결과가 제한될 수 있다.</p>
+<p><strong>장애 조사 예제</strong></p>
+<div class="sourceCode" id="cb342"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb342-1"><a aria-hidden="true" href="#cb342-1" tabindex="-1"></a><span class="ex">journalctl</span> <span class="at">-u</span> ssh.service <span class="at">-b</span> <span class="at">-p</span> warning <span class="at">--no-pager</span></span></code></pre></div>
+<p>현재 부팅에서 SSH 서비스의 warning 이상 심각도 로그를 출력한다.
+<code>--no-pager</code>는 스크립트에서 Pager 사용을 피하는 데 유용하다.
+오류 시각과 관련 Unit을 먼저 좁히고 필요한 경우 주변 로그도 조사한다.
+로그에는 사용자 이름, 주소 등 민감한 정보가 포함될 수 있다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="systemctl.html">systemctl</a> — systemd 서비스 관리</li><li><a href="service.html">service</a> — 서비스 관리 호환 인터페이스</li><li><a href="dmesg.html">dmesg</a> — Kernel 메시지 조회</li><li><a href="logger.html">logger</a> — 시스템 로그에 메시지 기록</li></ul><a href="../d0-d1.html#서비스-로그-및-kernel-메시지">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.freedesktop.org/software/systemd/man/latest/journalctl.html" rel="noopener noreferrer" target="_blank">systemd
+— journalctl</a> — 최신 upstream 매뉴얼. Ubuntu 설치 버전과 비교한다.
+(개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/journalctl.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — journalctl(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와
+구현을 확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man journalctl</code></p>
+</div>
+</main></html>

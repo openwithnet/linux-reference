@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>od | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-od">기능별 본문에서 보기</a></header><main><h3 id="cmd-od"><span class="command-name">od</span>  바이트 및 수치 표현 검사</h3>
+<p>파일 바이트를 8진수, 16진수 등으로 표시한다. 텍스트에서 보이지 않는
+문자와 바이너리 헤더 조사에 유용하다.</p>
+<p><strong>예제</strong></p>
+<div class="sourceCode" id="cb103"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb103-1"><a aria-hidden="true" href="#cb103-1" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'A\n'</span> <span class="kw">|</span> <span class="fu">od</span> <span class="at">-An</span> <span class="at">-tx1</span></span></code></pre></div>
+<p>41 0a가 표시된다. -An은 주소를 생략하고 -tx1은 1바이트 단위
+16진수이다.</p>
+<p><strong>동작 원리와 활용</strong></p>
+<p>파일 내용을 문자로 해석하기 전에 실제 바이트를 확인하는 도구이다.
+<code>-An</code>은 주소 표시를 생략하고 <code>-tx1</code>은 바이트 단위
+16진수로 표시한다.</p>
+<div class="sourceCode" id="cb104"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb104-1"><a aria-hidden="true" href="#cb104-1" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'A\tB\n'</span> <span class="kw">|</span> <span class="fu">od</span> <span class="at">-An</span> <span class="at">-tx1</span></span></code></pre></div>
+<p>41 09 42 0a가 표시된다. Tab은 09, LF는 0a이다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="xxd.html">xxd</a> — 16진수 덤프 생성 및 역변환</li><li><a href="hexdump.html">hexdump</a> — 바이너리의 16진수 표현</li><li><a href="file.html">file</a> — 파일 형식 조사</li><li><a href="strings.html">strings</a> — 바이너리에서 인쇄 가능한 문자열 조사</li></ul><a href="../d0-d1.html#파일-내용형식임시-작업-공간">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.gnu.org/software/coreutils/manual/html_node/od-invocation.html" rel="noopener noreferrer" target="_blank">GNU
+Coreutils — od</a> — GNU 구현의 사용 형식, 옵션 및 동작 규칙. (개별 링크
+확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/od.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — od(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/od.html" rel="noopener noreferrer" target="_blank">POSIX.1-2024
+— od</a> — 표준이 정의하는 동작과 옵션. GNU 확장 기능과 구별한다. (개별
+링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man od</code></p>
+</div>
+</main></html>

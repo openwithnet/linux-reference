@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>getfacl | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-getfacl">기능별 본문에서 보기</a></header><main><h3 id="cmd-getfacl"><span class="command-name">getfacl</span>  ACL 조회</h3>
+<div class="sourceCode" id="cb290"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb290-1"><a aria-hidden="true" href="#cb290-1" tabindex="-1"></a><span class="ex">getfacl</span> sample.txt</span></code></pre></div>
+<p>파일의 소유자, 그룹, 기본 권한 및 확장 ACL 항목을 확인한다.
+Ubuntu에서는 acl 패키지가 필요할 수 있다. <code>-R</code>은 재귀
+조회이다. 표시된 권한과 실제 effective 권한을 구분한다.</p>
+<p><code>ls -l</code>의 권한 뒤에 <code>+</code>가 표시되면 확장 ACL이
+존재할 수 있다. <code>getfacl -p FILE</code>로 절대 경로를 포함해
+조회하고 <code>mask::</code> 항목을 확인한다. ACL mask는 소유 그룹과
+명명된 사용자·그룹 항목의 유효 권한을 제한한다. 소유 사용자와 기타
+사용자 항목에는 적용되지 않는다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="chown.html">chown</a> — 파일 소유권 변경</li><li><a href="chgrp.html">chgrp</a> — 파일 소유 그룹 변경</li><li><a href="chmod.html">chmod</a> — 파일 접근 권한 변경</li><li><a href="ls.html">ls</a> — 파일 및 디렉터리 목록 확인</li><li><a href="stat.html">stat</a> — 파일 속성 조회</li><li><a href="id.html">id</a> — 사용자 및 그룹 식별</li><li><a href="umask.html">umask</a> — 새 파일의 기본 권한 제한</li><li><a href="setfacl.html">setfacl</a> — ACL 설정</li></ul><a href="../d0-d1.html#acl과-관리자-권한">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/getfacl.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — getfacl(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man getfacl</code></p>
+</div>
+</main></html>

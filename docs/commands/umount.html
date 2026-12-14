@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>umount | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-umount">기능별 본문에서 보기</a></header><main><h3 id="cmd-umount"><span class="command-name">umount</span>  파일시스템 연결 해제</h3>
+<p>연결된 파일시스템을 경로에서 분리한다. 열린 파일이나 현재 작업
+디렉터리가 있으면 busy 오류가 발생할 수 있다.</p>
+<p><strong>예제</strong></p>
+<div class="sourceCode" id="cb78"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb78-1"><a aria-hidden="true" href="#cb78-1" tabindex="-1"></a><span class="fu">umount</span> <span class="at">--help</span></span></code></pre></div>
+<p>실습에서는 사용 형식만 확인한다. 실제 연결 해제 전 작업 종료와 데이터
+저장을 확인한다. 강제 해제는 일반 해결책이 아니다.</p>
+<p><strong>동작 원리와 활용</strong></p>
+<p>파일시스템을 경로에서 분리한다. 사용 중인 파일이나 현재 작업
+디렉터리가 있으면 실패할 수 있다. 강제 분리보다 사용 중인 프로세스를
+먼저 확인한다.</p>
+<div class="sourceCode" id="cb79"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb79-1"><a aria-hidden="true" href="#cb79-1" tabindex="-1"></a><span class="ex">findmnt</span> <span class="at">--target</span> .</span>
+<span id="cb79-2"><a aria-hidden="true" href="#cb79-2" tabindex="-1"></a><span class="co"># 관리자가 확인한 별도 실습 마운트에 한해: umount /mnt/demo</span></span></code></pre></div>
+<p>첫 명령은 현재 경로의 마운트를 조회한다. 두 번째는 실행하지 않는 형식
+예시이다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="mount.html">mount</a> — 파일시스템 연결 및 조회</li><li><a href="blkid.html">blkid</a> — 블록 장치의 식별 정보 조회</li><li><a href="lsblk.html">lsblk</a> — 블록 장치 구조 조회</li><li><a href="fdisk.html">fdisk</a> — 파티션 테이블 조사</li><li><a href="parted.html">parted</a> — 파티션 구조 조회 및 관리</li><li><a href="findmnt.html">findmnt</a> — 마운트 관계 확인</li></ul><a href="../d0-d1.html#장치와-파일시스템의-연결">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man8/umount.8.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — umount(8)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man umount</code></p>
+</div>
+</main></html>

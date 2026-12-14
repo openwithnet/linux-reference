@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>dnf | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-dnf">기능별 본문에서 보기</a></header><main><h3 id="cmd-dnf"><span class="command-name">dnf</span>  RPM 계열 저장소 및 패키지 관리</h3>
+<div class="sourceCode" id="cb337"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb337-1"><a aria-hidden="true" href="#cb337-1" tabindex="-1"></a><span class="ex">dnf</span> list <span class="at">--installed</span></span>
+<span id="cb337-2"><a aria-hidden="true" href="#cb337-2" tabindex="-1"></a><span class="ex">dnf</span> info bash</span></code></pre></div>
+<p>Fedora/RHEL 계열에서 설치된 패키지와 저장소 정보를 조사한다. Ubuntu
+기본 도구가 아니다. 설치나 제거 전에 변경되는 패키지 목록을 확인한다.
+구현 버전에 따라 세부 옵션이 다를 수 있다.</p>
+<p><strong>활용 및 해석</strong></p>
+<p><code>dnf info bash</code>는 패키지 정보 조회에 사용하며 설정에 따라
+저장소 메타데이터를 갱신할 수 있다. <code>rpm</code>은 개별 패키지 및
+로컬 DB, <code>dnf</code>는 저장소와 의존성 해결 중심의 도구이다.
+Ubuntu에서는 보통 <code>apt</code>를 사용하며 배포판별 패키지 명령을
+혼용하지 않는다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="apt.html">apt</a> — Ubuntu 패키지 관리</li><li><a href="apt-cache.html">apt-cache</a> — APT 패키지 정보 조회</li><li><a href="dpkg.html">dpkg</a> — Debian 패키지 데이터베이스 조회</li><li><a href="rpm.html">rpm</a> — RPM 패키지 정보 조회</li><li><a href="snap.html">snap</a> — Snap 패키지 관리</li><li><a href="flatpak.html">flatpak</a> — Flatpak 응용프로그램 관리</li></ul><a href="../d0-d1.html#패키지-관리의-구조">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://dnf.readthedocs.io/en/latest/command_ref.html" rel="noopener noreferrer" target="_blank">DNF
+command reference</a> — Fedora 계열 패키지 관리. Ubuntu APT와 구별한다.
+(개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/dnf.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — dnf(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man dnf</code></p>
+</div>
+</main></html>

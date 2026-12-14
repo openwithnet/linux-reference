@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>bash | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-bash">기능별 본문에서 보기</a></header><main><h3 id="cmd-bash"><span class="command-name">bash</span>  Bash 실행 및 스크립트 해석</h3>
+<p>새 Bash 프로세스를 시작하거나 스크립트를 해석한다. <code>-c</code>는
+문자열 코드, <code>-n</code>은 구문 검사, <code>-x</code>는 실행
+추적이다.</p>
+<p><strong>예제</strong></p>
+<div class="sourceCode" id="cb33"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb33-1"><a aria-hidden="true" href="#cb33-1" tabindex="-1"></a><span class="fu">bash</span> <span class="at">-c</span> <span class="st">'printf "%s\n" hello'</span></span></code></pre></div>
+<p>hello가 출력된다. 추적 출력에는 비밀 값이 노출될 수 있다.</p>
+<p><strong>실행 전 구문 검사</strong></p>
+<p>-n은 스크립트의 문법을 검사하며 스크립트의 일반 명령을 실행하지
+않는다. 데이터나 파일 경로의 유효성까지 검사하지는 않는다.</p>
+<div class="sourceCode" id="cb34"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb34-1"><a aria-hidden="true" href="#cb34-1" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'#!/bin/bash\nprintf "hello\\n"\n'</span> <span class="op">&gt;</span> demo.sh</span>
+<span id="cb34-2"><a aria-hidden="true" href="#cb34-2" tabindex="-1"></a><span class="fu">bash</span> <span class="at">-n</span> demo.sh</span>
+<span id="cb34-3"><a aria-hidden="true" href="#cb34-3" tabindex="-1"></a><span class="fu">bash</span> demo.sh</span></code></pre></div>
+<p>문법 오류가 없다면 -n은 성공하고 실제 실행에서 hello가 출력된다. -x
+추적은 비밀 값이 포함된 스크립트에 무분별하게 사용하지 않는다.</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="sh.html">sh</a> — POSIX 계열 Shell 실행</li><li><a href="source.html">source</a> — 현재 Shell에서 파일 실행</li><li><a href="exec.html">exec</a> — 현재 프로세스를 다른 프로그램으로 대체</li><li><a href="eval.html">eval</a> — 문자열을 Shell 코드로 재해석</li><li><a href="shellcheck.html">shellcheck</a> — Shell Script 정적 분석</li></ul><a href="../d0-d1.html#shell-실행-및-입력출력">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.gnu.org/software/bash/manual/" rel="noopener noreferrer" target="_blank">GNU Bash
+Reference Manual</a> — Shell 문법, 실행 및 내장 명령의 원본 설명. (개별
+링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/bash.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — bash(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man bash</code></p>
+</div>
+</main></html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>awk | Linux Reference</title><link href="../style.css" rel="stylesheet"/><header><a href="../index.html">Linux Reference</a> · <a href="../d0-d1.html#cmd-awk">기능별 본문에서 보기</a></header><main><h3 id="cmd-awk"><span class="command-name">awk</span>  레코드와 필드 기반 데이터 처리</h3>
+<p><code>awk</code>는 단순한 열 추출 명령이 아니라 패턴과 동작을 결합한
+프로그래밍 언어이다. 입력을 레코드로 읽고 각 레코드를 필드로 나눈 다음
+조건을 검사하고 동작을 수행한다. 기본 레코드 구분자는 줄바꿈이며 기본
+필드 분리는 공백의 연속을 특별히 처리한다. TSV는 <code>-F '\t'</code>로
+명확히 구분자를 지정한다.</p>
+<figure>
+<img alt="그림. awk의 레코드 처리 모델" src="../assets/awk-model.png" style="width:95.0%"/>
+<figcaption aria-hidden="true">그림. awk의 레코드 처리 모델</figcaption>
+</figure>
+<div class="sourceCode" id="cb138"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb138-1"><a aria-hidden="true" href="#cb138-1" tabindex="-1"></a><span class="fu">awk</span> <span class="pp">[</span><span class="ss">OPTIONS</span><span class="pp">]</span> <span class="st">'PATTERN { ACTION }'</span> <span class="pp">[</span><span class="ss">FILE...</span><span class="pp">]</span></span></code></pre></div>
+<table>
+<thead>
+<tr class="header">
+<th>구성 요소</th>
+<th>의미</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>$0</code></td>
+<td>전체 레코드</td>
+</tr>
+<tr class="even">
+<td><code>$1</code>, <code>$2</code></td>
+<td>첫 번째 및 두 번째 필드</td>
+</tr>
+<tr class="odd">
+<td><code>NF</code></td>
+<td>현재 레코드의 필드 수</td>
+</tr>
+<tr class="even">
+<td><code>NR</code></td>
+<td>지금까지 읽은 레코드 수</td>
+</tr>
+<tr class="odd">
+<td><code>FNR</code></td>
+<td>현재 파일에서의 레코드 수</td>
+</tr>
+<tr class="even">
+<td><code>FS</code>, <code>OFS</code></td>
+<td>입력 및 출력 필드 구분자</td>
+</tr>
+<tr class="odd">
+<td><code>BEGIN</code>, <code>END</code></td>
+<td>입력 처리 전 및 후 동작</td>
+</tr>
+<tr class="even">
+<td><code>-v name=value</code></td>
+<td>awk 변수 초기화</td>
+</tr>
+</tbody>
+</table>
+<p><strong>기본 예제</strong></p>
+<div class="sourceCode" id="cb139"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb139-1"><a aria-hidden="true" href="#cb139-1" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'gene\tgroup\tvalue\nTP53\tA\t12\nMYC\tB\t20\nEGFR\tA\t18\nMYC\tB\t10\n'</span> <span class="op">&gt;</span> expression.tsv</span>
+<span id="cb139-2"><a aria-hidden="true" href="#cb139-2" tabindex="-1"></a><span class="fu">awk</span> <span class="at">-F</span> <span class="st">'\t'</span> <span class="st">'NR &gt; 1 {print $1, $3}'</span> expression.tsv</span></code></pre></div>
+<pre class="text"><code>TP53 12
+MYC 20
+EGFR 18
+MYC 10</code></pre>
+<p><code>NR &gt; 1</code>은 헤더 행을 제외하기 위한 조건이다.
+<code>print $1, $3</code>은 출력 필드 구분자를 사용하여 두 값을
+표시한다. 여러 파일에 각각 헤더가 있으면 <code>FNR &gt; 1</code>을
+검토한다.</p>
+<p><strong>조건 및 계산</strong></p>
+<div class="sourceCode" id="cb141"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb141-1"><a aria-hidden="true" href="#cb141-1" tabindex="-1"></a><span class="fu">awk</span> <span class="at">-F</span> <span class="st">'\t'</span> <span class="at">-v</span> min=15 <span class="st">'NR &gt; 1 &amp;&amp; $3 &gt;= min {print $1, $3}'</span> expression.tsv</span></code></pre></div>
+<pre class="text"><code>MYC 20
+EGFR 18</code></pre>
+<p>외부의 Shell 변수는 프로그램 문자열에 직접 끼워 넣기보다
+<code>-v</code>로 전달하는 편이 안전하고 읽기 쉽다. 위 데이터의 측정값은
+숫자라고 가정했다. 실제 결측치와 잘못된 형식의 문자열은 수치 비교 전에
+검사해야 한다.</p>
+<p><strong>그룹별 집계</strong></p>
+<div class="sourceCode" id="cb143"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb143-1"><a aria-hidden="true" href="#cb143-1" tabindex="-1"></a><span class="fu">awk</span> <span class="at">-F</span> <span class="st">'\t'</span> <span class="st">'NR &gt; 1 {sum[$2]+=$3; n[$2]++} END {for (g in sum) printf "%s\t%.2f\n",g,sum[g]/n[g]}'</span> expression.tsv <span class="kw">|</span> <span class="va">LC_ALL</span><span class="op">=</span>C <span class="fu">sort</span></span></code></pre></div>
+<pre class="text"><code>A   15.00
+B   15.00</code></pre>
+<p><code>sum</code>과 <code>n</code>은 문자열 키를 사용할 수 있는
+Associative Array이다. 각 그룹의 합계와 개수를 저장하고 마지막에 평균을
+계산한다. 그룹 순회 순서는 보장되지 않으므로 여기서는
+<code>sort</code>로 결과의 순서를 고정한다.</p>
+<p><strong>주의사항</strong></p>
+<p>CSV의 인용된 필드 안에 쉼표나 줄바꿈이 존재하면 단순한
+<code>awk -F ','</code>로 올바르게 분석할 수 없다. TSV 또한 데이터
+자체에 Tab이 포함되는 형식을 별도로 정의했다면 전용 파서가 필요하다.
+POSIX awk, mawk, gawk의 확장 기능은 서로 다르다. 이 예제는 기본적인
+기능을 사용한다.</p>
+<p>공식 참고자료: https://www.gnu.org/software/gawk/manual/ 및
+https://pubs.opengroup.org/onlinepubs/9799919799/utilities/awk.html</p>
+<section class="command-crossrefs"><strong>관련 명령어</strong><ul><li><a href="tr.html">tr</a> — 문자 변환 및 삭제</li><li><a href="sed.html">sed</a> — 행 기반 텍스트 편집</li><li><a href="cut.html">cut</a> — 지정된 필드 또는 위치 추출</li><li><a href="paste.html">paste</a> — 행 위치에 따른 파일 결합</li><li><a href="join.html">join</a> — 공통 키를 기준으로 레코드 결합</li><li><a href="column.html">column</a> — 텍스트를 보기 좋은 열로 표시</li><li><a href="jq.html">jq</a> — JSON 구조 검색 및 변환</li><li><a href="yq.html">yq</a> — YAML 구조 검색 및 변환</li></ul><a href="../d0-d1.html#텍스트-변환과-필드-처리">관련 기능별 본문 보기</a></section><div class="command-references">
+<p><strong>원본 문서 및 참고자료</strong></p>
+<ul>
+<li><a href="https://www.gnu.org/software/gawk/manual/" rel="noopener noreferrer" target="_blank">GNU Awk
+Manual</a> — GNU awk의 문법과 확장 기능. Ubuntu의 기본 awk 구현과
+구별한다. (개별 링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/man1/mawk.1.html" rel="noopener noreferrer" target="_blank">Ubuntu
+24.04 — mawk(1)</a> — 기준 배포판의 매뉴얼 후보. 해당 패키지와 구현을
+확인한다. (개별 링크 확인 예정)</li>
+<li><a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/awk.html" rel="noopener noreferrer" target="_blank">POSIX.1-2024
+— awk</a> — 표준이 정의하는 동작과 옵션. GNU 확장 기능과 구별한다. (개별
+링크 확인 예정)</li>
+<li><a href="https://manpages.ubuntu.com/manpages/noble/" rel="noopener noreferrer" target="_blank">Ubuntu 24.04
+매뉴얼 색인</a> — 개별 링크가 없거나 버전이 달라진 경우 매뉴얼을 다시
+찾는 공식 색인. (공식 색인)</li>
+</ul>
+<p>설치 환경에서 직접 확인: <code>man awk</code></p>
+</div>
+</main></html>
